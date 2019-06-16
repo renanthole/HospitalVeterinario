@@ -55,7 +55,7 @@
             <th scope="row">'.$tipofuncionarios['ID'].'</th>
             <td>'.$tipofuncionarios['Nome'].'</td>
             <td>'.$tipofuncionarios['Ativo'].'</td>
-            <td><a href="./cadastroperfilfuncionario.php?Altera='.$tipofuncionarios['Nome'].'">Alterar</a> | <a href="./cadastroperfilfuncionario.php?Excluir='.$tipofuncionarios['Ativo'].'">Excluir</a></td>';
+            <td><a href="./cadastroperfilfuncionario.php?Altera='.$tipofuncionarios['Nome'].'&&ID='.$tipofuncionarios['ID'].'">Alterar</a> | <a href="./cadastroperfilfuncionario.php?Excluir='.$tipofuncionarios['Ativo'].'">Excluir</a></td>';
 
         }
     echo '

@@ -120,9 +120,13 @@
                     <label for="">Celular:</label>
                     <input type="text" id="celular" name="Celular" class="form-control">
                 </div>
-                <div class="col-md-3 mb-4">
+                <div class="col-md-2 mb-4">
                     <label for="">Telefone:</label>
                     <input type="text" id="telefone" name="Telefone" class="form-control">
+                </div>
+                <div class="col-md-4 mb-4">
+                    <label for="">Email:</label>
+                    <input type="email" id="" name="Email" class="form-control">
                 </div>
             </div>
 
