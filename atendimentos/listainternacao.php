@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Lista Internação</title>
+</head>
+<body>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">Animal</th>
+      <th scope="col">Cliente</th>
+      <th scope="col">Médico</th>
+      <th scope="col">Data</th>
+    </tr>
+  </thead>
+  <tbody>
+    <?php
+
+        $AtendimentosUrgenciaSQL = $conexao->query(
+            "SELECT a.DataInicio AS DataInicio, n.Nome AS NomeAnimal, c.Nome AS NomeCliente, m.Nome AS NomeMedico 
+            FROM atendimentos a
+            INNER JOIN animais n ON n.ID = a.IDAnimal
+            INNER JOIN clientes c ON c.ID = n.IDClientes
+            INNER JOIN usuarios m ON m.ID = a.IDMedico
+            WHERE a.IDTipoAtendimento = 1
+            ORDER BY a.DataInicio ASC
+            ");
+
+        while($AtendimentosUrgencia = mysqli_fetch_array($AtendimentosUrgenciaSQL)){
+
+            echo '
+            <tr>
+              <th scope="row">'.$AtendimentosUrgencia['NomeAnimal'].'</th>
+              <td>'.$AtendimentosUrgencia['NomeCliente'].'</td>
+              <td>'.$AtendimentosUrgencia['NomeMedico'].'</td>
+              <td>'.$AtendimentosUrgencia['DataInicio'].'</td>
+            </tr>';
+        }
+
+    ?>
+  </tbody>
+</table>
+    
+</body>
+</html>

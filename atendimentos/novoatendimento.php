@@ -13,6 +13,7 @@
   <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
   <script type='text/javascript' src="../js/completecliente.js"></script>
   <script type='text/javascript' src="../js/completeanimal.js"></script>
+  <script type='text/javascript' src="../js/completemedico.js"></script>
   <script type='text/javascript' src="../js/autocompletes.js"></script>
   <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
 
@@ -89,16 +90,20 @@
             
             ?>
             </select>
+            <div>
+              <label for="">ID:</label>
+              <input type="text" name="IDMedico" class="form-control" readonly>
+            </div>
           </div>
         </div>
         <div class="form-row">
           <div class="col-md-2 mb-4">
             <label for="">CRMV:</label>
-            <input type="text" name="CRMV" class="form-control" readonly>
+            <input type="text" name="CRMVMedico" class="form-control" readonly>
           </div>
           <div class="col-md-6 mb-4">
             <label for="">Médico Veterinário:</label>
-            <input type="text" name="Medico" class="form-control">
+            <input type="text" id="inputMedico" name="NomeMedico" class="form-control">
           </div>
           <div class="col-md-4 mb-4">
             <label for="">Leito:</label>

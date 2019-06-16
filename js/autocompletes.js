@@ -33,12 +33,18 @@ $().ready(function() {
 });
 
 $().ready(function() {
-    $("input[name='IDCliente']").blur(function(){
         $('#inputAnimal').autocomplete('autocompleteanimal.php', {
             width: 260,
             matchContains: true,
             selectFirst: true
         });
-    });
-});//AutoComplete Atendimento - Animais do cliente
+    });//AutoComplete Atendimento - Animais do cliente
 
+
+$().ready(function() {
+    $('#inputMedico').autocomplete('autocompletemedico.php', {
+        width: 715,
+        matchContains: true,
+        selectFirst: false
+    });
+});

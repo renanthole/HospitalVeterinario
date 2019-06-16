@@ -38,15 +38,15 @@
 
         <div class="tab-content">
             <div id="Urgencia" class="tab-pane fade in active">
-                <h1>Urgência</h1>
+                <?php require("listaurgencia.php");?>
             </div>
     
             <div id="Internacoes" class="tab-pane fade">
-                <h1>Internações</h1>
+              <?php require("listainternacao.php");?>
             </div>
     
             <div id="Ambulatorio" class="tab-pane fade">
-                <h1>Ambulatório</h1>
+              <?php require("listaambulatorio.php");?>
             </div>
         </div>
       </div>
