@@ -4,7 +4,7 @@
 <head>
 
   <meta charset="utf-8">
-  <title>Index</title>
+  <title>Atendimento</title>
   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/simple-sidebar.css" rel="stylesheet">
 
