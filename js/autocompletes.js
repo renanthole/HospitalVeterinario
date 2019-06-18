@@ -33,7 +33,8 @@ $().ready(function() {
 });
 
 $().ready(function() {
-        $('#inputAnimal').autocomplete('autocompleteanimal.php', {
+    var cliente = $("#inputIDCliente").val();
+        $('#inputAnimal').autocomplete('autocompleteanimal.php?cliente='+cliente, {
             width: 260,
             matchContains: true,
             selectFirst: true
