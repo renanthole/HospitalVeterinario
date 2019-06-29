@@ -33,7 +33,7 @@
             INNER JOIN animais n ON n.ID = a.IDAnimal
             INNER JOIN clientes c ON c.ID = n.IDClientes
             INNER JOIN usuarios m ON m.ID = a.IDMedico
-            WHERE a.IDTipoAtendimento = 1
+            WHERE a.IDTipoAtendimento = 1 AND a.Ativo = 1
             ORDER BY a.DataInicio ASC
             ");
 
