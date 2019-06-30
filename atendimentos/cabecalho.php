@@ -1,47 +1,110 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 <meta charset="utf-8">
+
 <?php require('../classes/conexao.php'); ?>
+
 <link href="../vendor/bootstrap/css/bootstrap.css" rel="stylesheet">
 <link href="../css/3-col-portfolio.css" rel="stylesheet">
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-  <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>-->
-  <!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script> retirado por problema em modal-->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+
 </head>
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
-        <button class="btn btn-primary" id="menu-toggle"></button>
+  <div class="container">
+  <img src="../img/desconhecido.png" alt="" width="65px" height="50px" ><!-- ONDE FICA A FOTO DO ANIMAL -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
 
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+      <?php
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
-            <!--<li class="nav-item active">
-              <a class="nav-link" href="../">Inicio <span class="sr-only">(current)</span></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="../sair.php">Sair</a>
-            </li>
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Dropdown
-              </a>
-              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                <a class="dropdown-item" href="#">Action</a>
-                <a class="dropdown-item" href="#">Another action</a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="#">Something else here</a>
-              </div>
-            </li>-->
-          </ul>
-        </div>
-      </nav>
+      if(isset($_GET['Atendimento'])){
+        
+        $IDAtendimento = $_GET['Atendimento'];
+        $AtendimentoSQL = $conexao->query(
+          "SELECT a.*,
+           n.ID AS IDAnimal, n.Nome AS NomeAnimal, n.Sexo AS SexoAnimal,
+           c.ID AS IDCliente, c.Nome AS NomeCliente, c.DataNascimento AS DataNascimentoCliente,
+           c.Celular AS CelularCliente, c.Telefone AS TelefoneCliente, c.Email AS EmailCliente,
+           c.CPF AS CPFCliente, c.RG AS RGCliente, c.CEP AS CEPCliente, c.Rua AS RuaCliente,
+           c.Bairro AS BairroCliente, c.Numero AS NumeroCliente, c.Cidade AS CidadeCliente,
+           c.Estado AS EstadoCliente,
+           u.Nome AS NomeUsuario,
+           t.Nome AS NomeAtendimento
+          FROM atendimentos a
+          INNER JOIN animais n ON n.ID = a.IDAnimal
+          INNER JOIN clientes c ON c.ID = n.IDClientes
+          INNER JOIN usuarios u ON u.ID = a.IDMedico
+          INNER JOIN tipoatendimento t ON t.ID = a.IDTipoAtendimento
+          WHERE a.ID = '$IDAtendimento'
+          ");
 
+      while($Atendimento = mysqli_fetch_array($AtendimentoSQL)){
       
-    
+        $IDAnimal = $Atendimento['IDAnimal'];
+
+        $DataNascimentoCliente = date('d/m/Y', strtotime($Atendimento['DataNascimentoCliente']));
+
+        if($Atendimento['SexoAnimal'] == 1){
+          $SexoAnimal = 'Macho';
+        }else{
+          $SexoAnimal = 'Fêmea';
+        }
+
+        echo '
+        
+          <div class="bg p-4">
+            <a href="#myModal" data-toggle="modal"><h5 class="text-dark h4"><strong>'.$Atendimento['NomeAnimal'].'</strong></h5></a>
+            <span class="text-muted">
+              <a href="#myModal" data-toggle="modal"><h4><small class="text-muted">
+              Prontuário: '.$Atendimento['IDAnimal'].',
+              '.$Atendimento['NomeAnimal'].', 
+              '.$SexoAnimal.'
+              </small></h4></a>
+            </span>
+            <span class="text-muted">
+              <a href="#myModal" data-toggle="modal"><h4><small class="text-muted">
+                Cliente: '.$Atendimento['NomeCliente'].' - 
+                '.$Atendimento['CelularCliente'].'
+                '.$Atendimento['TelefoneCliente'].'
+              </small></h4></a>
+            </span>
+          </div>
+        ';
+
+        require('./modalatendimento.php');
+      }
+      }
+
+      ?>
+
+      </ul>
+    </div>
+    <ul class="nav justify-content-end">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Atendimentos
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+            <a class="dropdown-item" href="#">Agendamentos</a>
+            <a class="dropdown-item" href="./listaatendimentos.php">Lista de Pacientes</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="./novoatendimento.php">Novo Atendimento</a>
+          </div>
+        </li>
+        <li class="nav-item active">
+          <a class="nav-link" href="../">Inicio <span class="sr-only">(current)</span></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../sair.php">Sair</a>
+        </li>
+      </ul>
+  </div>
+</nav>
+
 </body>
 </html>
