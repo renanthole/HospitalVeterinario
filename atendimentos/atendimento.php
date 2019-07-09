@@ -8,6 +8,13 @@
   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/simple-sidebar.css" rel="stylesheet">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+
+<style>
+#rodape{
+  
+}
+</style>
+
 </head>
 
 <body>
@@ -24,7 +31,7 @@
         require('./cabecalho.php');
     ?>
 
-  <div class="container">
+  <div class="container-fluid">
 
     <div class="tab-content">
       <div id="Fichas" class="tab-pane fade in active">
@@ -39,13 +46,14 @@
     </div>
 
   </div>
-
+  
   </div>
 <!-- /#page-content-wrapper -->
-
+<?php require('./botoes.php'); ?>
+<?php require('./historico.php'); ?>
 </div>
 <!-- /#wrapper -->
-  
+
 
   <!--<script src="vendor/jquery/jquery.min.js"></script>
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>-->
