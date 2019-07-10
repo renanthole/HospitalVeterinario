@@ -6,7 +6,8 @@ require('../../classes/conexao.php');
 $FichaClinica = $conexao->query(
     "SELECT f.*, a.ID AS IDAnimal, a.Nome AS NomeAnimal, a.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
      a.DataNascimento AS DataNascimento, a.IDRacas AS RacaAnimal, c.Nome AS NomeCliente, c.Telefone AS TelefoneCliente, t.QueixaPrincipal AS QueixaPrincipal,
-     t.TR AS TR, t.FC AS FC, t.FR AS FR, t.TPC AS TPC, t.MR AS MR, t.Hidratacao AS Hidratacao, m.DataInicio AS DataInicio, m.DataAlta AS DataAlta, e.Nome AS NomeEspecie, r.Nome AS NomeRaca
+     t.TR AS TR, t.FC AS FC, t.FR AS FR, t.TPC AS TPC, t.MR AS MR, t.Hidratacao AS Hidratacao, m.DataInicio AS DataInicio, m.DataAlta AS DataAlta,
+     e.Nome AS NomeEspecie, r.Nome AS NomeRaca, f.OutrosSintomas AS OutrosSistemas, u.Nome AS NomeMedico
     FROM
     fichaclinica f
     INNER JOIN triagens t ON t.ID = f.IDTriagens
@@ -15,9 +16,8 @@ $FichaClinica = $conexao->query(
     INNER JOIN especies e ON e.ID = a.IDEspecies
     INNER JOIN racas r ON r.ID = a.IDRacas
     INNER JOIN clientes c ON c.ID = a.IDClientes
-     
-    "
-);
+    INNER JOIN usuarios u ON u.ID = m.IDMedico
+    ");
 
 $pdf = new FPDF();
 $pdf->AddPage();
@@ -41,49 +41,30 @@ foreach($FichaClinica as $Ficha){
     }
 
     
-        $pdf->MultiCell(50,5,"Horario Chegada: \n".$Ficha['DataInicio']."",1,'J');
-        $pdf->SetY(25);
-        $pdf->SetX(60);
-        $pdf->MultiCell(50,5,"Horario Saida: \n".$Ficha['DataInicio']."",1,'J');
-        $pdf->SetY(25);
-        $pdf->SetX(110);
-        $pdf->MultiCell(80,5,"Telefone: \n".$Ficha['TelefoneCliente']."",1,'J');
+        require('./cabecalho.php'); //Todas as informações do paciente e do cliente
 
-        $pdf->SetY(35);
-        $pdf->MultiCell(50,5,"RGHV: \n".$Ficha['IDAnimal']."",1,'J');
-        $pdf->SetY(35);
-        $pdf->SetX(60);
-        $pdf->MultiCell(130,5,utf8_decode("Proprietário: \n".$Ficha['NomeCliente'].""),1,'J');
+        //$pdf->setFont('Times', '', 5);
+        $pdf->SetY(72);
+        $pdf->MultiCell(180,15,utf8_decode("Queixa Principal: \n".$Ficha['QueixaPrincipal'].""),1,'J');
 
-        $pdf->Ln();
+        $pdf->SetY(103);
+        $pdf->MultiCell(180,15,utf8_decode("Queixa Atual:\n ".$Ficha['QueixaAtual'].""),1,'J');
 
-        $pdf->MultiCell(50,10,"Animal: \n".$Ficha['NomeAnimal']."",1,'J');
-        $pdf->SetY(50);
-        $pdf->SetX(60);
-        $pdf->MultiCell(50,5,utf8_decode("Espécie: \n".$Ficha['NomeEspecie'].""),1,'J');
-        $pdf->SetY(50);
-        $pdf->SetX(110);
-        $pdf->MultiCell(30,5,utf8_decode("Idade: \n".$Ficha['DataNascimento'].""),1,'J');
-        $pdf->SetY(50);
-        $pdf->SetX(140);
-        $pdf->MultiCell(30,5,utf8_decode("Sexo: \n".$SexoAnimal.""),1,'J');
-        $pdf->SetY(50);
-        $pdf->SetX(170);
-        $pdf->MultiCell(20,5,utf8_decode("Peso: \n".$Ficha['PesoAnimal'].""),1,'J');
+        $pdf->SetY(134);
+        $pdf->MultiCell(180,15,utf8_decode("Outros Sistemas: \n".$Ficha['OutrosSistemas'].""),1,'J');
 
-        $pdf->SetY(60);
-        $pdf->SetX(60);
-        $pdf->MultiCell(50,5,utf8_decode("Pelagem: \n".$Ficha['PelagemAnimal'].""),1,'J');
-        $pdf->SetY(60);
-        $pdf->SetX(110);
-        $pdf->MultiCell(60,5,utf8_decode("Raça: \n".$Ficha['NomeRaca'].""),1,'J');
-        $pdf->SetY(60);
-        $pdf->SetX(170);
-        $pdf->MultiCell(20,5,utf8_decode("Data: \n".$Ficha['DataAlta'].""),1,'J');
+        $pdf->SetY(165); //+35
+        $pdf->MultiCell(180,15,utf8_decode("Manejo Geral: \n".$Ficha['ManejoGeral'].""),1,'J');
 
+        $pdf->SetY(196);
+        $pdf->MultiCell(180,15,utf8_decode("Saúde Pregressa: \n".$Ficha['SaudePregressa'].""),1,'J');
 
-        $pdf->SetY(75);
-        $pdf->MultiCell(180,15,utf8_decode("QueixaPrincipal: \n".$Ficha['QueixaPrincipal'].""),1,'J');
+        $pdf->SetY(227);
+        $pdf->MultiCell(180,15,utf8_decode("Queixas Adicionais: \n".$Ficha['QueixasAdicionais'].""),1,'J');
+
+        $pdf->SetY(258);
+        $pdf->MultiCell(180,5,utf8_decode("Veterinário Responsável: \n".$Ficha['NomeMedico'].""),1,'J');
+
 
 }
 
