@@ -1,8 +1,9 @@
 <?php
-        $pdf->MultiCell(50,5,"Horario Chegada: \n".$Ficha['DataInicio']."",1,'J');
+        $horaInicio = substr($Ficha['DataInicio'], 11,5); 
+        $pdf->MultiCell(50,5,"Horario Chegada: \n".$horaInicio."",1,'J');
         $pdf->SetY(25);
         $pdf->SetX(60);
-        $pdf->MultiCell(50,5,"Horario Saida: \n".$Ficha['DataInicio']."",1,'J');
+        $pdf->MultiCell(50,5,"Horario Saida: \n".$horaInicio."",1,'J');
         $pdf->SetY(25);
         $pdf->SetX(110);
         $pdf->MultiCell(80,5,"Telefone: \n".$Ficha['TelefoneCliente']."",1,'J');
@@ -21,7 +22,7 @@
         $pdf->MultiCell(50,5,utf8_decode("Espécie: \n".$Ficha['NomeEspecie'].""),1,'J');
         $pdf->SetY(50);
         $pdf->SetX(110);
-        $pdf->MultiCell(30,5,utf8_decode("Idade: \n".$Ficha['DataNascimento'].""),1,'J');
+        $pdf->MultiCell(30,5,utf8_decode("Idade: \n".$Ficha['IdadeAnimal']." Anos"),1,'J');
         $pdf->SetY(50);
         $pdf->SetX(140);
         $pdf->MultiCell(30,5,utf8_decode("Sexo: \n".$SexoAnimal.""),1,'J');
@@ -37,6 +38,8 @@
         $pdf->MultiCell(60,5,utf8_decode("Raça: \n".$Ficha['NomeRaca'].""),1,'J');
         $pdf->SetY(60);
         $pdf->SetX(170);
-        $pdf->MultiCell(20,5,utf8_decode("Data: \n".$Ficha['DataAlta'].""),1,'J');
+        $pdf->MultiCell(20,5,utf8_decode("Data: \n".date("d/m/Y").""),1,'J');
+
+
 
 ?>
