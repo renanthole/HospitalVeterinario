@@ -3,6 +3,8 @@
 require('../../fpdf/fpdf.php');
 require('../../classes/conexao.php');
 
+$IDDocumento = $_GET['Documento'];
+
 $FichaClinica = $conexao->query(
     "SELECT f.*, a.ID AS IDAnimal, a.Nome AS NomeAnimal, a.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
      a.DataNascimento AS DataNascimento, a.IDRacas AS RacaAnimal, c.Nome AS NomeCliente, c.Telefone AS TelefoneCliente, t.QueixaPrincipal AS QueixaPrincipal,
@@ -17,6 +19,7 @@ $FichaClinica = $conexao->query(
     INNER JOIN racas r ON r.ID = a.IDRacas
     INNER JOIN clientes c ON c.ID = a.IDClientes
     INNER JOIN usuarios u ON u.ID = m.IDMedico
+    WHERE f.ID = '$IDDocumento'
     ");
 
 $pdf = new FPDF();
@@ -79,12 +82,12 @@ foreach($FichaClinica as $Ficha){
         $pdf->Ln();
 
         $pdf->Cell(0,5,utf8_decode("Exames físicos:"),'B',1,'J');
-        $pdf->Cell(35,5,utf8_decode("TR: ".$Ficha['TR'].""),'BL',0,'J');
+        $pdf->Cell(30,5,utf8_decode("TR: ".$Ficha['TR'].""),'BL',0,'J');
         $pdf->Cell(30,5,utf8_decode("FC: ".$Ficha['FC'].""),'B',0,'J');
         $pdf->Cell(30,5,utf8_decode("FR: ".$Ficha['FR'].""),'B',0,'J');
         $pdf->Cell(30,5,utf8_decode("TPC: ".$Ficha['TPC'].""),'B',0,'J');
         $pdf->Cell(30,5,utf8_decode("MR: ".$Ficha['MR'].""),'B',0,'J');
-        $pdf->Cell(35,5,utf8_decode("Hidratação: ".$Ficha['Hidratacao'].""),'BR',1,'J');
+        $pdf->Cell(40,5,utf8_decode("Hidratação: ".$Ficha['Hidratacao'].""),'BR',1,'J');
 
         $pdf->Cell(30,5,utf8_decode("1 - Pulso Arterial:"),'RTL',0,'J');
         $pdf->Cell(40,5,utf8_decode("2 - Estado Nutricional:"),'RTL',0,'J');

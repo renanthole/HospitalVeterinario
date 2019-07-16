@@ -1,16 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-</head>
-<body>
-<br />
 <div class="container-fluid">
-
+    <?php
+        $HistoricoSQL = $conexao->query(
+            "SELECT * FROM fichaclinica
+             WHERE IDAtendimentos = '$IDAtendimento'
+            "
+        );
+    ?>
     <form action="#" method="POST">
+        <br />
+        <div class="form-row">
+            <div class="col-md-12">
+                <label for="">Queixa Principal:</label>
+                <textarea name="QueixaPrincipal" class="form-control" cols="30" rows="5"></textarea>
+            </div>
+        </div>
+        <br />
+        <div class="form-row">
+            <div class="col-md-2 mb-2">
+                <label for="">TR:</label>
+                <input type="number" step="any" class="form-control" name="TR">
+            </div>
+            <div class="col-md-2">
+                <label for="">FC:</label>
+                <input type="number" step="any" class="form-control" name="FC">
+            </div>
+            <div class="col-md-2">
+                <label for="">FR:</label>
+                <input type="number" step="any" class="form-control" name="FR">
+            </div>
+            <div class="col-md-2">
+                <label for="">TPC:</label>
+                <input type="number" step="any" class="form-control" name="TPC">
+            </div>
+            <div class="col-md-2">
+                <label for="">MR:</label>
+                <input type="number" step="any" class="form-control" name="MR">
+            </div>
+            <div class="col-md-2">
+                <label for="">Hidratação:</label>
+                <select name="Hidratacao" class="form-control">
+                    <option value="+">+</option>
+                    <option value="++">++</option>
+                    <option value="+++">+++</option>
+                </select>
+            </div>
+        </div>
         <br />
         <div class="form-row">
             <label for="">Queixa Atual:</label>
@@ -93,8 +127,8 @@
             <div class="col-md-2">
                 <label for="">Cavidade Oral:</label>
                 <select name="CavidadeOral" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
@@ -107,92 +141,92 @@
             <div class="col-md-3">
                 <label for="">Postura e Movimentação:</label>
                 <select name="PosturaMovimentacao" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Abdome:</label>
                 <select name="Abdome" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-3">
                 <label for="">Pele e Anexos:</label>
                 <select name="PeleAnexos" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Linfático:</label>
                 <select name="Linfatico" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Orelhas:</label>
                 <select name="Orelhas" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Olhos:</label>
                 <select name="Olhos" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Respiratório:</label>
                 <select name="Respiratorio" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Circulatório:</label>
                 <select name="Circulatorio" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Digestório:</label>
                 <select name="Digestorio" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Urinário:</label>
                 <select name="Urinario" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Genital:</label>
                 <select name="Genital" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Locomotor:</label>
                 <select name="Locomotor" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <label for="">Nervoso:</label>
                 <select name="Nervoso" class="form-control">
-                    <option value="0">Anormal</option>
-                    <option value="1">Normal</option>
+                    <option value="Anormal">Anormal</option>
+                    <option value="Normal">Normal</option>
                 </select>
             </div>
         </div>
@@ -202,8 +236,6 @@
     </form>
 
     <?php
-
-    $Usuario = $_COOKIE['login'];
 
     if(!isset($_POST['QueixaAtual'])){
 
@@ -235,17 +267,33 @@
         $Locomotor = $_POST['Locomotor'];
         $Nervoso = $_POST['Nervoso'];
         $IDAtendimento;
+        $Usuario = $_COOKIE['login'];
+        $QueixaPrincipal = $_POST['QueixaPrincipal'];
+        $TR = $_POST['TR'];
+        $FC = $_POST['FC'];
+        $FR = $_POST['FR'];
+        $TPC = $_POST['TPC'];
+        $MR = $_POST['MR'];
+        $Hidratacao = $_POST['Hidratacao'];
+
+        $conexao->query(
+        "INSERT INTO triagens 
+        (IDAtendimentos, QueixaPrincipal, TR, FC, FR, TPC, MR, Hidratacao, Finalizado, DataDocumento, UsuarioCadastro) 
+        VALUES 
+        ('$IDAtendimento', '$QueixaPrincipal', '$TR', '$FC', '$FR', '$TPC', '$MR', '$Hidratacao', 1, NOW(), '$Usuario')"
+        );
 
         $Triagem = mysqli_fetch_array($conexao->query("SELECT * FROM triagens WHERE IDAtendimentos = '$IDAtendimento' AND Finalizado = 1"));
         $IDTriagem = $Triagem['ID'];
 
         $conexao->query(
         "INSERT INTO fichaclinica 
-        (IDAtendimentos, IDTriagens, QueixaAtual, OutrosSintomas, ManejoGeral, SaudePregressa, QueixasAdicionais, PulsoArterial, EstadoNutricional,
-         Comportamento, Mucosas, NivelConsciencia, CavidadeOral, Ectoparasitas, PosturaMovimentacao, Abdome, PeleAnexos, Linfatico, Orelhas, Olhos,
-         Respiratorio, Circulatorio, Digestorio, Urinario, Genital, Locomotor, Nervoso, Ativo, DataCadastro, UsuarioCadastro, Finalizado) 
+        (`IDAtendimentos`, `IDTriagens`, `QueixaAtual`, `OutrosSintomas`, `ManejoGeral`, `SaudePregressa`,
+         `QueixasAdicionais`, `PulsoArterial`, `EstadoNutricional`, `Comportamento`, `Mucosas`, `NivelConsciencia`,
+         `CavidadeOral`, `Ectoparasitas`, `PosturaMovimentacao`, `Abdome`, `PeleAnexos`, `Linfatico`, `Orelhas`, `Olhos`, `Respiratorio`, `Circulatorio`,
+         `Digestorio`, `Urinario`, `Genital`, `Locomotor`, `Nervoso`, `Ativo`, `DataDocumento`, `UsuarioCadastro`, `Finalizado`) 
         VALUES 
-        ('$IDAtendimento', '$IDTriagens', '$QueixaAtual', '$OutrosSistemas', '$ManejoGeral', '$SaudePregressa', '$QueixasAdicionais', '$PulsoArterial', '$EstadoNutricional',
+        ('$IDAtendimento', '$IDTriagem', '$QueixaAtual', '$OutrosSistemas', '$ManejoGeral', '$SaudePregressa', '$QueixasAdicionais', '$PulsoArterial', '$EstadoNutricional',
          '$Comportamento', '$Mucosas', '$NivelConsciencia', '$CavidadeOral', '$Ectoparasitas', '$PosturaMovimentacao', '$Abdome', '$PeleAnexos', '$Linfatico', '$Orelhas', '$Olhos',
          '$Respiratorio', '$Circulatorio', '$Digestorio', '$Urinario', '$Genital', '$Locomotor', '$Nervoso', 1, NOW(), '$Usuario', 1)");
 
@@ -264,5 +312,3 @@
     ?>
 
 </div>
-</body>
-</html>

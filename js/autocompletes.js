@@ -49,3 +49,12 @@ $().ready(function() {
         selectFirst: false
     });
 });
+
+$().ready(function() {
+    $('#inputPrescricao').autocomplete('autocompleteprescricao.php', {
+        width: 715,
+        matchContains: true,
+        selectFirst: false
+    });
+});
+

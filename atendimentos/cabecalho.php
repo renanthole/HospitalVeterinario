@@ -1,19 +1,3 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-<meta charset="utf-8">
-
-<?php require('../classes/conexao.php'); ?>
-
-<link href="../vendor/bootstrap/css/bootstrap.css" rel="stylesheet">
-<link href="../css/3-col-portfolio.css" rel="stylesheet">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-
-</head>
-<body>
-
 <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
   <div class="container">
   <?php
@@ -109,6 +93,3 @@
       </ul>
   </div>
 </nav>
-
-</body>
-</html>
