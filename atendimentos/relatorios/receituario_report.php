@@ -3,7 +3,7 @@
 require('../../fpdf/fpdf.php');
 require('../../classes/conexao.php');
 
-//$IDDocumento = $_GET['Documento'];
+$IDDocumento = $_GET['Documento'];
 
 $Receituario = $conexao->query(
     "SELECT r.*, a.ID AS IDAnimal, a.Nome AS NomeAnimal, a.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
@@ -17,6 +17,7 @@ $Receituario = $conexao->query(
     INNER JOIN racas rc ON rc.ID = a.IDRacas
     INNER JOIN clientes c ON c.ID = a.IDClientes
     INNER JOIN usuarios u ON u.ID = m.IDMedico
+    WHERE r.ID = '$IDDocumento'
     ");
 
 $pdf = new FPDF();

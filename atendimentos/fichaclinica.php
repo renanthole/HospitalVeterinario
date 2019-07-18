@@ -1,11 +1,87 @@
+<?php
+
+if(!isset($_POST['QueixaAtual'])){
+
+}else{
+
+    $QueixaAtual = $_POST['QueixaAtual'];
+    $OutrosSistemas = $_POST['OutrosSistemas'];
+    $ManejoGeral = $_POST['ManejoGeral'];
+    $SaudePregressa = $_POST['SaudePregressa'];
+    $QueixasAdicionais = $_POST['QueixasAdicionais'];
+    $PulsoArterial = $_POST['PulsoArterial'];
+    $EstadoNutricional = $_POST['EstadoNutricional'];
+    $Comportamento = $_POST['Comportamento'];
+    $Mucosas = $_POST['Mucosas'];
+    $NivelConsciencia = $_POST['NivelConsciencia'];
+    $CavidadeOral = $_POST['CavidadeOral'];
+    $Ectoparasitas = $_POST['Ectoparasitas'];
+    $PosturaMovimentacao = $_POST['PosturaMovimentacao'];
+    $Abdome = $_POST['Abdome'];
+    $PeleAnexos = $_POST['PeleAnexos'];
+    $Linfatico = $_POST['Linfatico'];
+    $Orelhas = $_POST['Orelhas'];
+    $Olhos = $_POST['Olhos'];
+    $Respiratorio = $_POST['Respiratorio'];
+    $Circulatorio = $_POST['Circulatorio'];
+    $Digestorio = $_POST['Digestorio'];
+    $Urinario = $_POST['Urinario'];
+    $Genital = $_POST['Genital'];
+    $Locomotor = $_POST['Locomotor'];
+    $Nervoso = $_POST['Nervoso'];
+    $IDAtendimento;
+    $Usuario = $_COOKIE['login'];
+    $QueixaPrincipal = $_POST['QueixaPrincipal'];
+    $TR = $_POST['TR'];
+    $FC = $_POST['FC'];
+    $FR = $_POST['FR'];
+    $TPC = $_POST['TPC'];
+    $MR = $_POST['MR'];
+    $Hidratacao = $_POST['Hidratacao'];
+
+    $VerificaSQL = $conexao->query(
+        "SELECT * FROM fichaclinica
+         WHERE IDAtendimentos = '$IDAtendimento'
+        ");
+
+    $Verifica = mysqli_fetch_assoc($VerificaSQL);
+
+    if(($Verifica['Ativo'] && $Verifica['Finalizado']) == 1){
+
+        echo '
+        <br />
+        <div class="alert alert-danger" role="alert">
+            Não é possivel criar uma nova ficha!
+        </div>';
+
+    }else{
+        $conexao->query(
+            "INSERT INTO fichaclinica 
+            (`IDAtendimentos`, `QueixaPrincipal`, `TR`, `FC`, `FR`, `TPC`, `MR`, `Hidratacao`, `QueixaAtual`, `OutrosSintomas`, `ManejoGeral`, `SaudePregressa`,
+             `QueixasAdicionais`, `PulsoArterial`, `EstadoNutricional`, `Comportamento`, `Mucosas`, `NivelConsciencia`,
+             `CavidadeOral`, `Ectoparasitas`, `PosturaMovimentacao`, `Abdome`, `PeleAnexos`, `Linfatico`, `Orelhas`, `Olhos`, `Respiratorio`, `Circulatorio`,
+             `Digestorio`, `Urinario`, `Genital`, `Locomotor`, `Nervoso`, `Ativo`, `DataDocumento`, `UsuarioCadastro`, `Finalizado`) 
+            VALUES 
+            ('$IDAtendimento', '$QueixaPrincipal', '$TR', '$FC', '$FR', '$TPC', '$MR', '$Hidratacao', '$QueixaAtual', '$OutrosSistemas', '$ManejoGeral', '$SaudePregressa', '$QueixasAdicionais', '$PulsoArterial', '$EstadoNutricional',
+             '$Comportamento', '$Mucosas', '$NivelConsciencia', '$CavidadeOral', '$Ectoparasitas', '$PosturaMovimentacao', '$Abdome', '$PeleAnexos', '$Linfatico', '$Orelhas', '$Olhos',
+             '$Respiratorio', '$Circulatorio', '$Digestorio', '$Urinario', '$Genital', '$Locomotor', '$Nervoso', 1, NOW(), '$Usuario', 1)");
+    
+            echo '
+            <br />
+            <div class="alert alert-success" role="alert">
+                Salvo!
+            </div>
+            <script>
+            setTimeout(function(){
+                window.location.href="./atendimento.php?Atendimento='.$IDAtendimento.'"
+            }, 4000);
+            </script>';
+    }
+}
+
+
+?>
 <div class="container-fluid">
-    <?php
-        $HistoricoSQL = $conexao->query(
-            "SELECT * FROM fichaclinica
-             WHERE IDAtendimentos = '$IDAtendimento'
-            "
-        );
-    ?>
     <form action="#" method="POST">
         <br />
         <div class="form-row">
@@ -234,81 +310,5 @@
         <button class="btn btn-primary">Novo</button>
         <br />
     </form>
-
-    <?php
-
-    if(!isset($_POST['QueixaAtual'])){
-
-    }else{
-
-        $QueixaAtual = $_POST['QueixaAtual'];
-        $OutrosSistemas = $_POST['OutrosSistemas'];
-        $ManejoGeral = $_POST['ManejoGeral'];
-        $SaudePregressa = $_POST['SaudePregressa'];
-        $QueixasAdicionais = $_POST['QueixasAdicionais'];
-        $PulsoArterial = $_POST['PulsoArterial'];
-        $EstadoNutricional = $_POST['EstadoNutricional'];
-        $Comportamento = $_POST['Comportamento'];
-        $Mucosas = $_POST['Mucosas'];
-        $NivelConsciencia = $_POST['NivelConsciencia'];
-        $CavidadeOral = $_POST['CavidadeOral'];
-        $Ectoparasitas = $_POST['Ectoparasitas'];
-        $PosturaMovimentacao = $_POST['PosturaMovimentacao'];
-        $Abdome = $_POST['Abdome'];
-        $PeleAnexos = $_POST['PeleAnexos'];
-        $Linfatico = $_POST['Linfatico'];
-        $Orelhas = $_POST['Orelhas'];
-        $Olhos = $_POST['Olhos'];
-        $Respiratorio = $_POST['Respiratorio'];
-        $Circulatorio = $_POST['Circulatorio'];
-        $Digestorio = $_POST['Digestorio'];
-        $Urinario = $_POST['Urinario'];
-        $Genital = $_POST['Genital'];
-        $Locomotor = $_POST['Locomotor'];
-        $Nervoso = $_POST['Nervoso'];
-        $IDAtendimento;
-        $Usuario = $_COOKIE['login'];
-        $QueixaPrincipal = $_POST['QueixaPrincipal'];
-        $TR = $_POST['TR'];
-        $FC = $_POST['FC'];
-        $FR = $_POST['FR'];
-        $TPC = $_POST['TPC'];
-        $MR = $_POST['MR'];
-        $Hidratacao = $_POST['Hidratacao'];
-
-        $conexao->query(
-        "INSERT INTO triagens 
-        (IDAtendimentos, QueixaPrincipal, TR, FC, FR, TPC, MR, Hidratacao, Finalizado, DataDocumento, UsuarioCadastro) 
-        VALUES 
-        ('$IDAtendimento', '$QueixaPrincipal', '$TR', '$FC', '$FR', '$TPC', '$MR', '$Hidratacao', 1, NOW(), '$Usuario')"
-        );
-
-        $Triagem = mysqli_fetch_array($conexao->query("SELECT * FROM triagens WHERE IDAtendimentos = '$IDAtendimento' AND Finalizado = 1"));
-        $IDTriagem = $Triagem['ID'];
-
-        $conexao->query(
-        "INSERT INTO fichaclinica 
-        (`IDAtendimentos`, `IDTriagens`, `QueixaAtual`, `OutrosSintomas`, `ManejoGeral`, `SaudePregressa`,
-         `QueixasAdicionais`, `PulsoArterial`, `EstadoNutricional`, `Comportamento`, `Mucosas`, `NivelConsciencia`,
-         `CavidadeOral`, `Ectoparasitas`, `PosturaMovimentacao`, `Abdome`, `PeleAnexos`, `Linfatico`, `Orelhas`, `Olhos`, `Respiratorio`, `Circulatorio`,
-         `Digestorio`, `Urinario`, `Genital`, `Locomotor`, `Nervoso`, `Ativo`, `DataDocumento`, `UsuarioCadastro`, `Finalizado`) 
-        VALUES 
-        ('$IDAtendimento', '$IDTriagem', '$QueixaAtual', '$OutrosSistemas', '$ManejoGeral', '$SaudePregressa', '$QueixasAdicionais', '$PulsoArterial', '$EstadoNutricional',
-         '$Comportamento', '$Mucosas', '$NivelConsciencia', '$CavidadeOral', '$Ectoparasitas', '$PosturaMovimentacao', '$Abdome', '$PeleAnexos', '$Linfatico', '$Orelhas', '$Olhos',
-         '$Respiratorio', '$Circulatorio', '$Digestorio', '$Urinario', '$Genital', '$Locomotor', '$Nervoso', 1, NOW(), '$Usuario', 1)");
-
-        echo '
-        <div class="alert alert-success" role="alert">
-            Salvo!
-        </div>
-        <script>
-        setTimeout(function(){
-            window.location.href="./atendimento.php?Atendimento='.$IDAtendimento.'"
-        }, 4000);
-        </script>';
-    }
-
-
-    ?>
 
 </div>

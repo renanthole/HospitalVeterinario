@@ -7,12 +7,11 @@ $IDDocumento = $_GET['Documento'];
 
 $FichaClinica = $conexao->query(
     "SELECT f.*, a.ID AS IDAnimal, a.Nome AS NomeAnimal, a.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
-     a.DataNascimento AS DataNascimento, a.IDRacas AS RacaAnimal, c.Nome AS NomeCliente, c.Telefone AS TelefoneCliente, t.QueixaPrincipal AS QueixaPrincipal,
-     t.TR AS TR, t.FC AS FC, t.FR AS FR, t.TPC AS TPC, t.MR AS MR, t.Hidratacao AS Hidratacao, m.DataInicio AS DataInicio, m.DataAlta AS DataAlta,
+     a.DataNascimento AS DataNascimento, a.IDRacas AS RacaAnimal, c.Nome AS NomeCliente, c.Telefone AS TelefoneCliente, f.QueixaPrincipal AS QueixaPrincipal,
+     f.TR AS TR, f.FC AS FC, f.FR AS FR, f.TPC AS TPC, f.MR AS MR, f.Hidratacao AS Hidratacao, m.DataInicio AS DataInicio, m.DataAlta AS DataAlta,
      e.Nome AS NomeEspecie, r.Nome AS NomeRaca, f.OutrosSintomas AS OutrosSistemas, u.Nome AS NomeMedico, YEAR(FROM_DAYS(TO_DAYS(NOW())-TO_DAYS(a.DataNascimento))) AS IdadeAnimal
     FROM
     fichaclinica f
-    INNER JOIN triagens t ON t.ID = f.IDTriagens
     INNER JOIN atendimentos m ON m.ID = f.IDAtendimentos
     INNER JOIN animais a ON a.ID = m.IDAnimal
     INNER JOIN especies e ON e.ID = a.IDEspecies

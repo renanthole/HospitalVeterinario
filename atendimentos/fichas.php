@@ -2,7 +2,7 @@
     <li class="active"><a data-toggle="tab" href="#FichaClinica">Ficha Clínica</a></li>
     <li><a data-toggle="tab" href="#Receituario">Receituário</a></li>
     <li><a data-toggle="tab" href="#FichaInternacao">Ficha de Internação</a></li>
-    <li><a data-toggle="tab" href="#FichaCirurgia">Ficha de Cirurgias</a></li>
+    <li><a data-toggle="tab" href="#FichaCirurgia">Ficha Cirúrgica</a></li>
 </ul>
 <div class="container-fluid">
   <div class="tab-content">
