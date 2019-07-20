@@ -1,4 +1,3 @@
-
 $().ready(function() {
     $('#inputNome').autocomplete('autocompletecliente.php', {
         width: 260,
@@ -52,6 +51,14 @@ $().ready(function() {
 
 $().ready(function() {
     $('#inputPrescricao').autocomplete('autocompleteprescricao.php', {
+        width: 715,
+        matchContains: true,
+        selectFirst: false
+    });
+});
+
+$().ready(function() {
+    $('#inputMotivoAlta').autocomplete('autocompletealtamedica.php', {
         width: 715,
         matchContains: true,
         selectFirst: false

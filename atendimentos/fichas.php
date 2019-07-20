@@ -3,6 +3,7 @@
     <li><a data-toggle="tab" href="#Receituario">Receituário</a></li>
     <li><a data-toggle="tab" href="#FichaInternacao">Ficha de Internação</a></li>
     <li><a data-toggle="tab" href="#FichaCirurgia">Ficha Cirúrgica</a></li>
+    <li><a data-toggle="tab" href="#AltaMedica">Alta Médica</a></li>
 </ul>
 <div class="container-fluid">
   <div class="tab-content">
@@ -17,6 +18,9 @@
       </div>
       <div id="FichaCirurgia" class="tab-pane fade">
         <?php require("fichacirurgia.php");?>
+      </div>
+      <div id="AltaMedica" class="tab-pane fade">
+        <?php require("altamedica.php");?>
       </div>
   </div>
 </div>

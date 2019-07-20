@@ -1,3 +1,65 @@
+<?php
+if(!isset($_POST['Operador'])){
+
+}else{
+
+$Operador = $_POST['Operador'];
+$PrimeiroAssitente = $_POST['PrimeiroAssitente'];
+$SegundoAssitente = $_POST['SegundoAssitente'];
+$TerceiroAssitente = $_POST['TerceiroAssitente'];
+$Anestesista = $_POST['AnetesistaCirurgia'];
+$Inicio = $_POST['InicioCirurgia'];
+$Termino = $_POST['TerminoCirurgia'];
+$PreAnestesia = $_POST['PreAnestesiaCirurgia'];
+$Anestesia = $_POST['AnestesiaCirurgia'];
+$DiagnosticoPreOperatorio = $_POST['DiagnosticoPreOperatorio'];
+$TecnicaCirurgica = $_POST['TecnicaCirurgica'];
+$DiagnosticoPosOperatorio = $_POST['DiagnosticoPosOperatorio'];
+$Ocorrencia = $_POST['OcorrenciaCirurgia'];
+$DescricaoCirurgia = $_POST['DescricaoCirurgia'];
+$IDAtendimento;
+$Usuario = $_COOKIE['login'];
+
+$VerificaSQL = $conexao->query(
+    "SELECT * FROM fichacirurgica
+     WHERE IDAtendimentos = '$IDAtendimento'
+    ");
+
+$Verifica = mysqli_fetch_assoc($VerificaSQL);
+
+if(($Verifica['Ativo'] && $Verifica['Finalizado']) == 1){
+
+    echo '
+    <br />
+    <div class="alert alert-danger" role="alert">
+        Não é possivel criar uma nova ficha!
+    </div>';
+
+}else{
+
+$conexao->query(
+    "INSERT INTO fichacirurgica (`IDAtendimentos`, `Operador`, `PrimeiroAssistence`, `SegundoAssistence`, 
+    `TerceiroAssistence`, `Anestesista`, `PreAnestesia`, `Anestesia`, `InicioCirurgia`, `TerminoCirurgia`, `DiagnosticoPreOperatorio`, `TecnicaCirurgica`, 
+    `DiagnosticoPosOperatorio`, `Ocorrencia`, `DescricaoCirurgica`, `UsuarioCadastro`, `DataDocumento`, `Ativo`, `Finalizado`)
+    VALUES
+    ('$IDAtendimento', '$Operador', '$PrimeiroAssitente', '$SegundoAssitente', '$TerceiroAssitente', '$Anestesista', '$PreAnestesia', '$Anestesia', '$Inicio', '$Termino',
+     '$DiagnosticoPreOperatorio', '$TecnicaCirurgica', '$DiagnosticoPosOperatorio', '$Ocorrencia', '$DescricaoCirurgia', '$Usuario', NOW(), 1, 1)
+    ");
+
+    echo '
+    <br />
+    <div class="alert alert-success" role="alert">
+        Salvo!
+    </div>
+    <script>
+    setTimeout(function(){
+        window.location.href="./atendimento.php?Atendimento='.$IDAtendimento.'"
+    }, 2000);
+    </script>';
+    }
+}
+?>
+
 <form action="#" method="POST">
 <br />
     <div class="form-row">
@@ -25,11 +87,11 @@
         </div> 
         <div class="col-md-2">
             <label for="">Início:</label>
-            <input type="text" name="InicioCirurgia" class="form-control">
+            <input type="time" name="InicioCirurgia" class="form-control">
         </div>        
         <div class="col-md-2">
             <label for="">Término:</label>
-            <input type="text" name="TerminoCirurgia" class="form-control">
+            <input type="time" name="TerminoCirurgia" class="form-control">
         </div>
     </div>
     <div class="form-row">
@@ -51,13 +113,13 @@
     <div class="form-row">
         <div class="col-md-10">
             <label for="">Técnica Cirúrgica:</label>
-            <input type="text" name="TecnicaCirurgicaCirurgia" class="form-control">
+            <input type="text" name="TecnicaCirurgica" class="form-control">
         </div>
     </div>
     <div class="form-row">
         <div class="col-md-10">
             <label for="">Diagnóstico pós-operatório:</label>
-            <input type="text" name="DiagnosticoPossOperatorio" class="form-control">
+            <input type="text" name="DiagnosticoPosOperatorio" class="form-control">
         </div>
     </div>
     <div class="form-row">
