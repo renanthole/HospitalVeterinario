@@ -20,12 +20,39 @@
 
     <?php
         require('./cabecalho.php');
+
+        if(isset($_POST['Raca'])){
+            $raca = $_POST['Raca'];
+            $especie = $_POST['Especie'];
+            $RacaSQL = $conexao->query("SELECT * FROM racas WHERE Nome = '$raca' AND IDEspecies = '$especie'");
+            
+            if(mysqli_num_rows($RacaSQL) >= 1){
+                echo '
+                <div class="container">
+                    <div class="alert alert-danger" role="alert">
+                        Raça já cadastrada!
+                    </div>
+                </div>
+                ';
+            }else{
+            
+                $conexao->query("INSERT INTO racas (IDEspecies, Nome) VALUES ('$especie', '$raca')");
+            
+                echo '
+                <div class="container">
+                    <div class="alert alert-success" role="alert">
+                        Salvo com sucesso!
+                    </div>
+                </div>
+                ';
+            }
+        }
     ?>
 
   <div class="container-fluid">
     <h1 class="mt-4">Cadastro de Raças</h1>
 
-    <form action="./cadastroraca_funcao.php" method="POST">
+    <form action="#" method="POST">
 
         <div class="form-row">
             <div class="col-md-6 mb-4">

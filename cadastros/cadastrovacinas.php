@@ -22,12 +22,38 @@
 
         <?php
             require('./cabecalho.php');
+
+            if(isset($_POST['Nome'])){
+                $nome = $_POST['Nome'];
+                $descricao = $_POST['Descricao'];
+                $doses = $_POST['NumeroDoses'];
+                $tipointervalo = $_POST['TipoIntervalo'];
+                $intervalo = $_POST['Intervalo'];
+                $revacinacao = $_POST['Revacinacao'];
+                $login = $_COOKIE['login'];
+
+                $Usuario = mysqli_fetch_array($conexao->query("SELECT * FROM usuarios WHERE Email = '$login'"));
+                $IDUsuario = $Usuario['ID'];
+
+                $conexao->query("INSERT INTO vacinas 
+                (`Nome`, `Descricao`, `NumeroDoses`, `IntervaloDoses`, `TipoIntervaloVacinas`, `RevacinacaoAtual`, `DataInclusao`, `UsuarioInclusao`)
+                VALUES
+                ('$nome', '$descricao', '$doses', '$intervalo', '$tipointervalo', '$revacinacao', NOW(), '$IDUsuario')");
+
+                echo '
+                <div class="container">
+                    <div class="alert alert-success" role="alert">
+                        Salvo com sucesso!
+                    </div>
+                </div>
+                ';
+            }
         ?>
 
       <div class="container-fluid">
         <h1 class="mt-4">Nova Vacina</h1>
 
-        <form action="./cadastrovacinas_funcao.php" method="POST">
+        <form action="#" method="POST">
             <div class="form-row">
                 <div class="col-md-10 mb-4">
                     <label for="">Nome:</label>
