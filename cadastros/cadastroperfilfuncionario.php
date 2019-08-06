@@ -20,6 +20,46 @@
 
     <?php
         require('./cabecalho.php');
+
+        if(isset($_POST['Nome'])){
+            $nome = $_POST['Nome'];
+
+            if($_POST['ID'] != NULL){
+                $ID = $_POST['ID'];
+                $conexao->query("UPDATE `tipofuncionarios` SET `Nome`='$nome' WHERE ID = '$ID'");
+            
+                echo '
+                <div class="container">
+                    <div class="alert alert-success" role="alert">
+                        Alterado com sucesso!
+                    </div>
+                </div>
+                ';
+            
+            }else{
+            
+                $Verifica = $conexao->query("SELECT * FROM tipofuncionarios WHERE Nome = '$nome'");
+            
+                if(mysqli_num_rows($Verifica)>=1){
+                    echo '
+                    <div class="container">
+                        <div class="alert alert-danger" role="alert">
+                            Perfil já cadastrado!
+                        </div>
+                    </div>
+                    ';
+                }else{
+                    $conexao->query("INSERT INTO tipofuncionarios (Nome, Ativo) VALUES ('$nome', 1)") or die("Ops, algo deu errado.");
+                    echo '
+                    <div class="container">
+                        <div class="alert alert-success" role="alert">
+                            Salvo com sucesso!
+                        </div>
+                    </div>
+                    ';
+                }
+            }
+        }
     ?>
 
   <div class="container-fluid">
@@ -38,35 +78,6 @@
                 <label for="">ID:</label>
                 <input type="text" name="ID" id="invisible" class="form-control" placeholder="" value="<?php echo isset($_GET['ID']) == NULL ? "" : $_GET['ID']?>">
             </div>
-
-        <?php
-        if(!isset($_POST['ID']) && !isset($_POST['Nome'])){
-            echo '';
-        }else{
-
-
-            $nome = $_POST['Nome'];
-
-            if($_POST['ID'] != NULL){
-                $ID = $_POST['ID'];
-                $conexao->query("UPDATE `tipofuncionarios` SET `Nome`='$nome' WHERE ID = '$ID'");
-            
-                header("Location:./perfilfuncionario.php");
-            
-            }else{
-            
-                $Verifica = $conexao->query("SELECT * FROM tipofuncionarios WHERE Nome = '$nome'");
-            
-                if(mysqli_num_rows($Verifica)>=1){
-                    echo '<script>alert("Perfil já cadastrado");window.location.href("cadastroperfilfuncionario.php")</script>';
-                }else{
-                    $conexao->query("INSERT INTO tipofuncionarios (Nome, Ativo) VALUES ('$nome', 1)") or die("Ops, algo deu errado.");
-                
-                    header("Location:./perfilfuncionario.php");
-                }
-            }
-        }
-        ?>
 
     </form>
 

@@ -22,13 +22,62 @@
 
         <?php
             require('./cabecalho.php');
+
+            if(isset($_POST['CNPJ'])){
+                $nomefantasia = $_POST['NomeFantasia'];
+                $razaosocial = $_POST['RazaoSocial'];
+                $cnpj = $_POST['CNPJ'];
+                $inscricaoestadual = $_POST['InscricaoEstadual'];
+                $telefone = $_POST['Telefone'];
+                $fax = $_POST['Fax'];
+                $cep = $_POST['CEP'];
+                $rua = $_POST['Rua'];
+                $numero = $_POST['Numero'];
+                $bairro = $_POST['Bairro'];
+                $cidade = $_POST['Cidade'];
+                $uf = $_POST['Estado'];
+                $complemento = $_POST['Complemento'];
+                $email = $_POST['Email'];
+                $observacao = $_POST['Observacao'];
+
+                $login = $_COOKIE["login"];
+
+                $Usuario = mysqli_fetch_array($conexao->query("SELECT * FROM usuarios WHERE Email = '$login'"));
+                $IDUsuario = $Usuario['ID'];
+                        
+                $Verifica = $conexao->query("SELECT * FROM laboratorios WHERE CNPJ = '$cnpj'");
+                        
+                if(mysqli_num_rows($Verifica) >= 1){
+                    echo '
+                    <div class="container">
+                        <div class="alert alert-danger" role="alert">
+                            Laboratorio já cadastrado!
+                        </div>
+                    </div>
+                    ';
+                }else{
+                
+                    $conexao->query("INSERT INTO laboratorios 
+                    (`NomeFantasia`, `RazaoSocial`, `CNPJ`, `IE`, `Rua`, `Numero`, `Complemento`, `Bairro`, `Cidade`, `UF`, `Cep`, `Telefone`, `Fax`, `Email`, `Observacao`, `DataInclusao`, `UsuarioInclusao`, `Ativo`) 
+                    VALUES 
+                    ('$nomefantasia', '$razaosocial', '$cnpj', '$inscricaoestadual', '$rua', '$numero', '$complemento', '$bairro', '$cidade', '$uf', '$cep', '$telefone', '$fax', '$email', '$observacao', NOW(), '$IDUsuario', 1)");
+            
+                    echo '
+                    <div class="container">
+                        <div class="alert alert-success" role="alert">
+                            Salvo com sucesso!
+                        </div>
+                    </div>
+                    ';
+                }
+            }
         ?>
 
       <div class="container-fluid">
         <h1 class="mt-4">Novo Laboratorio</h1>
 
         <hr>
-    <form action="./cadastrolaboratorios_funcao.php" method="POST">
+    <form action="#" method="POST">
 
         <div class="form-row">
             <div class="col-md-5 mb-4">

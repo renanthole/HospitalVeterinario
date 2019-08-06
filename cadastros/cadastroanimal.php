@@ -17,12 +17,6 @@
   <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
   <script language="JavaScript" type="text/javascript" src="../MascaraValidacao.js"></script>
 
-  <style>
-    #ui-menu-item{
-       background: red; /*fundo vermelho*/
-    }
-  </style>
-
 </head>
 
 <body>
@@ -36,14 +30,42 @@
     <div id="page-content-wrapper">
 
         <?php
-            require('./cabecalho.php');
+        require('./cabecalho.php');
+
+        if(isset($_POST['IDCliente'])){
+
+          $usuario = $_COOKIE['login'];
+          $idcliente = $_POST['IDCliente'];
+          $especie = $_POST['Especie'];
+          $nome = $_POST['Nome'];
+          $datanascimento = $_POST['DataNascimento'];
+          $porte = $_POST['Porte'];
+          $raca = $_POST['IDRaca'];
+          $peso = $_POST['Peso'];
+          $sexo = $_POST['Sexo'];
+          $castrado = $_POST['Castrado'];
+
+          $conexao->query("INSERT INTO animais 
+          (IDClientes, IDEspecies, IDRacas, IDPortes, Nome, DataNascimento, Peso, Sexo, Castrado, Obito, DataCadastro, UsuarioCadastro, Ativo)
+          VALUES
+          ('$idcliente', '$especie', '$raca', '$porte', '$nome', '$datanascimento', '$peso', '$sexo', '$castrado', 0, NOW(), '$usuario', 1)");
+
+          echo '
+          <div class="container">
+              <div class="alert alert-success" role="alert">
+                  Salvo com sucesso!
+              </div>
+          </div>
+          ';
+
+        }
         ?>
 
       <div class="container-fluid">
         <h1 class="mt-4">Cadastrar Animal</h1>
 
         
-        <form action="./cadastroanimal_funcao.php" method="POST">
+        <form action="#" method="POST">
         <h4 class="mt-4">Dados do Cliente</h4>
         <div class="form-row">
             <div class="col-md-2 mb-3">

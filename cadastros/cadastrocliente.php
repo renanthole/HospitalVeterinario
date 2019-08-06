@@ -38,14 +38,53 @@
     
     <div id="page-content-wrapper">
 
-        <?php
-            require('./cabecalho.php');
-        ?>
+      <?php
+        require('./cabecalho.php');
+        if(isset($_POST['cpf'])){
+          $usuario = $_COOKIE['login'];
+          $nome = $_POST['Nome'];
+          $nascimento = $_POST['DataNascimento'];
+          $celular = $_POST['Celular'];
+          $telefone = $_POST['Telefone'];
+          $email = $_POST['Email'];
+          $cpf = $_POST['CPF'];
+          $rg = $_POST['RG'];
+          $cep = $_POST['CEP'];
+          $rua = $_POST['Rua'];
+          $bairro = $_POST['Bairro'];
+          $numero = $_POST['Numero'];
+          $cidade = $_POST['Cidade'];
+          $estado = $_POST['Estado'];
+          $ConsultaSQL = $conexao->query("SELECT * FROM clientes WHERE CPF = '$cpf' OR RG = '$rg'");
+          if(mysqli_num_rows($ConsultaSQL)>=1){
+            echo '
+            <div class="container">
+                <div class="alert alert-danger" role="alert">
+                    Cliente já cadastrado!
+                </div>
+            </div>
+            ';
+          }else{
+            $conexao->query(
+            "INSERT INTO clientes
+             (Nome, DataNascimento, Celular, Telefone, Email, CPF, RG, CEP, Rua, Bairro, Numero, Cidade, Estado, Ativo, DataCadastro, UsuarioCadastro)
+             VALUES
+             ('$nome', '$nascimento', '$celular', '$telefone', '$email', '$cpf', '$rg', '$cep', '$rua', '$bairro', '$numero', '$cidade', '$estado', 1, NOW(), '$usuario')");
+             echo '
+             <div class="container">
+                 <div class="alert alert-success" role="alert">
+                     Salvo com sucesso!
+                 </div>
+             </div>
+             ';
+          }
+        }
+      ?>
 
       <div class="container-fluid">
         <h1 class="mt-4">Novo Cliente</h1>
 
-        <form action="./cadastrocliente_funcao.php" method="POST">
+        <form action="#" method="POST">
           <div class="form-row">
             <div class="col-md-6 mb-3">
               <label for="validationDefault01">Nome</label>

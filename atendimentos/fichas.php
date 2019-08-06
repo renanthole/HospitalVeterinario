@@ -7,19 +7,28 @@
 </ul>
 <div class="container-fluid">
   <div class="tab-content">
-      <div id="FichaClinica" class="tab-pane fade in active">
+      <div id="FichaClinica" class="tab-pane in active">
           <?php require("fichaclinica.php");?>
       </div>
-      <div id="Receituario" class="tab-pane fade">
-          <?php require("receituario.php");?>
+      <div id="Receituario" class="tab-pane">
+          <?php
+          
+          if(!isset($_GET['Receituario'])){
+            require("receituario.php");
+          }
+          else{
+            $Receituario = $_GET['Receituario'];
+            require("receituario.php?Receituario=".$Receituario);
+          }
+          ?>
       </div>
-      <div id="FichaInternacao" class="tab-pane fade">
+      <div id="FichaInternacao" class="tab-pane">
         <?php require("fichainternacao.php");?>
       </div>
-      <div id="FichaCirurgia" class="tab-pane fade">
+      <div id="FichaCirurgia" class="tab-pane">
         <?php require("fichacirurgia.php");?>
       </div>
-      <div id="AltaMedica" class="tab-pane fade">
+      <div id="AltaMedica" class="tab-pane">
         <?php require("altamedica.php");?>
       </div>
   </div>

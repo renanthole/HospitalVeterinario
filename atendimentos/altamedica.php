@@ -22,6 +22,26 @@ if(!isset($_POST['NomeMotivoAltas'])){
          IDMotivoAlta = '$MotivoAltas', DataAlta = NOW(), Ativo = 0
          WHERE ID = '$IDAtendimento'
         ");
+
+    $Leito = mysqli_fetch_assoc($conexao->query("SELECT * FROM atendimentos WHERE ID = '$IDAtendimento'"));
+    $IDLeito = $Leito['IDLeitos'];
+
+    $conexao->query(
+        "UPDATE leitos SET
+         Disponivel = 1
+         WHERE ID = '$IDLeito'
+        ");
+
+    echo '
+    <br />
+    <div class="alert alert-success" role="alert">
+        Salvo!
+    </div>
+    <script>
+    setTimeout(function(){
+        window.location.href="./listaatendimentos.php"
+    }, 4000);
+    </script>';
 }
 
 ?>

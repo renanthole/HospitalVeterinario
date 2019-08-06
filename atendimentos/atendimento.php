@@ -57,6 +57,7 @@
   <script type='text/javascript' src="../js/autocompletes.js"></script>
   <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
   <script type='text/javascript' src="../js/completemotivoalta.js"></script>
+  <script type='text/javascript' src="../js/completeprescricao.js"></script>
 </body>
 
 </html>

@@ -31,6 +31,35 @@
 
         <?php
             require('./cabecalho.php');
+
+            if(isset($_POST['Nome'])){
+                $tipoanimais = $_POST['TipoAnimais'];
+                $unidades = $_POST['Unidade'];
+                $nome = $_POST['Nome'];
+                $codigobarras = $_POST['CodigoBarras'];
+                $descricao = $_POST['Descricao'];
+                $fornecador = $_POST['IDFornecedor'];
+                $custo = $_POST['Custo'];
+                $venda = $_POST['PrecoVenda'];
+                $peso = $_POST['Peso'];
+                $email = $_COOKIE['login'];
+        
+                $Usuario = mysqli_fetch_array($conexao->query("SELECT * FROM usuarios WHERE Email = '$email'"));
+                $IDUsuario = $Usuario['ID'];
+        
+                $conexao->query("INSERT INTO 
+                produtos 
+                (`IDUsuario`, `IDFornecedor`, `IDTipoanimais`, `IDUnidades`, `Nome`, `CodigoBarras`, `Descricao`, `Custo`, `PrecoVenda`, `Peso`, `Ativo`, `DataInclusao`)
+                 VALUES ('$IDUsuario', '$fornecador', '$tipoanimais', '$unidades', '$nome', '$codigobarras', '$descricao', '$custo', '$venda', '$peso', 1, NOW())");
+        
+                echo '
+                <div class="container">
+                    <div class="alert alert-success" role="alert">
+                        Salvo com sucesso!
+                    </div>
+                </div>
+                ';
+            }
         ?>
 
       <div class="container-fluid">
@@ -38,7 +67,7 @@
 
         <hr>
 
-        <form action="./cadastroprodutos_funcao.php" method="POST">
+        <form action="#" method="POST">
         
             <div class="form-row">
                 <div class="col-md-2 mb-4">

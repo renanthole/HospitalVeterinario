@@ -40,12 +40,61 @@
 
         <?php
             require('./cabecalho.php');
+
+            if(isset($_POST['Perfil'])){
+                $Perfil = $_POST['Perfil'];
+                $CRMV = $_POST['CRMV'];
+                $Nome = $_POST['Nome'];
+                $CPF = $_POST['CPF'];
+                $RG = $_POST['RG'];
+                $DataNascimento = $_POST['DataNascimento'];
+                $CEP = $_POST['CEP'];
+                $Rua = $_POST['Rua'];
+                $Bairro = $_POST['Bairro'];
+                $Numero = $_POST['Numero'];
+                $Cidade = $_POST['Cidade'];
+                $Estado = $_POST['Estado'];
+                $DataContratacao = $_POST['DataContratacao'];
+                $Celular = $_POST['Celular'];
+                $Telefone = $_POST['Telefone'];
+                $Email = $_POST['Email'];
+                $Usuario = $_COOKIE['login'];
+
+                $Verifica = $conexao->query("SELECT * FROM funcionarios WHERE CPF = '$CPF' OR RG = '$RG'");
+
+                if(mysqli_num_rows($ConsultaSQL)>=1){
+                    echo '
+                    <div class="container">
+                        <div class="alert alert-danger" role="alert">
+                            Espécie já cadastrado!
+                        </div>
+                    </div>
+                    ';
+                }else{
+                
+                    $conexao->query(
+                        "INSERT INTO `funcionarios`
+                        (`IDTipoFuncionarios`, `IDEmpresas`, `CRMV`, `Nome`, `DataNascimento`, `Celular`, `Telefone`, `Email`, `CPF`, `RG`, `CEP`, `Rua`, `Bairro`, `Numero`, `Cidade`, `Estado`, `DataContratacao`, `Ativo`, `DataCadastro`, `UsuarioCadastro`) 
+                        VALUES
+                        ('$Perfil', 1, '$CRMV', '$Nome', '$DataNascimento', '$Celular', '$Telefone', '$Email', '$CPF', '$RG', '$CEP', '$Rua', '$Bairro', '$Numero', '$Cidade', '$Estado', '$DataContratacao', 1, NOW(), '$Usuario')
+                        ");
+
+                    echo '
+                    <div class="container">
+                        <div class="alert alert-success" role="alert">
+                            Salvo com sucesso!
+                        </div>
+                    </div>
+                    ';
+                    
+                }
+            }
         ?>
 
       <div class="container-fluid">
         <h1 class="mt-4">Cadastro Funcionários</h1>
 
-        <form action="./cadastrofuncionario_funcao.php" method="POST">
+        <form action="#" method="POST">
 
             <div class="form-row">
                 <div class="col-md-3 mb-4">

@@ -15,15 +15,15 @@
         <tbody>
             <tr>
               <th scope="row">Medicamentos</th>
-              <td>Tomas</td>
+              <td></td>
             </tr>
             <tr>
               <th scope="row">Exames</th>
-              <td>Jacob</td>
+              <td></td>
             </tr>
             <tr>
               <th scope="row">Dietas</th>
-              <td>Larry the Bird</td>
+              <td></td>
             </tr>
         </tbody>
     </table>

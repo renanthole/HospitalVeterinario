@@ -20,12 +20,36 @@
 
     <?php
         require('./cabecalho.php');
+
+        if(isset($_POST['Nome'])){
+            $especie = $_POST['Nome'];
+            $EspecieSQL = $conexao->query("SELECT * FROM especies WHERE Nome = '$especie'");
+            
+            if(mysqli_num_rows($EspecieSQL) >= 1){
+                echo '
+                <div class="container">
+                    <div class="alert alert-danger" role="alert">
+                        Espécie já cadastrado!
+                    </div>
+                </div>
+                ';
+            }else{
+                $conexao->query("INSERT INTO especies (Nome) VALUES ('$especie')");
+                echo '
+                <div class="container">
+                    <div class="alert alert-success" role="alert">
+                        Salvo com sucesso!
+                    </div>
+                </div>
+                ';
+            }
+        }
     ?>
 
   <div class="container-fluid">
     <h1 class="mt-4">Nova Espécie</h1>
 
-    <form action="./cadastroespecies_funcao.php" method="POST">
+    <form action="#" method="POST">
 
         <div class="form-row">
             <div class="col-md-6 mb-4">

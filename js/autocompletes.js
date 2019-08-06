@@ -65,3 +65,11 @@ $().ready(function() {
     });
 });
 
+$().ready(function() {
+    $('#inputLeito').autocomplete('autocompleteleito.php', {
+        width: 715,
+        matchContains: true,
+        selectFirst: false
+    });
+});
+
