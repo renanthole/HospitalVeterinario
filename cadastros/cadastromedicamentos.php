@@ -25,21 +25,19 @@
 
             if(isset($_POST['Unidade'])){
                 $tipo = $_POST['TipoDeUso'];
-                $nome = $_POST['Nome'];
+                $nome = strtoupper($_POST['Nome']);
                 $unidade = $_POST['Unidade'];
-                $descricao = $_POST['Descricao'];
+                $descricao = strtoupper($_POST['Descricao']);
                 $posologia = $_POST['Posologia'];
                 $custo = $_POST['Custo'];
                 $venda = $_POST['PrecoVenda'];
-                $login = $_COOKIE['login'];
+                $login = strtoupper($_COOKIE['login']);
 
-                $Usuario = mysqli_fetch_array($conexao->query("SELECT * FROM usuarios WHERE Email = '$login'"));
-                $IDUsuario = $Usuario['ID'];
                 $conexao->query("INSERT INTO 
                 medicamentos 
-                (`IDTipoUso`, `Nome`, `Descricao`, `IDUnidades`, `Posologia`, `Custo`, `PrecoVenda`, `DataInclusao`, `IDUsuarios`, `Ativo`) 
+                (`IDTipoUso`, `IDUnidades`, `Nome`, `Descricao`, `Custo`, `PrecoVenda`, `DataInclusao`, `UsuarioCadastro`, `Ativo`) 
                 VALUES 
-                ('$tipo', '$nome', '$descricao', '$unidade', '$posologia', '$custo', '$venda', NOW(), '$IDUsuario', 1)");
+                ('$tipo', '$unidade', '$nome', '$descricao', '$custo', '$venda', NOW(), '$login', 1)");
                 echo '
                 <div class="container">
                     <div class="alert alert-success" role="alert">
@@ -62,7 +60,7 @@
                     <label for="">Tipo de uso:</label>
                     <select name="TipoDeUso" id="" class="form-control">
                         <?php
-                            $TiposDeUsoSLQ = $conexao->query("SELECT * FROM tiposdeuso");
+                            $TiposDeUsoSLQ = $conexao->query("SELECT * FROM tipouso");
 
                             while($TiposDeUso = mysqli_fetch_array($TiposDeUsoSLQ)){
                                 echo '<option value="'.$TiposDeUso['ID'].'">'.$TiposDeUso['Nome'].'</option>';
@@ -91,12 +89,6 @@
                 <div class="col-md-10 mb-4">
                     <label for="">Descrição:</label>
                     <textarea name="Descricao" class="form-control" cols="30" rows="3"></textarea>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="col-md-10 mb-4">
-                    <label for="">Posologia:</label>
-                    <textarea name="Posologia" class="form-control" cols="30" rows="3"></textarea>
                 </div>
             </div>
             <div class="form-row">

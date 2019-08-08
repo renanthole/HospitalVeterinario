@@ -13,7 +13,7 @@
         INNER JOIN animais n ON n.ID = a.IDAnimal
         INNER JOIN clientes c ON c.ID = n.IDClientes
         WHERE a.IDAnimal = '$IDAnimal'
-        ORDER BY a.DataInicio DESC
+        ORDER BY a.DataInicio DESC LIMIT 3
         ");
 
 echo '

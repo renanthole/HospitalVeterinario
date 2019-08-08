@@ -1,30 +1,30 @@
+<?php
+  if(isset($_POST['FichaInternado'])){
+    $FichaInternado = strtoupper($_POST['FichaInternado']);
+    $Usuario = $_COOKIE['login'];
+    $conexao->query(
+      "INSERT INTO fichainternacao 
+       (IDAtendimentos, Descricao, DataDocumento, UsuarioCadastro, Ativo)
+       VALUES
+       ('$IDAtendimento', '$FichaInternado', NOW(), '$Usuario', 1)
+      ");
+
+    echo '
+    <br />
+    <div class="alert alert-success" role="alert">
+        Salvo!
+    </div>
+    <script>
+    setTimeout(function(){
+        window.location.href="./atendimento.php?Atendimento='.$IDAtendimento.'"
+    }, 4000);
+    </script>';
+  }
+?>
 <form action="#" method="POST">
 <br />
-    <div class="form-row">
-        <div class="col-md-2">
-            <label for="">ID:</label>
-            <input type="text" class="form-control" name="IDProcedMed">
-        </div>
-        <div class="col-md-10">
-            <label for="">Procedimento/Medicações:</label>
-            <input type="text" class="form-control" name="NomeProcedMed">
-        </div>
-    </div>
-    <hr>
-    <table class="table table-hover">
-        <tbody>
-            <tr>
-              <th scope="row">Medicamentos</th>
-              <td></td>
-            </tr>
-            <tr>
-              <th scope="row">Exames</th>
-              <td></td>
-            </tr>
-            <tr>
-              <th scope="row">Dietas</th>
-              <td></td>
-            </tr>
-        </tbody>
-    </table>
+  <label for="">Ficha de Internação</label>
+  <textarea name="FichaInternado" class="form-control" cols="30" rows="10"></textarea>
+  <br />
+  <button class="btn btn-primary">Salvar</button>
 </form>

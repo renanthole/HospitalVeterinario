@@ -1,33 +1,30 @@
-<div class="form-row">
-    <div class="col-md-2 mb-4">
-        <label for="">ID:</label>
-        <input type="text" class="form-control" name="IDItem" id="" readonly>
+<?php
+  if(isset($_POST['Prescricao'])){
+    $Prescricao = strtoupper($_POST['Prescricao']);
+    $Usuario = $_COOKIE['login'];
+    $conexao->query(
+      "INSERT INTO prescricoes 
+       (IDAtendimentos, Descricao, DataDocumento, UsuarioCadastro, Ativo)
+       VALUES
+       ('$IDAtendimento', '$Prescricao', NOW(), '$Usuario', 1)
+      ");
+
+    echo '
+    <br />
+    <div class="alert alert-success" role="alert">
+        Salvo!
     </div>
-    <div class="col-md-8 mb-4">
-        <label for="">Prescrever:</label>
-        <input type="text" class="form-control" name="NomeItem" id="inputPrescricao">
-    </div>
-    <button type="submit" class="btn btn-info">Enviar</button>
-</div>
+    <script>
+    setTimeout(function(){
+        window.location.href="./atendimento.php?Atendimento='.$IDAtendimento.'"
+    }, 4000);
+    </script>';
+  }
+?>
 <form action="#" method="POST">
-    <div class="form-row">
-    <table class="table table-hover">
-        <tbody>
-            <tr>
-              <th scope="row">Medicamentos</th>
-              <?php
-                echo '<td></td>';
-              ?>
-            </tr>
-            <tr>
-              <th scope="row">Exames</th>
-              <td></td>
-            </tr>
-            <tr>
-              <th scope="row">Dietas</th>
-              <td></td>
-            </tr>
-        </tbody>
-    </table>
-    </div>
+<br />
+  <label for="">Prescrição:</label>
+  <textarea name="Prescricao" class="form-control" cols="30" rows="10"></textarea>
+  <br />
+  <button class="btn btn-primary">Salvar</button>
 </form>
