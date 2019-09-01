@@ -19,7 +19,9 @@ if(!isset($_POST['NomeMotivoAltas'])){
 
     $conexao->query(
         "UPDATE atendimentos SET
-         IDMotivoAlta = '$MotivoAltas', DataAlta = NOW(), Ativo = 0
+         IDMotivoAlta = '$MotivoAltas',
+         DataAlta = NOW(),
+         Ativo = 0
          WHERE ID = '$IDAtendimento'
         ");
 

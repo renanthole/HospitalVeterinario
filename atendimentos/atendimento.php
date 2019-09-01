@@ -28,13 +28,13 @@
   <div class="container-fluid">
 
     <div class="tab-content">
-      <div id="Fichas" class="tab-pane fade in active">
+      <div id="Fichas" class="tab-pane in active">
           <?php require("fichas.php");?>
       </div>
-      <div id="Prescricoes" class="tab-pane fade">
+      <div id="Prescricoes" class="tab-pane">
         <?php require("prescricoes.php");?>
       </div>
-      <div id="Documentos" class="tab-pane fade">
+      <div id="Documentos" class="tab-pane">
         <?php require("documentos.php");?>
       </div>
     </div>
@@ -43,7 +43,7 @@
   
   </div>
 <!-- /#page-content-wrapper -->
-<?php require('./historico.php'); ?>
+<?php //require('./historico.php'); ?>
 </div>
 <!-- /#wrapper -->
 

@@ -27,17 +27,10 @@
 </head>
 <body>
 
-<div class="d-flex" id="wrapper">
-
-<?php
-    require('./menulateral.php');
-?>
-
-<div id="page-content-wrapper">
-
     <?php
         require('./cabecalho.php');
 
+    if(isset($_POST['CPF'])){
         $Usuario = $_GET['login'];
         $Usuario = mysqli_fetch_object($conexao->query("SELECT * FROM usuarios WHERE Usuario = '$Usuario'"));
 
@@ -78,6 +71,7 @@
             ';
         
         }
+    }
     ?>
 
   <div class="container-fluid">
@@ -137,14 +131,10 @@
         </div>
 
         <button class="btn btn-primary">Cadastrar</button>
-        <a href="./cadastros.php" class="btn btn-secondary">Voltar</a>
+        <a href="./" class="btn btn-secondary">Voltar</a>
     </form>
 
-</div>
-<!-- /#page-content-wrapper -->
 
-</div>
-<!-- /#wrapper -->
 
 
 

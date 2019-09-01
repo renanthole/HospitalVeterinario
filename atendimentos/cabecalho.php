@@ -12,21 +12,44 @@
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>-->
+  
 
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
   <div class="container">
+  
   <?php
     if(isset($_GET['Atendimento'])){
     echo  '<img src="../img/desconhecido.png" alt="" width="65px" height="50px" ><!-- ONDE FICA A FOTO DO ANIMAL -->';
+    }else{
+    echo  '
+    <ul class="nav justify-content">
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Atendimento
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+          <a class="dropdown-item" href="./agendamentos.php">Agendamentos</a>
+          <a class="dropdown-item" href="./listaatendimentos.php">Atendimentos</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="./novoagendamento.php">Novo Agendamento</a>
+          <a class="dropdown-item" href="./novoatendimento.php">Novo Atendimento</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="./cadastrousuario.php">Alterar Agendamento</a>
+          <a class="dropdown-item" href="./cadastrousuario.php">Alterar Atendimento</a>
+        </div>
+      </li>
+    </ul>
+    ';
     }
   ?>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
 
       <?php
-
+      include("../classes/conexao.php");
       if(isset($_GET['Atendimento'])){
         
         $IDAtendimento = $_GET['Atendimento'];
@@ -89,25 +112,27 @@
 
       </ul>
     </div>
+
     <ul class="nav justify-content-end">
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            Atendimentos
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-            <a class="dropdown-item" href="#">Agendamentos</a>
-            <a class="dropdown-item" href="./listaatendimentos.php">Lista de Pacientes</a>
-            <div class="dropdown-divider"></div>
-            <a class="dropdown-item" href="./novoatendimento.php">Novo Atendimento</a>
-          </div>
-        </li>
-        <li class="nav-item active">
-          <a class="nav-link" href="../">Inicio <span class="sr-only">(current)</span></a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../sair.php">Sair</a>
-        </li>
-      </ul>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Modulos
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+          <a class="dropdown-item" href=".">Atendimento</a>
+          <a class="dropdown-item" href="../cadastros/">Cadastro</a>
+          <!--<div class="dropdown-divider"></div>-->
+          <a class="dropdown-item" href="./novoatendimento.php">Estoque</a>
+          <a class="dropdown-item" href="./novoatendimento.php">Financeiro</a>
+        </div>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href="../">Inicio <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="../sair.php">Sair</a>
+      </li>
+    </ul>
   </div>
 </nav>
 </body>

@@ -1,8 +1,27 @@
+<?php
+    $IDAtendimento = $_GET['Atendimento'];
+
+    $TipoAtendimento = mysqli_fetch_assoc($conexao->query(
+      "SELECT a.IDTipoAtendimento AS IDTipoAtendimento, t.Nome AS NomeTipoAtendimento FROM
+       atendimentos a
+       INNER JOIN tipoatendimento t ON t.ID = a.IDTipoAtendimento
+       WHERE a.ID = '$IDAtendimento'"
+    ));
+
+    $IDTipoAtendimento = $TipoAtendimento['NomeTipoAtendimento'];
+?>
+
 <ul class="nav nav-tabs">
     <li class="active"><a data-toggle="tab" href="#FichaClinica">Ficha Clínica</a></li>
     <li><a data-toggle="tab" href="#Receituario">Receituário</a></li>
     <li><a data-toggle="tab" href="#FichaInternacao">Ficha de Internação</a></li>
+    <?php
+      if($IDTipoAtendimento == "INTERNACAO"){
+    ?>
     <li><a data-toggle="tab" href="#FichaCirurgia">Ficha Cirúrgica</a></li>
+    <?php
+      }
+    ?>
     <li><a data-toggle="tab" href="#AltaMedica">Alta Médica</a></li>
 </ul>
 <div class="container-fluid">
@@ -11,16 +30,7 @@
           <?php require("fichaclinica.php");?>
       </div>
       <div id="Receituario" class="tab-pane">
-          <?php
-          
-          if(!isset($_GET['Receituario'])){
-            require("receituario.php");
-          }
-          else{
-            $Receituario = $_GET['Receituario'];
-            require("receituario.php?Receituario=".$Receituario);
-          }
-          ?>
+          <?php require("receituario.php"); ?>
       </div>
       <div id="FichaInternacao" class="tab-pane">
         <?php require("fichainternacao.php");?>

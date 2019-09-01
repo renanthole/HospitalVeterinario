@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,56 +9,30 @@
 
 <body>
 
-  <div class="d-flex" id="wrapper">
+<?php
+  require('./cabecalho.php');
+?>
 
-    <?php
-        require('./menulateral.php');
-    ?>
-    
-    <div id="page-content-wrapper">
-
-        <?php
-            require('./cabecalho.php');
-        ?>
-
-      <div class="container-fluid">
-        <h1 class="mt-4">Atendimentos</h1>
-        <hr>
-        <ul class="nav nav-tabs">
-            <li class="active"><a data-toggle="tab" href="#Urgencia">Urgência</a></li>
-            <li><a data-toggle="tab" href="#Internacoes">Internações</a></li>
-            <li><a data-toggle="tab" href="#Ambulatorio">Ambulatório</a></li>
-        </ul>
-
-        <div class="tab-content">
-            <div id="Urgencia" class="tab-pane fade in active">
-                <?php require("listaurgencia.php");?>
-            </div>
-    
-            <div id="Internacoes" class="tab-pane fade">
-              <?php require("listainternacao.php");?>
-            </div>
-    
-            <div id="Ambulatorio" class="tab-pane fade">
-              <?php require("listaambulatorio.php");?>
-            </div>
-        </div>
+<div class="container-fluid">
+  <h1 class="mt-4">Atendimentos</h1>
+  <hr>
+  <ul class="nav nav-tabs">
+      <li class="active"><a data-toggle="tab" href="#Urgencia">Urgência</a></li>
+      <li><a data-toggle="tab" href="#Internacoes">Internações</a></li>
+      <li><a data-toggle="tab" href="#Ambulatorio">Ambulatório</a></li>
+  </ul>
+  <div class="tab-content">
+      <div id="Urgencia" class="tab-pane in active">
+          <?php require("listaurgencia.php");?>
       </div>
-    </div>
-    <!-- /#page-content-wrapper -->
-
+      <div id="Internacoes" class="tab-pane">
+        <?php require("listainternacao.php");?>
+      </div>
+      <div id="Ambulatorio" class="tab-pane">
+        <?php require("listaambulatorio.php");?>
+      </div>
   </div>
-  <!-- /#wrapper -->
-
-  <!--<script src="../vendor/jquery/jquery.min.js"></script>
-  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>-->
-
-  <script>
-    $("#menu-toggle").click(function(e) {
-      e.preventDefault();
-      $("#wrapper").toggleClass("toggled");
-    });
-  </script>
+</div>
 
 </body>
 

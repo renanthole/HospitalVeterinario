@@ -26,7 +26,7 @@
 
     echo '
     <div class="alert alert-success" role="alert">
-        Salvooo!
+        Salvo!
     </div>
     <script>
     setTimeout(function(){
@@ -36,5 +36,4 @@
     }
 
     ?>
-
 </form>

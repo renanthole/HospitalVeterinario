@@ -7,7 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
     <script src="main.js"></script>
-    <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/simple-sidebar.css" rel="stylesheet">
     <link href="../css/3-col-portfolio.css" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.1/jquery.min.js"></script>
@@ -20,42 +19,23 @@
     <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
 </head>
 <body>
-
-<div class="d-flex" id="wrapper">
-
 <?php
-    require('./menulateral.php');
+    require('./cabecalho.php');
 ?>
 
-<div id="page-content-wrapper">
+<style>
+body{
+  background-image: url('../img/fundo.jpg');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center; 
+  background-color: white;
+}
+</style>
 
-    <?php
-        require('./cabecalho.php');
-    ?>
-
-  <div class="container-fluid">
-    <h1 class="mt-4">Atendimentos</h1>
-    <hr>
-    <a href="./agendamentos.php">Agendamentos</a><br />
-    <a href="./novoatendimento.php">Novo Atendimento</a><br />
-    <hr>
-    <a href="./listaatendimentos.php">Atendimentos</a>
-  </div>
-</div>
-<!-- /#page-content-wrapper -->
-
-</div>
-<!-- /#wrapper -->
 
 <script src="../vendor/jquery/jquery.min.js"></script>
 <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-<script>
-$("#menu-toggle").click(function(e) {
-  e.preventDefault();
-  $("#wrapper").toggleClass("toggled");
-});
-</script>
-    
 </body>
 </html>

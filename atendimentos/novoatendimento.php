@@ -14,64 +14,51 @@
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
 
 </head>
-
 <body>
 
-  <div class="d-flex" id="wrapper">
-
-    <?php
-        require('./menulateral.php');
-    ?>
-    
-    <div id="page-content-wrapper">
-
-        <?php
-            require('./cabecalho.php');
-        ?>
-
+<?php
+  require('./cabecalho.php');
+  if(!isset($_POST['IDAnimal'])){
+  }else{
+    $IDAnimal = $_POST['IDAnimal'];
+    $TipoAtendimento = $_POST['TipoAtendimento'];
+    $IDMedico = $_POST['IDMedico'];
+    $Leito = $_POST['IDLeito'];
+    $VerificaAtendimentoSQL = $conexao->query("SELECT * FROM atendimentos WHERE IDAnimal = '$IDAnimal' AND Ativo = 1");
+    if(mysqli_num_rows($VerificaAtendimentoSQL)>=1){
+      $VerificaAtendimento = mysqli_fetch_assoc($VerificaAtendimentoSQL);
+      $IDAtendimentoAberto = $VerificaAtendimento['ID'];
+      echo '
+          <div class="alert alert-danger" role="alert">
+              Este animal já está passando por atendimento! Código do atendimento: '.$IDAtendimentoAberto.'
+          </div>';
+    }else{
+      $conexao->query(
+          "INSERT INTO atendimentos
+           (IDAnimal, IDTipoAtendimento, IDMedico, IDLeitos, DataInicio, Ativo) 
+           VALUES
+           ('$IDAnimal', '$TipoAtendimento', '$IDMedico', '$Leito', NOW(), 1)
+          ");
+      $conexao->query(
+          "UPDATE leitos SET Disponivel = 0
+           WHERE ID = '$Leito'
+          "
+          );
+        
+      $Atendimento = mysqli_fetch_assoc($conexao->query("SELECT * FROM atendimentos WHERE IDAnimal = '$IDAnimal' AND IDMedico = '$IDMedico' AND Ativo = 1"));
+      $IDAtendimentos = $Atendimento['ID'];
+        
+          echo '
+          <br />
+          <div class="alert alert-success" role="alert">
+              Atendimento Registrado! <a href="./relatorios/termoresp_report.php?Documento='.$IDAtendimentos.'" target="_blank" class="alert-link">Deseja imprimir o Termo de Responsabilidade?</a>
+          </div>';
+    }
+  }
+?>
       <div class="container-fluid">
         <h1 class="mt-4">Novo Atendimento</h1>
         <hr>
-
-        <?php
-
-          if(!isset($_POST['IDAnimal'])){
-
-          }else{
-            $IDAnimal = $_POST['IDAnimal'];
-            $TipoAtendimento = $_POST['TipoAtendimento'];
-            $IDMedico = $_POST['IDMedico'];
-            $Leito = $_POST['IDLeito'];
-
-            $conexao->query(
-                "INSERT INTO atendimentos
-                 (IDAnimal, IDTipoAtendimento, IDMedico, IDLeitos, DataInicio, Ativo) 
-                 VALUES
-                 ('$IDAnimal', '$TipoAtendimento', '$IDMedico', '$Leito', NOW(), 1)
-                ");
-
-            $conexao->query(
-                "UPDATE leitos SET Disponivel = 0
-                 WHERE ID = '$Leito'
-                "
-                );
-              
-            $Atendimento = mysqli_fetch_assoc($conexao->query("SELECT * FROM atendimentos WHERE IDAnimal = '$IDAnimal' AND IDMedico = '$IDMedico' AND Ativo = 1"));
-            $IDAtendimentos = $Atendimento['ID'];
-              
-                echo '
-                <br />
-                <div class="alert alert-success" role="alert">
-                    Atendimento Registrado!
-                </div>
-                <script>
-                setTimeout(function(){
-                    window.location.href="./relatorios/termoresp_report.php?Documento='.$IDAtendimentos.'"
-                }, 2000);
-                </script>';
-          }
-        ?>
-
         <form action="#" method="POST">
         <h4>Cliente</h4>
             <div class="form-row">
@@ -88,7 +75,16 @@
                   <input type="text" class="form-control" name="CPFCliente" placeholder="">
               </div> 
             </div>
-
+            <script>
+              $().ready(function() {
+                var cliente = $("#inputIDCliente").keyup();
+                    $('#inputAnimal').autocomplete('autocompleteanimal.php?cliente='+cliente, {
+                        width: 260,
+                        matchContains: true,
+                        selectFirst: true
+                    });
+                });//AutoComplete Atendimento - Animais do cliente
+            </script>
             <h4>Animal</h4>
             <div class="form-row">
               <div class="col-md-2 mb-4">
@@ -151,20 +147,15 @@
         </div>
 
         <button class="btn btn-primary">Salvar</button>
-        <a href="./atendimentos.php" class="btn btn-secondary">Cancelar</a>
+        <a href="./" class="btn btn-secondary">Cancelar</a>
         </form>
       </div>
-    </div>
-    <!-- /#page-content-wrapper -->
 
-  </div>
-  <!-- /#wrapper -->
-
-  <!--<script src="vendor/jquery/jquery.min.js"></script>-->
-  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-    <!-- BLOCO IMPORTANTE PARA CORRIGIR ERROS DE CONFLITO DE JQUERY -->
-    <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
+  <!--<script src="vendor/jquery/jquery.min.js"></script>
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>-->
+  <!-- BLOCO IMPORTANTE PARA CORRIGIR ERROS DE CONFLITO DE JQUERY -->
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
   <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
   <script type='text/javascript' src="../js/completecliente.js"></script>
   <script type='text/javascript' src="../js/completeanimal.js"></script>
@@ -174,14 +165,4 @@
   <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
 
 </body>
-
-  <script>
-    $("#menu-toggle").click(function(e) {
-      e.preventDefault();
-      $("#wrapper").toggleClass("toggled");
-    });
-  </script>
-
-</body>
-
 </html>

@@ -21,6 +21,16 @@
     </script>';
   }
 ?>
+<div class="row">
+  <div class="col-md-2 mb-4">
+    <label for="">ID:</label>
+    <input type="text" class="form-control" name="IDItemPrescrever" required>
+  </div>
+  <div class="col-md-10 mb-4">
+    <label for="">Nome:</label>
+    <input type="text" class="form-control" name="NomeItemPrescrever">
+  </div>
+</div>
 <form action="#" method="POST">
 <br />
   <label for="">Prescrição:</label>

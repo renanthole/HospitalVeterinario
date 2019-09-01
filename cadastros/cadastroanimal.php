@@ -7,27 +7,9 @@
   <title>Novo Animal</title>
   <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
   <link href="../css/simple-sidebar.css" rel="stylesheet" />
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-  <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
-  <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
-  <script type='text/javascript' src="../js/completecliente.js"></script>
-  <script type='text/javascript' src="../js/completeraca.js"></script>
-  <script type='text/javascript' src="../js/autocompletes.js"></script>
-  <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
-  <script language="JavaScript" type="text/javascript" src="../MascaraValidacao.js"></script>
-
 </head>
 
 <body>
-
-  <div class="d-flex" id="wrapper">
-
-    <?php
-        require('./menulateral.php');
-    ?>
-    
-    <div id="page-content-wrapper">
 
         <?php
         require('./cabecalho.php');
@@ -150,22 +132,13 @@
 
         </form>
       </div>
-    </div>
-    <!-- /#page-content-wrapper -->
-
-  </div>
-  <!-- /#wrapper -->
-
-  <!--<script src="vendor/jquery/jquery.min.js"></script>-->
-  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    $("#menu-toggle").click(function(e) {
-      e.preventDefault();
-      $("#wrapper").toggleClass("toggled");
-    });
-  </script>
-
+      <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
+  <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
+  <script type='text/javascript' src="../js/completecliente.js"></script>
+  <script type='text/javascript' src="../js/completeraca.js"></script>
+  <script type='text/javascript' src="../js/autocompletes.js"></script>
+  <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
+  <script language="JavaScript" type="text/javascript" src="../MascaraValidacao.js"></script>
 </body>
 
 </html>
