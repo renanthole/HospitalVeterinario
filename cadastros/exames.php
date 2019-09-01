@@ -19,7 +19,10 @@
 
     <?php
 
-        $ExamesSQL = $conexao->query("SELECT * FROM exames") or die("Erro");
+        $ExamesSQL = $conexao->query("SELECT * FROM exames") or die("
+        <div class='alert alert-danger' role='alert'>
+            Erro de conexão com o banco de dados!
+        </div>");
 
         echo '
         <table class="table">

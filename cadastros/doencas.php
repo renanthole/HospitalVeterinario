@@ -21,7 +21,10 @@
 
     <?php
 
-        $DoencasSQL = $conexao->query("SELECT * FROM Doencas");
+        $DoencasSQL = $conexao->query("SELECT * FROM Doencas") or die("
+        <div class='alert alert-danger' role='alert'>
+            Erro de conexão com o banco de dados!
+        </div>");
 
         echo '
         <table class="table">
