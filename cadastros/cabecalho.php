@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,8 +8,29 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-</head>
-<body>
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.min.js"
+    integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+    crossorigin="anonymous">
+  </script>
+  <script src="../js/consultacep.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.11/jquery.mask.min.js"></script>
+  <script type="text/javascript">
+    $("#telefone").mask("(00) 0000-0000");
+    $("#celular").mask("(00) 00000-0000");
+    $('#cpf').mask("000.000.000-00");
+  </script>
+  <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
+  <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
+  <script type='text/javascript' src="../js/completeraca.js"></script>
+  <script type='text/javascript' src="../js/autocompletes.js"></script>
+  <script type='text/javascript' src="../js/completefornecedor.js"></script>
+  <script type='text/javascript' src="../js/completefuncionario.js"></script>
+  <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
+  <script language="JavaScript" type="text/javascript" src="../MascaraValidacao.js"></script>
+
+  <title>SysVet Sistemas</title>
+
 
 <nav class="navbar navbar-default">
   <div class="container-fluid">
@@ -76,7 +97,4 @@
   </div>
 </nav>
 
-      
-    
-</body>
-</html>
+</head>

@@ -1,54 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Exames</title>
-</head>
+<?php require('./cabecalho.php'); ?>
 <body>
-
-    <?php
-        require('./cabecalho.php');
-    ?>
-
-  <div class="container-fluid">
-    <h1 class="mt-4">Exames</h1>
-
-    <a href="./cadastroespecies.php">Novo Exame</a>
-
-    <?php
-
-        $ExamesSQL = $conexao->query("SELECT * FROM exames") or die("
-        <div class='alert alert-danger' role='alert'>
-            Erro de conexão com o banco de dados!
-        </div>");
-
-        echo '
-        <table class="table">
-            <thead>
-              <tr>
-                <th scope="col">#</th>
-                <th scope="col">Espécie</th>
-              </tr>
-            </thead>
-            <tbody>';
-
-            while($Exames = mysqli_fetch_array($ExamesSQL)){
-
-        echo '
-              <tr>
-                <th scope="row">'.$Exames['ID'].'</th>
-                <td>'.$Exames['Nome'].'</td>';
-
-            }
-        echo '
-            </tbody>
-        </table>
-        ';
-
-    ?>
-  </div>
-
+<div class="container-fluid">
+  <h1 class="mt-4">Exames</h1>
+  <a href="./cadastroespecies.php">Novo Exame</a>
+  <?php
+      $ExamesSQL = $conexao->query("SELECT * FROM exames") or die("
+      <div class='alert alert-danger' role='alert'>
+          Erro de conexão com o banco de dados!
+      </div>");
+      echo '
+      <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Espécie</th>
+            </tr>
+          </thead>
+          <tbody>';
+          while($Exames = mysqli_fetch_array($ExamesSQL)){
+          echo '
+          <tr>
+            <th scope="row">'.$Exames['ID'].'</th>
+            <td>'.$Exames['Nome'].'</td>
+          </tr>';
+          }
+      echo '
+          </tbody>
+      </table>
+      ';
+  ?>
+</div>
 </body>
 </html>

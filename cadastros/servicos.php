@@ -1,34 +1,13 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-
-  <meta charset="utf-8">
-  <title>Serviços</title>
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/simple-sidebar.css" rel="stylesheet">
-
-</head>
-
+<?php require('./cabecalho.php'); ?>
 <body>
-
-
-        <?php
-            require('./cabecalho.php');
-        ?>
-
-      <div class="container-fluid">
-        <h1 class="mt-4">Serviços</h1>
-
-        <a href="./cadastroservicos.php">Novo Serviço</a>
-
-<?php
-
+<div class="container-fluid">
+  <h1 class="mt-4">Serviços</h1>
+  <a href="./cadastroservicos.php">Novo Serviço</a>
+  <?php
     $ServicosSQL = $conexao->query("SELECT * FROM servicos") or die("
     <div class='alert alert-danger' role='alert'>
         Erro de conexão com o banco de dados!
     </div>");
-
     echo '
     <table class="table">
         <thead>
@@ -40,25 +19,20 @@
           </tr>
         </thead>
         <tbody>';
-
         while($Servicos = mysqli_fetch_array($ServicosSQL)){
-
-    echo '
+          echo '
           <tr>
             <th scope="row">'.$Servicos['ID'].'</th>
             <td>'.$Servicos['Nome'].'</td>
             <td>'.$Servicos['IntervaloDoses'].' '.$Servicos['TipoIntervaloServicos'].'</td>
-            <td>'.$Servicos['NumeroDoses'].'</td>';
-
+            <td>'.$Servicos['NumeroDoses'].'</td>
+          </tr>';
         }
     echo '
         </tbody>
     </table>
     ';
-
-?>
-      </div>
-
+  ?>
+</div>
 </body>
-
 </html>

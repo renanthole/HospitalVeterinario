@@ -1,34 +1,13 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-
-  <meta charset="utf-8">
-  <title>Laboratorio</title>
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/simple-sidebar.css" rel="stylesheet">
-
-</head>
-
+<?php require('./cabecalho.php'); ?>
 <body>
-
-
-        <?php
-            require('./cabecalho.php');
-        ?>
-
-      <div class="container-fluid">
-        <h1 class="mt-4">Laboratorios</h1>
-
-        <a href="./cadastrolaboratorios.php">Novo Laboratorio</a>
-
-<?php
-
+<div class="container-fluid">
+  <h1 class="mt-4">Laboratorios</h1>
+  <a href="./cadastrolaboratorios.php">Novo Laboratorio</a>
+  <?php
     $LaboratoriosSQL = $conexao->query("SELECT * FROM laboratorios") or die("
     <div class='alert alert-danger' role='alert'>
         Erro de conexão com o banco de dados!
     </div>");
-
     echo '
     <table class="table">
         <thead>
@@ -40,28 +19,20 @@
           </tr>
         </thead>
         <tbody>';
-
         while($Laboratorios = mysqli_fetch_array($LaboratoriosSQL)){
-
-    echo '
+          echo '
           <tr>
             <th scope="row">'.$Laboratorios['ID'].'</th>
             <td>'.$Laboratorios['NomeFantasia'].'</td>
             <td>'.$Laboratorios['RazaoSocial'].'</td>
-            <td>'.$Laboratorios['CNPJ'].'</td>';
-
+            <td>'.$Laboratorios['CNPJ'].'</td>
+          </tr>';
         }
     echo '
         </tbody>
     </table>
     ';
-
-?>
-
-
-      </div>
-
-
+  ?>
+</div>
 </body>
-
 </html>

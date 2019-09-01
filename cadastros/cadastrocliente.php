@@ -1,37 +1,6 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-
-  <meta charset="utf-8">
-  <title>Cadastro</title>
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/simple-sidebar.css" rel="stylesheet">
-
-  <script
-    src="https://code.jquery.com/jquery-3.2.1.min.js"
-    integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
-    crossorigin="anonymous">
-  </script>
-
-  <script src="../js/consultacep.js"></script>
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.11/jquery.mask.min.js"></script>
-
-  <script type="text/javascript">
-    $("#telefone").mask("(00) 0000-0000");
-    $("#celular").mask("(00) 00000-0000");
-    $('#cpf').mask("000.000.000-00");
-    
-    </script>
-
-</head>
-
-<body>
+<?php require('./cabecalho.php'); ?>
 
 <?php
-  require('./cabecalho.php');
   if(isset($_POST['CPF'])){
     $usuario = $_COOKIE['login'];
     $nome = $_POST['Nome'];
@@ -65,72 +34,71 @@
        echo '
        <div class="container-fluid">
            <div class="alert alert-success" role="alert">
-               Salvo com sucesso!
+               Cliente Cadastrado!<a href="cadastroanimal.php?Cliente='.$cpf.'"> Deseja cadastrar os animais do cliente?</a>
            </div>
        </div>
        ';
     }
   }
 ?>
+<body>
 <div class="container-fluid">
   <h1 class="mt-4">Novo Cliente</h1>
-  <form action="#" method="POST">
-    <div class="form-row">
-      <div class="col-md-6 mb-3">
+  <form action="<?php $_SERVER['PHP_SELF']; ?>" method="POST">
+    <div class="row">
+      <div class="col-lg-6 mb-3">
         <label for="validationDefault01">Nome</label>
         <input type="text" class="form-control" name="Nome" id="validationDefault01" placeholder="Nome" required>
       </div>
-      <div class="col-md-4 mb-3">
+      <div class="col-lg-2 mb-3">
         <label for="">Data de Nascimento</label>
         <input type="date" class="form-control" name="DataNascimento" required>
       </div>
-    </div>
-    <div class="form-row">
-      <div class="col-md-3 mb-3">
-        <label for="validationDefault01">Celular</label>
-        <input type="text" class="form-control" name="Celular" id="celular" placeholder="Celular">
-      </div>
-      <div class="col-md-3 mb-3">
-        <label for="validationDefault02">Telefone</label>
-        <input type="text" class="form-control" name="Telefone" id="telefone" placeholder="Telefone">
-      </div>
-      <div class="col-md-4 mb-3">
-        <label for="">Email</label>
-        <input type="email" class="form-control" name="Email" placeholder="Email" required>
-      </div>
-    </div>
-    <div class="form-row">
-      <div class="col-md-4 mb-3">
+      <div class="col-lg-2 mb-3">
         <label for="validationDefault01">CPF</label>
         <input type="text" class="form-control" name="CPF" id="cpf" placeholder="CPF" required>
       </div>
-      <div class="col-md-4 mb-3">
+      <div class="col-lg-2 mb-3">
         <label for="validationDefault02">RG</label>
         <input type="text" class="form-control" name="RG" id="rg" placeholder="RG" required>
       </div>
     </div>
-    <div class="form-row">
-      <div class="col-md-2 mb-3">
+    <div class="row">
+      <div class="col-lg-3 mb-3">
+        <label for="validationDefault01">Celular</label>
+        <input type="text" class="form-control" name="Celular" id="celular" placeholder="Celular">
+      </div>
+      <div class="col-lg-3 mb-3">
+        <label for="validationDefault02">Telefone</label>
+        <input type="text" class="form-control" name="Telefone" id="telefone" placeholder="Telefone">
+      </div>
+      <div class="col-lg-4 mb-3">
+        <label for="">Email</label>
+        <input type="email" class="form-control" name="Email" placeholder="Email" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-2 mb-3">
         <label for="validationDefault05">CEP</label>
         <input type="text" class="form-control" name="CEP" id="cep" placeholder="CEP">
       </div>
-      <div class="col-md-4 mb-3">
+      <div class="col-lg-4 mb-3">
         <label for="validationDefault03">Rua</label>
         <input type="text" class="form-control" name="Rua" id="rua" placeholder="Rua" required>
       </div>
-      <div class="col-md-4 mb-3">
+      <div class="col-lg-4 mb-3">
         <label for="validationDefault03">Bairro</label>
         <input type="text" class="form-control" name="Bairro" id="bairro" placeholder="Bairro" required>
       </div>
-      <div class="col-md-2 mb-3">
+      <div class="col-lg-2 mb-3">
         <label for="validationDefault03">Numero</label>
         <input type="text" class="form-control" name="Numero" id="validationDefault03" placeholder="Numero" required>
       </div>
-      <div class="col-md-4 mb-3">
+      <div class="col-lg-4 mb-3">
         <label for="validationDefault03">Cidade</label>
         <input type="text" class="form-control" name="Cidade" id="cidade" placeholder="Cidade" required>
       </div>
-      <div class="col-md-4 mb-3">
+      <div class="col-lg-1 mb-3">
         <label for="validationDefault04">Estado</label>
         <input type="text" class="form-control" name="Estado" id="uf" placeholder="Estado" required>
       </div>

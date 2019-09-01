@@ -1,53 +1,34 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Cadastro de Raças</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
-    <script src="main.js"></script>
-</head>
-<body>
-
-
-    <?php
-        require('./cabecalho.php');
-
-        if(isset($_POST['Raca'])){
-            $raca = $_POST['Raca'];
-            $especie = $_POST['Especie'];
-            $RacaSQL = $conexao->query("SELECT * FROM racas WHERE Nome = '$raca' AND IDEspecies = '$especie'");
-            
-            if(mysqli_num_rows($RacaSQL) >= 1){
-                echo '
-                <div class="container">
-                    <div class="alert alert-danger" role="alert">
-                        Raça já cadastrada!
-                    </div>
+<?php require('./cabecalho.php'); ?>
+<?php
+    if(isset($_POST['Raca'])){
+        $raca = $_POST['Raca'];
+        $especie = $_POST['Especie'];
+        $RacaSQL = $conexao->query("SELECT * FROM racas WHERE Nome = '$raca' AND IDEspecies = '$especie'");
+        if(mysqli_num_rows($RacaSQL) >= 1){
+            echo '
+            <div class="container">
+                <div class="alert alert-danger" role="alert">
+                    Raça já cadastrada!
                 </div>
-                ';
-            }else{
-            
-                $conexao->query("INSERT INTO racas (IDEspecies, Nome) VALUES ('$especie', '$raca')");
-            
-                echo '
-                <div class="container">
-                    <div class="alert alert-success" role="alert">
-                        Salvo com sucesso!
-                    </div>
+            </div>
+            ';
+        }else{
+            $conexao->query("INSERT INTO racas (IDEspecies, Nome) VALUES ('$especie', '$raca')");
+            echo '
+            <div class="container">
+                <div class="alert alert-success" role="alert">
+                    Salvo com sucesso!
                 </div>
-                ';
-            }
+            </div>
+            ';
         }
-    ?>
-
-  <div class="container-fluid">
+    }
+?>
+<body>
+<div class="container-fluid">
     <h1 class="mt-4">Cadastro de Raças</h1>
-
     <form action="#" method="POST">
-
-        <div class="form-row">
+        <div class="row">
             <div class="col-md-6 mb-4">
                 <input type="text" name="Raca" class="form-control" placeholder="Raça">
             </div>
@@ -62,14 +43,9 @@
                 </select>
             </div>
         </div>
-
         <button class="btn btn-primary">Cadastrar</button>
         <a href="./racas.php" class="btn btn-secondary">Cancelar</a>
-
     </form>
-
-  </div>
-
-    
+</div>
 </body>
 </html>
