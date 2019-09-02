@@ -1,32 +1,15 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-
-  <meta charset="utf-8">
-  <title>Atendimento</title>
-  
-
-  <?php require('../classes/conexao.php'); ?>
-
-</head>
-
+<?php require('./cabecalho.php'); ?>
 <body>
-
-<div class="d-flex" id="wrapper">
-
-<?php
-    require('./opcoes.php');
-?>
-
-<div id="page-content-wrapper">
-
-    <?php
-        require('./cabecalho.php');
-    ?>
-
-  <div class="container-fluid">
-
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-sm-3 col-md-2 sidebar">
+      <ul class="nav nav-sidebar">
+        <li><a href="./listaatendimentos.php" class="list-group-item list-group-item-action bg-light">Lista de Pacientes</a></li>
+        <li><a data-toggle="tab" href="#Fichas" class="list-group-item list-group-item-action bg-light">Fichas</a></li>
+        <li><a data-toggle="tab" href="#Prescricoes" class="list-group-item list-group-item-action bg-light">Prescrições</a></li>
+        <li><a data-toggle="tab" href="#Documentos" class="list-group-item list-group-item-action bg-light">Documentos</a></li>
+      </ul>
+    </div>
     <div class="tab-content">
       <div id="Fichas" class="tab-pane in active">
           <?php require("fichas.php");?>
@@ -38,26 +21,17 @@
         <?php require("documentos.php");?>
       </div>
     </div>
-
   </div>
-  
-  </div>
-<!-- /#page-content-wrapper -->
-<?php //require('./historico.php'); ?>
 </div>
-<!-- /#wrapper -->
-
-
   <!--<script src="vendor/jquery/jquery.min.js"></script>
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>-->
 
   <!-- BLOCO IMPORTANTE PARA CORRIGIR ERROS DE CONFLITO DE JQUERY -->
-  <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
+  <!--<script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
   <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
   <script type='text/javascript' src="../js/autocompletes.js"></script>
   <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
   <script type='text/javascript' src="../js/completemotivoalta.js"></script>
-  <script type='text/javascript' src="../js/completeprescricao.js"></script>
+  <script type='text/javascript' src="../js/completeprescricao.js"></script>-->
 </body>
-
 </html>
