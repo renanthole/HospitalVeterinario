@@ -27,7 +27,7 @@ echo '
               </button>
             </div>
             <div class="modal-body">
-            Histórico de atendimentos:
+            <h4>Histórico de atendimentos:</h4>
                 <table class="table table-sm">
                 <thead>
                   <tr>
@@ -59,54 +59,68 @@ echo '
                 echo '
                 </tbody>
                 </table> 
-                Dados do Cliente:
+                <hr>
+                <h4>Dados do Cliente:</h4>
                 <hr>
                 <div class="row">
                     <div class="col-md-2 mb-4">
+                        <label for="">ID:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['IDCliente'].'" readonly>
                     </div>
                     <div class="col-md-6 mb-4">
+                        <label for="">Nome:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['NomeCliente'].'" readonly>
                     </div>
                     <div class="col-md-4 mb-4">
+                        <label for="">Data de Nascimento:</label>
                         <input type="text" class="form-control" value="'.$DataNascimentoCliente.'" readonly>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-3 mb-4">
+                        <label for="">Celular:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['CelularCliente'].'" readonly>
                     </div>
                     <div class="col-md-3 mb-4">
+                        <label for="">Telefone:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['TelefoneCliente'].'" readonly>
                     </div>
                     <div class="col-md-6 mb-4">
+                        <label for="">Email:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['EmailCliente'].'" readonly>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-4">
+                        <label for="">CPF:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['CPFCliente'].'" readonly>
                     </div>
                     <div class="col-md-6 mb-4">
+                        <label for="">RG:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['RGCliente'].'" readonly>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-2 mb-4">
+                        <label for="">CEP:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['CEPCliente'].'" readonly>
                     </div>
                     <div class="col-md-6 mb-4">
+                        <label for="">Rua:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['RuaCliente'].'" readonly>
                     </div>
                     <div class="col-md-4 mb-4">
+                        <label for="">Bairro:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['BairroCliente'].'" readonly>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-4">
+                        <label for="">Cidade:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['CidadeCliente'].'" readonly>
                     </div>
                     <div class="col-md-3 mb-4">
+                        <label for="">Estado:</label>
                         <input type="text" class="form-control" value="'.$Atendimento['EstadoCliente'].'" readonly>
                     </div>
                 </div>

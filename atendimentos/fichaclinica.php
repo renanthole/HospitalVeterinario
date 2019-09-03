@@ -84,35 +84,35 @@ if(!isset($_POST['QueixaAtual'])){
 <div class="container-fluid">
     <form action="#" method="POST">
         <br />
-        <div class="form-row">
-            <div class="col-md-12">
+        <div class="row">
+            <div class="col-lg-12">
                 <label for="">Queixa Principal:</label>
                 <textarea name="QueixaPrincipal" class="form-control" cols="30" rows="5"></textarea>
             </div>
         </div>
         <br />
-        <div class="form-row">
-            <div class="col-md-2 mb-2">
+        <div class="row">
+            <div class="col-lg-2 mb-2">
                 <label for="">TR:</label>
                 <input type="number" step="any" class="form-control" name="TR">
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">FC:</label>
                 <input type="number" step="any" class="form-control" name="FC">
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">FR:</label>
                 <input type="number" step="any" class="form-control" name="FR">
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">TPC:</label>
                 <input type="number" step="any" class="form-control" name="TPC">
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">MR:</label>
                 <input type="number" step="any" class="form-control" name="MR">
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Hidratação:</label>
                 <select name="Hidratacao" class="form-control">
                     <option value="+">+</option>
@@ -122,33 +122,33 @@ if(!isset($_POST['QueixaAtual'])){
             </div>
         </div>
         <br />
-        <div class="form-row">
+        <div class="row">
             <label for="">Queixa Atual:</label>
             <textarea name="QueixaAtual" class="form-control" cols="30" rows="4"></textarea>
         </div>
         <br />
-        <div class="form-row">
+        <div class="row">
             <label for="">Outros Sistemas:</label>
             <textarea name="OutrosSistemas" class="form-control" cols="30" rows="9"></textarea>
         </div>
         <br />
-        <div class="form-row">
+        <div class="row">
             <label for="">Manejo Geral:</label>
             <textarea name="ManejoGeral" class="form-control" cols="30" rows="6"></textarea>
         </div>
         <br />
-        <div class="form-row">
+        <div class="row">
             <label for="">Saúde Pregressa:</label>
             <textarea name="SaudePregressa" class="form-control" cols="30" rows="2"></textarea>
         </div>
         <br />
-        <div class="form-row">
+        <div class="row">
             <label for="">Queixas Adicionais:</label>
             <textarea name="QueixasAdicionais" class="form-control" cols="30" rows="4"></textarea>
         </div>
         <br />
-        <div class="form-row">
-            <div class="col-md-2">
+        <div class="row">
+            <div class="col-lg-2">
                 <label for="">Pulso Arterial:</label>
                 <select name="PulsoArterial" class="form-control">
                     <option value="Regular">Regular</option>
@@ -159,7 +159,7 @@ if(!isset($_POST['QueixaAtual'])){
                     <option value="Outro">Outro</option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-lg-3">
                 <label for="">Estado Nutricional:</label>
                 <select name="EstadoNutricional" class="form-control">
                     <option value="Caquetico">Caquético</option>
@@ -169,7 +169,7 @@ if(!isset($_POST['QueixaAtual'])){
                     <option value="MuitoObeso">MuitoObeso</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Comportamento:</label>
                 <select name="Comportamento" class="form-control">
                     <option value="Apatico">Apático</option>
@@ -180,7 +180,7 @@ if(!isset($_POST['QueixaAtual'])){
                     <option value="Agitado">Agitado</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Mucosas:</label>
                 <select name="Mucosas" class="form-control">
                     <option value="Rosadas">Rosadas</option>
@@ -191,7 +191,7 @@ if(!isset($_POST['QueixaAtual'])){
                     <option value="Palidas">Pálidas</option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-lg-3">
                 <label for="">Nível de Consciência:</label>
                 <select name="NivelConsciencia" class="form-control">
                     <option value="Alerta">Alerta</option>
@@ -200,105 +200,105 @@ if(!isset($_POST['QueixaAtual'])){
                     <option value="Coma">Coma</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Cavidade Oral:</label>
                 <select name="CavidadeOral" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Ectoparasitas:</label>
                 <select name="Ectoparasitas" class="form-control">
                     <option value="Nao">Não</option>
                     <option value="Sim">Sim</option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-lg-3">
                 <label for="">Postura e Movimentação:</label>
                 <select name="PosturaMovimentacao" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Abdome:</label>
                 <select name="Abdome" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-lg-3">
                 <label for="">Pele e Anexos:</label>
                 <select name="PeleAnexos" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Linfático:</label>
                 <select name="Linfatico" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Orelhas:</label>
                 <select name="Orelhas" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Olhos:</label>
                 <select name="Olhos" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Respiratório:</label>
                 <select name="Respiratorio" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Circulatório:</label>
                 <select name="Circulatorio" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Digestório:</label>
                 <select name="Digestorio" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Urinário:</label>
                 <select name="Urinario" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Genital:</label>
                 <select name="Genital" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Locomotor:</label>
                 <select name="Locomotor" class="form-control">
                     <option value="Anormal">Anormal</option>
                     <option value="Normal">Normal</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2">
                 <label for="">Nervoso:</label>
                 <select name="Nervoso" class="form-control">
                     <option value="Anormal">Anormal</option>

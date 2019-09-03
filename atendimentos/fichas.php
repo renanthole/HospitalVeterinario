@@ -11,7 +11,7 @@
     $IDTipoAtendimento = $TipoAtendimento['NomeTipoAtendimento'];
 ?>
 
-<ul class="nav nav-tabs">
+<ul class="nav nav-pills nav-justified">
     <li class="active"><a data-toggle="tab" href="#FichaClinica">Ficha Clínica</a></li>
     <li><a data-toggle="tab" href="#Receituario">Receituário</a></li>
     <li><a data-toggle="tab" href="#FichaInternacao">Ficha de Internação</a></li>

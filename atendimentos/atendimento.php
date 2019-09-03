@@ -2,14 +2,13 @@
 <body>
 <div class="container-fluid">
   <div class="row">
-    <div class="col-sm-3 col-md-2 sidebar">
-      <ul class="nav nav-sidebar">
+      <ul class="nav nav-tabs nav-justified">
         <li><a href="./listaatendimentos.php" class="list-group-item list-group-item-action bg-light">Lista de Pacientes</a></li>
         <li><a data-toggle="tab" href="#Fichas" class="list-group-item list-group-item-action bg-light">Fichas</a></li>
         <li><a data-toggle="tab" href="#Prescricoes" class="list-group-item list-group-item-action bg-light">Prescrições</a></li>
         <li><a data-toggle="tab" href="#Documentos" class="list-group-item list-group-item-action bg-light">Documentos</a></li>
       </ul>
-    </div>
+    <br />
     <div class="tab-content">
       <div id="Fichas" class="tab-pane in active">
           <?php require("fichas.php");?>
