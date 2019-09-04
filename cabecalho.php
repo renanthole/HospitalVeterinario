@@ -1,48 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
 <meta charset="utf-8">
-<?php require('./classes/conexao.php'); ?>
-
-<link href="vendor/bootstrap/css/bootstrap.css" rel="stylesheet">
-<link href="css/3-col-portfolio.css" rel="stylesheet">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-  <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>-->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <?php require('./classes/conexao.php'); ?>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-</head>
-<body>
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.min.js"
+    integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+    crossorigin="anonymous">
+  </script>
+  <script src="../js/consultacep.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.11/jquery.mask.min.js"></script>
+  <script type="text/javascript">
+    $("#telefone").mask("(00) 0000-0000");
+    $("#celular").mask("(00) 00000-0000");
+    $('#cpf').mask("000.000.000-00");
+  </script>
+  <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
+  <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
+  <script type='text/javascript' src="../js/completeraca.js"></script>
+  <script type='text/javascript' src="../js/autocompletes.js"></script>
+  <script type='text/javascript' src="../js/completefornecedor.js"></script>
+  <script type='text/javascript' src="../js/completefuncionario.js"></script>
+  <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
+  <script language="JavaScript" type="text/javascript" src="../MascaraValidacao.js"></script>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
-        <button class="btn btn-primary" id="menu-toggle">Menu</button>
+  <title>SysVet Sistemas</title>
 
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
-            <li class="nav-item active">
-              <a class="nav-link" href="./">Inicio <span class="sr-only">(current)</span></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="./sair.php">Sair</a>
-            </li>
-            <!--<li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                Dropdown
-              </a>
-              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                <a class="dropdown-item" href="#">Action</a>
-                <a class="dropdown-item" href="#">Another action</a>
-                <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="#">Something else here</a>
-              </div>
-            </li>-->
-          </ul>
-        </div>
-      </nav>
-
-      
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <div class="navbar-header" id="navbarSupportedContent">
     
-</body>
-</html>
+      </div>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="./">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+            Módulos
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="./atendimentos/">Atendimento</a></li>
+            <li><a href="./cadastros/">Cadastro</a></li>
+            <li><a href="./#">Estoque</a></li>
+            <li><a href="./#">Financeiro</a></li>
+          </ul>
+        </li>
+        <li><a href="../sair.php">Sair</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+</head>

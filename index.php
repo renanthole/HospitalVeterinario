@@ -1,48 +1,18 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-
-  <meta charset="utf-8">
-  <title>Index</title>
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/simple-sidebar.css" rel="stylesheet">
-
-</head>
-
+<?php
+    require('./cabecalho.php');
+?>
 <body>
-
-  <div class="d-flex" id="wrapper">
-
-    <?php
-        require('./menulateral.php');
-    ?>
-    
-    <div id="page-content-wrapper">
-
-        <?php
-            require('./cabecalho.php');
-        ?>
-
-      <div class="container-fluid">
-        <h1 class="mt-4">HOME</h1>
-      </div>
-    </div>
-    <!-- /#page-content-wrapper -->
-
+<style>
+body{
+  background-image: url('./img/fundo.jpg');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center; 
+  background-color: white;
+}
+</style>
+  <div class="container-fluid">
+    <h1 class="mt-4">Bem vindo!</h1>
   </div>
-  <!-- /#wrapper -->
-
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    $("#menu-toggle").click(function(e) {
-      e.preventDefault();
-      $("#wrapper").toggleClass("toggled");
-    });
-  </script>
-
 </body>
-
 </html>
