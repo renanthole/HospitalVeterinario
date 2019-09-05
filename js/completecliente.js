@@ -7,6 +7,7 @@ $(document).ready(function(){
         },function( json ){
             $IDCliente.val( json.IDCliente );
             $CPFCliente.val( json.CPFCliente );
+            location.reload();
         });
     });
 });

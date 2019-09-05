@@ -28,10 +28,10 @@
     <h1 class="mt-4">Nova Espécie</h1>
     <form action="#" method="POST">
         <div class="row">
-            <div class="col-md-6 mb-4">
+            <div class="col-md-3 mb-4">
                 <input type="text" name="Nome" class="form-control" placeholder="Nome da Espécie">
             </div>
-        </div>
+        </div><br />
         <button class="btn btn-primary">Cadastro</button>
         <a href="./especies.php" class="btn btn-secondary">Cancelar</a>
     </form>

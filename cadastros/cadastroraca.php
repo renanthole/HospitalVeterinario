@@ -29,10 +29,12 @@
     <h1 class="mt-4">Cadastro de Raças</h1>
     <form action="#" method="POST">
         <div class="row">
-            <div class="col-md-6 mb-4">
+            <div class="col-lg-4 md-4">
                 <input type="text" name="Raca" class="form-control" placeholder="Raça">
             </div>
-            <div class="col-mb-6 md-4">
+        </div><br />
+        <div class="row">
+            <div class="col-lg-4 md-4">
                 <select name="Especie" id="" class="form-control">
                 <?php
                 $EspecieSQL = $conexao->query("SELECT * FROM especies");
@@ -42,7 +44,7 @@
                 ?>
                 </select>
             </div>
-        </div>
+        </div><br />
         <button class="btn btn-primary">Cadastrar</button>
         <a href="./racas.php" class="btn btn-secondary">Cancelar</a>
     </form>

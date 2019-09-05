@@ -123,28 +123,38 @@ if(!isset($_POST['QueixaAtual'])){
         </div>
         <br />
         <div class="row">
-            <label for="">Queixa Atual:</label>
-            <textarea name="QueixaAtual" class="form-control" cols="30" rows="4"></textarea>
+            <div class="col-lg-12">
+                <label for="">Queixa Atual:</label>
+                <textarea name="QueixaAtual" class="form-control" cols="30" rows="4"></textarea>
+            </div>
         </div>
         <br />
         <div class="row">
-            <label for="">Outros Sistemas:</label>
-            <textarea name="OutrosSistemas" class="form-control" cols="30" rows="9"></textarea>
+            <div class="col-lg-12">
+                <label for="">Outros Sistemas:</label>
+                <textarea name="OutrosSistemas" class="form-control" cols="30" rows="9"></textarea>
+            </div>
         </div>
         <br />
         <div class="row">
-            <label for="">Manejo Geral:</label>
-            <textarea name="ManejoGeral" class="form-control" cols="30" rows="6"></textarea>
+            <div class="col-lg-12">
+                <label for="">Manejo Geral:</label>
+                <textarea name="ManejoGeral" class="form-control" cols="30" rows="6"></textarea>
+            </div>
         </div>
         <br />
         <div class="row">
-            <label for="">Saúde Pregressa:</label>
-            <textarea name="SaudePregressa" class="form-control" cols="30" rows="2"></textarea>
+            <div class="col-lg-12">
+                <label for="">Saúde Pregressa:</label>
+                <textarea name="SaudePregressa" class="form-control" cols="30" rows="2"></textarea>
+            </div>
         </div>
         <br />
         <div class="row">
-            <label for="">Queixas Adicionais:</label>
-            <textarea name="QueixasAdicionais" class="form-control" cols="30" rows="4"></textarea>
+            <div class="col-lg-12">
+                <label for="">Queixas Adicionais:</label>
+                <textarea name="QueixasAdicionais" class="form-control" cols="30" rows="4"></textarea>
+            </div>
         </div>
         <br />
         <div class="row">

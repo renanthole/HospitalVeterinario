@@ -1,23 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
-<head>
-
-  <meta charset="utf-8">
-  <title>Novo Atendimento</title>
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/simple-sidebar.css" rel="stylesheet">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-  <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>-->
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-
-</head>
+<?php require('./cabecalho.php'); ?>
 <body>
 
 <?php
-  require('./cabecalho.php');
+
   if(!isset($_POST['IDAnimal'])){
   }else{
     $IDAnimal = $_POST['IDAnimal'];
@@ -61,7 +46,7 @@
         <hr>
         <form action="#" method="POST">
         <h4>Cliente</h4>
-            <div class="form-row">
+            <div class="row">
               <div class="col-md-2 mb-4">
                   <label for="">ID:</label>
                   <input type="text" class="form-control" id="inputIDCliente" name="IDCliente" placeholder="" readonly>
@@ -86,7 +71,7 @@
                 });//AutoComplete Atendimento - Animais do cliente
             </script>
             <h4>Animal</h4>
-            <div class="form-row">
+            <div class="row">
               <div class="col-md-2 mb-4">
                 <label for="">ID:</label>
                 <input type="text" class="form-control" name="IDAnimal" placeholder="" readonly>
@@ -107,7 +92,7 @@
 
         <hr>
 
-        <div class="form-row">
+        <div class="row">
           <div class="col-md-3 mb-4">
             <label for="">Atendimento:</label>
             <select name="TipoAtendimento" class="form-control">
@@ -122,16 +107,16 @@
             ?>
             </select>
           </div>
-          <div class="invisible">
+          <div class="invisible" style="position: absolute;">
               <label for="">IDMedico:</label>
               <input type="text" name="IDMedico" class="form-control" readonly>
           </div>
-          <div class="invisible">
+          <div class="invisible" style="position: absolute;">
               <label for="">IDLeito:</label>
               <input type="text" name="IDLeito" class="form-control" readonly>
           </div>
         </div>
-        <div class="form-row">
+        <div class="row">
           <div class="col-md-1 mb-4">
             <label for="">CRMV:</label>
             <input type="text" name="CRMVMedico" class="form-control" readonly>
@@ -145,7 +130,7 @@
             <input type="text" id="inputLeito" name="NomeLeito" class="form-control">
           </div>
         </div>
-
+          <br />
         <button class="btn btn-primary">Salvar</button>
         <a href="./" class="btn btn-secondary">Cancelar</a>
         </form>

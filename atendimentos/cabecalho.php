@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <?php require('../classes/conexao.php'); 
         if(empty($_COOKIE['login'])){
-          echo '<script>window.location.href="./login.php"</script>';
+          echo '<script>window.location.href="../login.php"</script>';
         }
   ?>
   
