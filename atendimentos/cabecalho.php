@@ -53,8 +53,10 @@
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="./agendamentos.php">Agendamentos</a></li>
               <li><a class="dropdown-item" href="./listaatendimentos.php">Atendimentos</a></li>
+              <li class="divider"></li>
               <li><a class="dropdown-item" href="./novoagendamento.php">Novo Agendamento</a></li>
               <li><a class="dropdown-item" href="./novoatendimento.php">Novo Atendimento</a></li>
+              <li class="divider"></li>
               <li><a class="dropdown-item" href="./cadastrousuario.php">Alterar Agendamento</a></li>
               <li><a class="dropdown-item" href="./cadastrousuario.php">Alterar Atendimento</a></li>
             </ul>

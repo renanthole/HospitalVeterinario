@@ -32,7 +32,7 @@
                 <input type="text" name="Nome" class="form-control" placeholder="Nome da Espécie">
             </div>
         </div><br />
-        <button class="btn btn-primary">Cadastro</button>
+        <button class="btn btn-primary">Cadastro <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <a href="./especies.php" class="btn btn-secondary">Cancelar</a>
     </form>
   </div>

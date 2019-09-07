@@ -103,7 +103,8 @@
         <input type="text" class="form-control" name="Estado" id="uf" placeholder="Estado" required>
       </div>
     </div>
-    <button class="btn btn-primary" type="submit">Cadastrar Cliente</button>
+    <br />
+    <button class="btn btn-primary" type="submit">Cadastrar Cliente <i class="glyphicon glyphicon-floppy-disk"></i></button>
     <a href="./" class="btn btn-secondary">Voltar</a>
   </form>
 </div>

@@ -131,7 +131,7 @@
           </div>
         </div>
           <br />
-        <button class="btn btn-primary">Salvar</button>
+        <button class="btn btn-primary">Salvar <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <a href="./" class="btn btn-secondary">Cancelar</a>
         </form>
       </div>
@@ -139,7 +139,7 @@
   <!--<script src="vendor/jquery/jquery.min.js"></script>
   <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>-->
   <!-- BLOCO IMPORTANTE PARA CORRIGIR ERROS DE CONFLITO DE JQUERY -->
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+  <!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>-->
   <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
   <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
   <script type='text/javascript' src="../js/completecliente.js"></script>

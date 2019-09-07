@@ -135,6 +135,6 @@ $conexao->query(
         </div>
     </div>
     <br />
-    <button class="btn btn-primary">Salvar</button>
+    <button class="btn btn-primary">Salvar <i class="glyphicon glyphicon-floppy-disk"></i></button>
     <br />
 </form>

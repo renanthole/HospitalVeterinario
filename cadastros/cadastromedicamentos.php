@@ -70,7 +70,8 @@
                 <input type="number" name="PrecoVenda" class="form-control" min="0" step="any" placeholder="Preço de Venda" required>
             </div>
         </div>
-        <button class="btn btn-primary">Cadastrar</button>
+        <br />
+        <button class="btn btn-primary">Cadastrar <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <a href="./medicamentos.php" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>

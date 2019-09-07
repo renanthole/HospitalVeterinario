@@ -26,5 +26,5 @@
   <label for="">Ficha de Internação</label>
   <textarea name="FichaInternado" class="form-control" cols="30" rows="10"></textarea>
   <br />
-  <button class="btn btn-primary">Salvar</button>
+  <button class="btn btn-primary">Salvar <i class="glyphicon glyphicon-floppy-disk"></i></button>
 </form>

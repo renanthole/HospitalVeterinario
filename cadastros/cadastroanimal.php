@@ -137,7 +137,7 @@
         <input type="text" class="form-control" name="Peso" required>
       </div>
     </div>
-    <button class="btn btn-primary" type="submit">Cadastrar Animal</button>
+    <button class="btn btn-primary" type="submit">Cadastrar Animal <i class="glyphicon glyphicon-floppy-disk"></i></button>
     <a href="./" class="btn btn-secondary">Voltar</a>
   </form>
 </div>

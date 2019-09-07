@@ -48,7 +48,8 @@
                 <input type="text" name="Nome" class="form-control" placeholder="" value="<?php echo isset($_GET['Altera']) == NULL ? "" : $_GET['Altera']?>">
             </div>
         </div>
-        <button class="btn btn-primary">Cadastro</button>
+        <br />
+        <button class="btn btn-primary">Cadastro <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <a href="./perfilfuncionario.php" class="btn btn-secondary">Cancelar</a>
         <div class="invisible">
             <label for="">ID:</label>

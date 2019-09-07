@@ -317,7 +317,7 @@ if(!isset($_POST['QueixaAtual'])){
             </div>
         </div>
         <br />
-        <button class="btn btn-primary">Novo</button>
+        <button class="btn btn-primary">Novo  <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <br />
     </form>
 

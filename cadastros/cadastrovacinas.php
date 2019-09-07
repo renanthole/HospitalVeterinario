@@ -64,7 +64,8 @@
                 </select>
             </div>
         </div>
-        <button class="btn btn-primary">Cadastrar</button>
+        <br />
+        <button class="btn btn-primary">Cadastrar <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <a href="./vacinas.php" class="btn btn-secondary">Voltar</a>
     </form>
 </div>

@@ -130,7 +130,8 @@
                 <textarea name="Observacao" class="form-control text-uppercase" cols="30" rows="5"></textarea>
             </div>
         </div>
-        <button class="btn btn-primary">Cadastrar</button>
+        <br />
+        <button class="btn btn-primary">Cadastrar <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <a href="./fornecedores.php" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
