@@ -51,7 +51,7 @@
             <li><a href="./#">Financeiro</a></li>
           </ul>
         </li>
-        <li><a href="../sair.php">Sair</a></li>
+        <li><a href="./sair.php">Sair</a></li>
       </ul>
     </div>
   </div>
