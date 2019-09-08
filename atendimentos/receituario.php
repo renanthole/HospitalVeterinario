@@ -1,12 +1,13 @@
 <form action="#" method="POST">
 <br />
-    <div class="form-row">
-        <div class="col-md-12 mb-4">
+    <div class="row">
+        <div class="col-lg-12 mb-4">
             <label for="">Receituário:</label>
             <textarea name="Receituario" class="form-control" cols="30" rows="10"></textarea>
         </div>
     </div>
-    <button class="btn btn-primary">Salvar</button>
+    <br />
+    <button class="btn btn-primary">Salvar  <i class="glyphicon glyphicon-floppy-disk"></i></button>
 
     <?php
 
@@ -18,7 +19,7 @@
         $Usuario = $_COOKIE['login'];
 
         $conexao->query(
-            "INSERT INTO Receituario 
+            "INSERT INTO Receituarios 
             (IDAtendimentos, Texto, Ativo, Finalizado, UsuarioCadastro, DataDocumento)
             VALUES
             ('$IDAtendimento', '$Receituario', 1, 1, '$Usuario', NOW())

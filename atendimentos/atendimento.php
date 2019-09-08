@@ -1,9 +1,11 @@
 <?php require('./cabecalho.php'); ?>
 <body>
 <div class="container-fluid">
+  <div class="col-lg-2 mb-2">
+    <a href="./listaatendimentos.php" class="list-group-item list-group-item-action bg-light">Lista de Pacientes</a>
+  </div>
   <div class="row">
       <ul class="nav nav-tabs nav-justified">
-        <li><a href="./listaatendimentos.php" class="list-group-item list-group-item-action bg-light">Lista de Pacientes</a></li>
         <li><a data-toggle="tab" href="#Fichas" class="list-group-item list-group-item-action bg-light">Fichas</a></li>
         <li><a data-toggle="tab" href="#Prescricoes" class="list-group-item list-group-item-action bg-light">Prescrições</a></li>
         <li><a data-toggle="tab" href="#Documentos" class="list-group-item list-group-item-action bg-light">Documentos</a></li>
