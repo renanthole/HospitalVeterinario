@@ -25,7 +25,7 @@
     ';
     while($FichaClinica = mysqli_fetch_array($FichaClinicaSQL)){
         echo '
-        <a target="_blank" href="./relatorios/fichaclinica_report.php?Documento='.$FichaClinica['ID'].'">Atendimento: '.$FichaClinica['IDAtendimentos'].'</a>
+        <!--<a target="_blank" href="./relatorios/fichaclinica_report.php?Documento='.$FichaClinica['ID'].'">Atendimento: '.$FichaClinica['IDAtendimentos'].'</a>-->
         ';
     }
 ?>
