@@ -1,7 +1,7 @@
 <?php require('./cabecalho.php'); ?>
 <?php
 
-    if(isset($_POST['IDCliente']) || isset($_POST['IDAnimal'])){
+    if(isset($_POST['IDAnimal'])){
         $IDCliente = $_POST['IDCliente'];
         $IDAnimal = $_POST['IDAnimal'];
         $IDMedico = $_POST['IDMedico'];
@@ -94,20 +94,21 @@
 </script>
 <body>
     <div class="container-fluid">
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-lg">Consultar</button>
         <form action="#" method="POST">
             <div class="row">
                 <h4>Cliente:</h4>
                 <div class="col-lg-2">
                     <label for="">Código:</label>
-                    <input type="text" class="form-control" name="IDCliente">
+                    <input type="text" class="form-control" name="IDCliente" value="<?php if(isset($_POST['IDCliente'])){ echo $_POST['IDCliente'];}?>">
                 </div>
                 <div class="col-lg-8">
                     <label for="">Nome:</label>
-                    <input type="text" class="form-control" name="NomeCliente">
+                    <input type="text" class="form-control" name="NomeCliente" value="<?php if(isset($_POST['NomeCliente'])){ echo $_POST['NomeCliente'];}?>">
                 </div>
                 <div class="col-lg-2">
                     <label for="">CPF:</label>
-                    <input type="text" class="form-control" name="CPFCliente">
+                    <input type="text" class="form-control" name="CPFCliente" value="<?php if(isset($_POST['CPFCliente'])){ echo $_POST['CPFCliente'];}?>">
                 </div>
             </div>
             <hr>
@@ -159,5 +160,6 @@
             <button class="btn btn-primary">Salvar <i class="glyphicon glyphicon-floppy-disk"></i></button>
         </form>
     </div>
+    <?php require('./modalconsultarcliente.php'); ?>
 </body>
 </html>

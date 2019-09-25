@@ -21,6 +21,19 @@
     </script>';
   }
 ?>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script language="text/javascript">
+    $('#formPrescricao').ajaxForm({
+        success: function(data){
+            if(data == 0){
+                alert('Erro!');
+            }else{
+                alert('Passou');
+            }
+        }
+    })
+</script>
+<form action="#" method="POST" id="formPrescricao">
 <div class="row">
   <div class="col-md-2 mb-4">
     <label for="">ID:</label>
@@ -31,6 +44,7 @@
     <input type="text" class="form-control" name="NomeItemPrescrever">
   </div>
 </div>
+</form>
 <form action="#" method="POST">
 <br />
   <label for="">Prescrição:</label>
