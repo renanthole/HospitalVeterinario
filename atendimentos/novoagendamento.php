@@ -32,7 +32,7 @@
                 "SELECT * FROM agendamentos
                  WHERE IDMedico = '$IDMedico'
                  AND DataAgendamento BETWEEN NOW() AND '$DataAgendamento'
-                  AND HorarioAgendamento = '$HoraAgendamento'
+                 AND HorarioAgendamento = '$HoraAgendamento'
                  AND Ativo = 1
                 ");
 

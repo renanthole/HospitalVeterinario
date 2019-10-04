@@ -12,6 +12,7 @@
   
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/menu.css">
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
   <script
     src="https://code.jquery.com/jquery-3.2.1.min.js"
@@ -36,10 +37,10 @@
 
   <title>SysVet Sistemas</title>
 
-<nav class="navbar navbar-default">
+<nav class="navbar navbar-default navbar-fixed-top">
   <div class="container-fluid">
     <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-      <div class="navbar-header" id="navbarSupportedContent">
+      <div class="navbar-header" id="navbarSupportedContent" >
         <ul class="nav navbar-nav">
           <?php
           if(isset($_GET['Atendimento'])){

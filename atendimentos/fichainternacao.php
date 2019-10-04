@@ -1,4 +1,5 @@
 <?php
+$Tabela = 'fichainternacao';
   if(isset($_POST['FichaInternado'])){
     $FichaInternado = strtoupper($_POST['FichaInternado']);
     $Usuario = $_COOKIE['login'];
@@ -21,6 +22,22 @@
     </script>';
   }
 ?>
+    <div class="col-sm-3 col-md-2 sidebar">
+      <ul class="nav nav-sidebar">
+        <!--<li class="active"><a href="#">Overview <span class="sr-only">(current)</span></a></li>-->
+        <?php
+
+        $HistoricoSQL = $conexao->query("SELECT * FROM $Tabela");
+
+        while($Historico = mysqli_fetch_array($HistoricoSQL)){
+          echo '
+          <li><a href="#">'.$Historico['ID'].'</a></li>';
+        }
+        ?>
+
+
+      </ul>
+    </div>
 <form action="#" method="POST">
 <br />
   <label for="">Ficha de Internação</label>

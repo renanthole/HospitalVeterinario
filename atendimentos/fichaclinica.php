@@ -1,5 +1,5 @@
 <?php
-
+$Tabela = 'fichaclinica';
 if(!isset($_POST['QueixaAtual'])){
 
 }else{
@@ -81,6 +81,24 @@ if(!isset($_POST['QueixaAtual'])){
 
 
 ?>
+    <div class="col-sm-3 col-md-2 sidebar">
+      <ul class="nav nav-sidebar">
+        <!--<li class="active"><a href="#">Overview <span class="sr-only">(current)</span></a></li>-->
+        <?php
+
+        $HistoricoSQL = $conexao->query(
+            "SELECT f.DataDocumento, u.Nome AS NomeMedico FROM fichaclinica f
+             INNER JOIN usuarios u ON u.Usuario = f.UsuarioCadastro");
+
+        while($Historico = mysqli_fetch_array($HistoricoSQL)){
+          echo '
+          <li><a href="#">'.$Historico['NomeMedico'].' - '.$Historico['DataDocumento'].'</a></li>';
+        }
+        ?>
+
+
+      </ul>
+    </div>
 <div class="container-fluid">
     <form action="#" method="POST">
         <br />
