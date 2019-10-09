@@ -1,5 +1,4 @@
 <?php
-$Tabela = 'receituarios';
 if(!isset($_POST['Receituario'])){
 
 }else{
@@ -25,21 +24,43 @@ setTimeout(function(){
 </script>';
 }
 
+
 ?>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script>
+  function funcaoHistorico(id){
+    $('#BotaoHistorico').on('click', function(){
+      //function funcaoHistorico(id){
+      $.ajax({
+        url: 'selects/selectReceituario.php',
+        method: 'POST',
+        data: { 'ID' : id },
+        success: function(data){
+          console.log(data);
+          //data = $.parseJSON(data);
+          $('#CampoReceita').text(data);
+        }
+      });
+      //}
+    });
+  }
+</script>
 
 <div class="col-sm-3 col-md-2 sidebar">
   <ul class="nav nav-sidebar">
     <!--<li class="active"><a href="#">Overview <span class="sr-only">(current)</span></a></li>-->
     <?php
     $HistoricoSQL = $conexao->query(
-      "SELECT r.DataDocumento, u.Nome AS NomeMedico FROM receituarios r
+      "SELECT r.ID AS ID, r.DataDocumento, u.Nome AS NomeMedico FROM receituarios r
        INNER JOIN usuarios u ON u.Usuario = r.UsuarioCadastro
+       WHERE IDAtendimentos = '$IDAtendimento'
       "
     
     );
     while($Historico = mysqli_fetch_array($HistoricoSQL)){
+      $ID = $Historico['ID'];
       echo '
-      <li><a href="#">'.$Historico['NomeMedico'].' - '.$Historico['DataDocumento'].'</a></li>';
+      <li><a href="#" id="BotaoHistorico" onclick="funcaoHistorico('.$ID.')">'.$Historico['NomeMedico'].' - '.$Historico['DataDocumento'].'</a></li>';
     }
     ?>
   </ul>
@@ -50,7 +71,7 @@ setTimeout(function(){
     <div class="row">
         <div class="col-lg-12 mb-4">
             <label for="">Receituário:</label>
-            <textarea name="Receituario" class="form-control" cols="30" rows="10"></textarea>
+            <textarea name="Receituario" class="form-control" id="CampoReceita" cols="30" rows="10"></textarea>
         </div>
     </div>
     <br />
