@@ -1,3 +1,22 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script>
+  function funcaoHistorico(id){
+    $('#BotaoHistorico').click(function(){
+      //function funcaoHistorico(id){
+      $.ajax({
+        url: 'selects/selectReceituario.php',
+        method: 'POST',
+        data: { 'ID' : id },
+        success: function(data){
+          console.log(data);
+          //data = $.parseJSON(data);
+          $('#CampoReceita').text(data);
+        }
+      });
+      //}
+    });
+  }
+</script>
 <?php
 if(!isset($_POST['Receituario'])){
 
@@ -26,25 +45,7 @@ setTimeout(function(){
 
 
 ?>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-<script>
-  function funcaoHistorico(id){
-    $('#BotaoHistorico').on('click', function(){
-      //function funcaoHistorico(id){
-      $.ajax({
-        url: 'selects/selectReceituario.php',
-        method: 'POST',
-        data: { 'ID' : id },
-        success: function(data){
-          console.log(data);
-          //data = $.parseJSON(data);
-          $('#CampoReceita').text(data);
-        }
-      });
-      //}
-    });
-  }
-</script>
+
 
 <div class="col-sm-3 col-md-2 sidebar">
   <ul class="nav nav-sidebar">
@@ -60,7 +61,7 @@ setTimeout(function(){
     while($Historico = mysqli_fetch_array($HistoricoSQL)){
       $ID = $Historico['ID'];
       echo '
-      <li><a href="#" id="BotaoHistorico" onclick="funcaoHistorico('.$ID.')">'.$Historico['NomeMedico'].' - '.$Historico['DataDocumento'].'</a></li>';
+      <li><a href="#" id="BotaoHistorico" onclick="funcaoHistorico('.$ID.')">'.$Historico['NomeMedico'].' - '.date('d/m/Y', strtotime($Historico['DataDocumento'])).'</a></li>';
     }
     ?>
   </ul>

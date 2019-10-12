@@ -92,7 +92,7 @@ if(!isset($_POST['QueixaAtual'])){
 
         while($Historico = mysqli_fetch_array($HistoricoSQL)){
           echo '
-          <li><a href="#">'.$Historico['NomeMedico'].' - '.$Historico['DataDocumento'].'</a></li>';
+          <li><a href="#">'.$Historico['NomeMedico'].' - '.date('d/m/Y', strtotime($Historico['DataDocumento'])).'</a></li>';
         }
         ?>
 

@@ -66,10 +66,9 @@
               <li><a href="./horariosagendas.php">Horários de Agendas</a></li>
               <li><a href="./laboratorios.php">Laboratorios</a></li>
               <li><a href="./medicamentos.php">Medicamentos</a></li>
-              <li><a href="./cadastroperfilfuncionario.php">Perfil de Usuários</a></li>
+              <li><a href="./perfilfuncionario.php">Perfil de Usuários</a></li>
               <li><a href="./produtos.php">Produtos</a></li>
               <li><a href="./racas.php">Raças</a></li>
-              <li><a href="./produtos.php">Produtos</a></li>
               <li><a href="./vacinas.php">Vacinas</a></li>
             </ul>
           </li>
