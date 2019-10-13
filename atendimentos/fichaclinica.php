@@ -81,24 +81,30 @@ if(!isset($_POST['QueixaAtual'])){
 
 
 ?>
+<?php
+
+$HistoricoSQL = $conexao->query(
+    "SELECT f.DataDocumento, u.Nome AS NomeMedico FROM fichaclinica f
+     INNER JOIN usuarios u ON u.Usuario = f.UsuarioCadastro");
+
+if(mysqli_num_rows($HistoricoSQL)>0){
+echo '
     <div class="col-sm-3 col-md-2 sidebar">
       <ul class="nav nav-sidebar">
-        <!--<li class="active"><a href="#">Overview <span class="sr-only">(current)</span></a></li>-->
-        <?php
+        <li class="active">Histórico <span class="sr-only">(current)</span></li>';
 
-        $HistoricoSQL = $conexao->query(
-            "SELECT f.DataDocumento, u.Nome AS NomeMedico FROM fichaclinica f
-             INNER JOIN usuarios u ON u.Usuario = f.UsuarioCadastro");
 
         while($Historico = mysqli_fetch_array($HistoricoSQL)){
           echo '
           <li><a href="#">'.$Historico['NomeMedico'].' - '.date('d/m/Y', strtotime($Historico['DataDocumento'])).'</a></li>';
         }
-        ?>
 
 
+echo '
       </ul>
-    </div>
+    </div>';
+}
+?>
 <div class="container-fluid">
     <form action="#" method="POST">
         <br />

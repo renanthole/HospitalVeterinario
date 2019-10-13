@@ -45,28 +45,29 @@ setTimeout(function(){
 
 
 ?>
-
-
+<?php
+$HistoricoSQL = $conexao->query(
+    "SELECT r.ID AS ID, r.DataDocumento, u.Nome AS NomeMedico FROM receituarios r
+   INNER JOIN usuarios u ON u.Usuario = r.UsuarioCadastro
+   WHERE IDAtendimentos = '$IDAtendimento'
+  "
+);
+if(mysqli_num_rows($HistoricoSQL)>0){
+echo '
 <div class="col-sm-3 col-md-2 sidebar">
   <ul class="nav nav-sidebar">
-    <!--<li class="active"><a href="#">Overview <span class="sr-only">(current)</span></a></li>-->
-    <?php
-    $HistoricoSQL = $conexao->query(
-      "SELECT r.ID AS ID, r.DataDocumento, u.Nome AS NomeMedico FROM receituarios r
-       INNER JOIN usuarios u ON u.Usuario = r.UsuarioCadastro
-       WHERE IDAtendimentos = '$IDAtendimento'
-      "
-    
-    );
+    <li class="active">Histórico <span class="sr-only">(current)</span></li>';
+
     while($Historico = mysqli_fetch_array($HistoricoSQL)){
       $ID = $Historico['ID'];
       echo '
       <li><a href="#" id="BotaoHistorico" onclick="funcaoHistorico('.$ID.')">'.$Historico['NomeMedico'].' - '.date('d/m/Y', strtotime($Historico['DataDocumento'])).'</a></li>';
     }
-    ?>
+    echo '
   </ul>
-</div>
-
+</div>';
+}
+?>
 <form action="#" method="POST">
 <br />
     <div class="row">
