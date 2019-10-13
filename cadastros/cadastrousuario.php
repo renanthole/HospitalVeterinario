@@ -1,8 +1,8 @@
 <?php require('./cabecalho.php'); ?>
 <?php
     if(isset($_POST['CPF'])){
-        $Usuario = $_GET['login'];
-        $Usuario = mysqli_fetch_object($conexao->query("SELECT * FROM usuarios WHERE Usuario = '$Usuario'"));
+        /*$Usuario = $_GET['login'];
+        $Usuario = mysqli_fetch_object($conexao->query("SELECT * FROM usuarios WHERE Usuario = '$Usuario'"));*/
         $IDUsuario = $Usuario['ID'];
         $Usuario = $_POST['Usuario'];
         $Nome = $_POST['Nome'];
@@ -12,7 +12,7 @@
         $CPF = $_POST['CPF'];
         $IDFuncionario = $_POST['IDFuncionario'];
         $Email = $_POST['Email'];
-        $Senha = lg5($_POST['Usuario']);
+        $Senha = md5($_POST['Usuario']);
         $VerificaUsuario = $conexao->query("SELECT * FROM usuarios WHERE usuario = '$Usuario' OR cpf = '$CPF'");
         if(mysqli_num_rows($VerificaUsuario) >= 1){
             echo '
@@ -83,7 +83,7 @@
         <div class="row">
             <div class="col-lg-2 mb-4">
                 <label for="">Funcionário:</label>
-                <input type="text" id="disabledInput" name="IDFuncionario" class="form-control" placeholder="ID" readonly>
+                <input type="text" id="disabledInput" name="IDFuncionario" class="form-control" placeholder="ID">
             </div>
             <div class="col-lg-6 mb-4">
                 <label for="">Nome do Funcionário:</label>
