@@ -1,9 +1,7 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <?php require('./cabecalho.php'); ?>
 <?php
     if(isset($_POST['CPF'])){
-        /*$Usuario = $_GET['login'];
-        $Usuario = mysqli_fetch_object($conexao->query("SELECT * FROM usuarios WHERE Usuario = '$Usuario'"));*/
-        $IDUsuario = $Usuario['ID'];
         $Usuario = $_POST['Usuario'];
         $Nome = $_POST['Nome'];
         $Permissao = $_POST['Permissao'];
@@ -13,6 +11,7 @@
         $IDFuncionario = $_POST['IDFuncionario'];
         $Email = $_POST['Email'];
         $Senha = md5($_POST['Usuario']);
+        $Usuario = $_COOKIE['login'];
         $VerificaUsuario = $conexao->query("SELECT * FROM usuarios WHERE usuario = '$Usuario' OR cpf = '$CPF'");
         if(mysqli_num_rows($VerificaUsuario) >= 1){
             echo '
@@ -25,9 +24,9 @@
         }else{
             $conexao->query(
                 "INSERT INTO usuarios 
-                 (IDUsuario, IDFuncionario, IDPermissao, Usuario, Nome, DataNascimento, Descricao, CPF, Email, DataCadastro, Senha, AlterarSenha, Ativo)
+                 (IDFuncionario, IDPermissao, Usuario, Nome, DataNascimento, Descricao, CPF, Email, DataCadastro, Senha, AlterarSenha, UsuarioCadastro, Ativo)
                  VALUES
-                 ('$IDUsuario', '$IDFuncionario', '$Permissao', '$Usuario', '$Nome', '$DataNascimento', '$Descricao', '$CPF', '$Email', NOW(), '$Senha', 1, 1)");
+                 ('$IDFuncionario', '$Permissao', '$Usuario', '$Nome', '$DataNascimento', '$Descricao', '$CPF', '$Email', NOW(), '$Senha', 1, '$Usuario', 1)");
             echo '
             <div class="container">
                 <div class="alert alert-success" role="alert">
@@ -83,7 +82,7 @@
         <div class="row">
             <div class="col-lg-2 mb-4">
                 <label for="">Funcionário:</label>
-                <input type="text" id="disabledInput" name="IDFuncionario" class="form-control" placeholder="ID">
+                <input type="text" id="disabledInput" name="IDFuncionario" class="form-control" placeholder="ID" readonly>
             </div>
             <div class="col-lg-6 mb-4">
                 <label for="">Nome do Funcionário:</label>
@@ -99,7 +98,7 @@
         <a href="./" class="btn btn-secondary">Voltar</a>
     </form>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
 <script language="javascript">
     var Usuario = $('#Usuario');
         Usuario.blur(function(){

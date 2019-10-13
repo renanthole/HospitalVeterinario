@@ -2,7 +2,7 @@
 <?php
     if(isset($_POST['Perfil'])){
         $Perfil = $_POST['Perfil'];
-        $CRMV = $_POST['CRMV'];
+        $CRMV = isset($_POST['CRMV']);
         $Nome = $_POST['Nome'];
         $CPF = $_POST['CPF'];
         $RG = $_POST['RG'];
@@ -19,28 +19,44 @@
         $Email = $_POST['Email'];
         $Usuario = $_COOKIE['login'];
         $Verifica = $conexao->query("SELECT * FROM funcionarios WHERE CPF = '$CPF' OR RG = '$RG'");
-        if(mysqli_num_rows($ConsultaSQL)>=1){
+        if(mysqli_num_rows($Verifica)>=1){
             echo '
             <div class="container">
                 <div class="alert alert-danger" role="alert">
-                    Espécie já cadastrado!
+                    Funcionário já cadastrado!
                 </div>
             </div>
             ';
         }else{
-            $conexao->query(
-                "INSERT INTO `funcionarios`
-                (`IDTipoFuncionarios`, `IDEmpresas`, `CRMV`, `Nome`, `DataNascimento`, `Celular`, `Telefone`, `Email`, `CPF`, `RG`, `CEP`, `Rua`, `Bairro`, `Numero`, `Cidade`, `Estado`, `DataContratacao`, `Ativo`, `DataCadastro`, `UsuarioCadastro`) 
-                VALUES
-                ('$Perfil', 1, '$CRMV', '$Nome', '$DataNascimento', '$Celular', '$Telefone', '$Email', '$CPF', '$RG', '$CEP', '$Rua', '$Bairro', '$Numero', '$Cidade', '$Estado', '$DataContratacao', 1, NOW(), '$Usuario')
-                ");
-            echo '
-            <div class="container">
-                <div class="alert alert-success" role="alert">
-                    Salvo com sucesso!
+            if($CRMV){
+                $conexao->query(
+                    "INSERT INTO `funcionarios`
+                    (`IDTipoFuncionarios`, `IDEmpresas`, `CRMV`, `Nome`, `DataNascimento`, `Celular`, `Telefone`, `Email`, `CPF`, `RG`, `CEP`, `Rua`, `Bairro`, `Numero`, `Cidade`, `Estado`, `DataContratacao`, `Ativo`, `DataCadastro`, `UsuarioCadastro`) 
+                    VALUES
+                    ('$Perfil', 1, '$CRMV', '$Nome', '$DataNascimento', '$Celular', '$Telefone', '$Email', '$CPF', '$RG', '$CEP', '$Rua', '$Bairro', '$Numero', '$Cidade', '$Estado', '$DataContratacao', 1, NOW(), '$Usuario')
+                    ");
+                echo '
+                <div class="container">
+                    <div class="alert alert-success" role="alert">
+                        Salvo com sucesso!
+                    </div>
                 </div>
-            </div>
-            ';
+                ';
+            }else{
+                $conexao->query(
+                    "INSERT INTO `funcionarios`
+                    (`IDTipoFuncionarios`, `IDEmpresas`, `Nome`, `DataNascimento`, `Celular`, `Telefone`, `Email`, `CPF`, `RG`, `CEP`, `Rua`, `Bairro`, `Numero`, `Cidade`, `Estado`, `DataContratacao`, `Ativo`, `DataCadastro`, `UsuarioCadastro`) 
+                    VALUES
+                    ('$Perfil', 1, '$Nome', '$DataNascimento', '$Celular', '$Telefone', '$Email', '$CPF', '$RG', '$CEP', '$Rua', '$Bairro', '$Numero', '$Cidade', '$Estado', '$DataContratacao', 1, NOW(), '$Usuario')
+                    ");
+                echo '
+                <div class="container">
+                    <div class="alert alert-success" role="alert">
+                        Salvo com sucesso!
+                    </div>
+                </div>
+                ';
+            }
         }
     }
 ?>
