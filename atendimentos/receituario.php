@@ -1,22 +1,4 @@
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-<script>
-  function funcaoHistorico(id){
-    $('#BotaoHistorico').click(function(){
-      //function funcaoHistorico(id){
-      $.ajax({
-        url: 'selects/selectReceituario.php',
-        method: 'POST',
-        data: { 'ID' : id },
-        success: function(data){
-          console.log(data);
-          //data = $.parseJSON(data);
-          $('#CampoReceita').text(data);
-        }
-      });
-      //}
-    });
-  }
-</script>
+
 <?php
 if(!isset($_POST['Receituario'])){
 
@@ -62,6 +44,8 @@ echo '
       $ID = $Historico['ID'];
       echo '
       <li><a href="#" id="BotaoHistorico" onclick="funcaoHistorico('.$ID.')">'.$Historico['NomeMedico'].' - '.date('d/m/Y', strtotime($Historico['DataDocumento'])).'</a></li>';
+    }if(isset($_POST['id'])){
+      echo 'teste';
     }
     echo '
   </ul>
@@ -79,3 +63,18 @@ echo '
     <br />
     <button class="btn btn-primary">Salvar  <i class="glyphicon glyphicon-floppy-disk"></i></button>
 </form>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script>
+  function funcaoHistorico(id){
+      $.ajax({
+        url: 'selects/selectReceituario.php',
+        method: 'POST',
+        data: { 'ID' : id },
+        success: function(data){
+          console.log(data);
+          $('#CampoReceita').text(data).prop( "readonly", true );
+        }
+      });
+  }
+</script>
