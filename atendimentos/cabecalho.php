@@ -13,15 +13,17 @@
             "SELECT * FROM usuarios u
              INNER JOIN funcionarios f ON f.ID = u.IDFuncionario
              INNER JOIN tipofuncionarios tf ON tf.ID = f.IDTipoFuncionarios
-             WHERE u.usuario = '$Usuario' 
-             AND (tf.agendamentos = 0
-             OR tf.atendimentos = 0
-             OR tf.listaatendimentos = 0
-             OR tf.relatoriosatendimento - 0)
+             WHERE (tf.agendamentos = 0
+             AND tf.atendimentos = 0
+             AND tf.listaatendimentos = 0
+             AND tf.relatoriosatendimento = 0)
             ");
+            $Acesso = mysqli_fetch_assoc($AcessoSQL);
 
-            if(mysqli_num_rows($AcessoSQL)<1){
-              echo '<script>alert("Você não tem acesso a este módulo");window.location.href="../index.php"</script>';
+            if(mysqli_num_rows($AcessoSQL)>=1){
+              if($Acesso['Usuario'] == $Usuario){
+                echo '<script>alert("Você não tem acesso a este módulo");window.location.href="../index.php"</script>';
+              }
             }else{
               echo '';
             }
@@ -57,6 +59,7 @@
   <script type='text/javascript' src="../js/completefuncionario.js"></script>
   <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
   <script language="JavaScript" type="text/javascript" src="../MascaraValidacao.js"></script>>-->
+  
 
   <title>SysVet Sistemas</title>
   <nav class="navbar navbar-default navbar-fixed-top" style="/!*border: 2px solid #83eebc;*/">

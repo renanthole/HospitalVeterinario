@@ -7,6 +7,26 @@
   <?php require('../classes/conexao.php');
           if(empty($_COOKIE['login'])){
             echo '<script>window.location.href="../login.php"</script>';
+          }else{
+            $Usuario = $_COOKIE['login'];
+            $AcessoSQL = $conexao->query(
+              "SELECT * FROM usuarios u
+               INNER JOIN funcionarios f ON f.ID = u.IDFuncionario
+               INNER JOIN tipofuncionarios tf ON tf.ID = f.IDTipoFuncionarios
+               WHERE (tf.cadastroclientes = 0
+               AND tf.cadastroanimais = 0
+               AND tf.cadastrotabelas = 0
+               AND tf.relatorioscadastro = 0)
+              ");
+              $Acesso = mysqli_fetch_assoc($AcessoSQL);
+  
+              if(mysqli_num_rows($AcessoSQL)>=1){
+                if($Acesso['Usuario'] == $Usuario){
+                  echo '<script>alert("Você não tem acesso a este módulo");window.location.href="../index.php"</script>';
+                }
+              }else{
+                echo '';
+              }
           }
   ?>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
