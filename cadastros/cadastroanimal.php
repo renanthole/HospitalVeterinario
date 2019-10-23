@@ -1,5 +1,5 @@
 <?php require('./cabecalho.php'); ?>
-
+<?php require('./menulateral.php'); ?>
   <?php
 
       if(isset($_POST['IDCliente'])){ 
@@ -27,8 +27,6 @@
         ';  
       }
     ?>
-
-<body>
 <div class="container-fluid">
   <h1 class="mt-4">Cadastrar Animal</h1>
   
@@ -142,12 +140,11 @@
   </form>
 </div>
 
-      <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
-      <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
-      <script type='text/javascript' src="../js/completecliente.js"></script>
-      <script type='text/javascript' src="../js/completeraca.js"></script>
-      <script type='text/javascript' src="../js/autocompletes.js"></script>
-      <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
-      <script language="JavaScript" type="text/javascript" src="../MascaraValidacao.js"></script>
-</body>
-</html>
+      <script type="text/javascript" src="../js.old/jquery-1.4.2.js"></script>
+      <script type='text/javascript' src="../js.old/jquery.autocomplete.js"></script>
+      <script type='text/javascript' src="../js.old/completecliente.js"></script>
+      <script type='text/javascript' src="../js.old/completeraca.js"></script>
+      <script type='text/javascript' src="../js.old/autocompletes.js"></script>
+      <link rel="stylesheet" type="text/css" href="../js.old/jquery.autocomplete.css" />
+      <script language="JavaScript" type="text/javascript" src="../js.old/MascaraValidacao.js"></script>
+<?php require('./rodape.php'); ?>

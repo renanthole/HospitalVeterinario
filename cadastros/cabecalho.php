@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html>
 <head>
-<meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-  <?php require('../classes/conexao.php');
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?php require('../classes/conexao.php');
           if(empty($_COOKIE['login'])){
             echo '<script>window.location.href="../login.php"</script>';
           }else{
@@ -28,98 +27,29 @@
                 echo '';
               }
           }
-  ?>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-  <script
-    src="https://code.jquery.com/jquery-3.2.1.min.js"
-    integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
-    crossorigin="anonymous">
-  </script>
-  <script src="../js/consultacep.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.11/jquery.mask.min.js"></script>
-  <script type="text/javascript">
-    $("#telefone").mask("(00) 0000-0000");
-    $("#celular").mask("(00) 00000-0000");
-    $('#cpf').mask("000.000.000-00");
-  </script>
-  <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
-  <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
-  <script type='text/javascript' src="../js/completeraca.js"></script>
-  <script type='text/javascript' src="../js/autocompletes.js"></script>
-  <script type='text/javascript' src="../js/completefornecedor.js"></script>
-  <script type='text/javascript' src="../js/completefuncionario.js"></script>
-  <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
-  <script language="JavaScript" type="text/javascript" src="../js/MascaraValidacao.js"></script>
-
-  <title>SysVet Sistemas</title>
-
-
-<nav class="navbar navbar-default">
-  <div class="container-fluid">
-    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-      <div class="navbar-header" id="navbarSupportedContent">
-        <ul class="nav navbar-nav">
-          <li class="dropdown">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-              Cadastros
-            </a>
-            <ul class="dropdown-menu">
-              <li><a href="./cadastrocliente.php">Cadastrar Cliente</a></li>
-              <li><a href="./cadastroanimal.php">Cadastrar Animais</a></li>
-              <li role="separator" class="divider"></li>
-              <li><a href="./cadastrofuncionario.php">Cadastrar Funcionários</a></li>
-              <li><a href="./cadastrousuario.php">Cadastrar Usuários</a></li>
-            </ul>
-          </li>
-          <li class="dropdown">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-              Tabelas
-            </a>
-            <ul class="dropdown-menu">
-              <li><a href="./agendas.php">Agendas</a></li>
-              <li><a href="./doencas.php">Doenças</a></li>
-              <li><a href="./especies.php">Espécies</a></li>
-              <li><a href="./exames.php">Exames</a></li>
-              <li><a href="./fornecedores.php">Fornecedores</a></li>
-              <li><a href="./horariosagendas.php">Horários de Agendas</a></li>
-              <li><a href="./laboratorios.php">Laboratorios</a></li>
-              <li><a href="./medicamentos.php">Medicamentos</a></li>
-              <li><a href="./perfilfuncionario.php">Perfil de Usuários</a></li>
-              <li><a href="./produtos.php">Produtos</a></li>
-              <li><a href="./racas.php">Raças</a></li>
-              <li><a href="./vacinas.php">Vacinas</a></li>
-            </ul>
-          </li>
-          <li class="dropdown">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-              Relatórios
-            </a>
-            <ul class="dropdown-menu">
-              <li><a href="./cadastrocliente.php">Animais por Clientes</a></li>
-              <li><a href="./cadastroanimal.php">Clientes</a></li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-      <ul class="nav navbar-nav navbar-right">
-        <li><a href="./">Inicio</a></li>
-        <li class="dropdown">
-          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
-            Módulos
-          </a>
-          <ul class="dropdown-menu">
-            <li><a href="../atendimentos/">Atendimento</a></li>
-            <li><a href=".">Cadastro</a></li>
-            <li><a href="./novoatendimento.php">Estoque</a></li>
-            <li><a href="./novoatendimento.php">Financeiro</a></li>
-          </ul>
-        </li>
-        <li><a href="../sair.php">Sair</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
+  	?>
+	<title>SysVet</title>
+	<link href="../css/bootstrap.min.css" rel="stylesheet">
+	<link href="../css/font-awesome.min.css" rel="stylesheet">
+	<link href="../css/datepicker3.css" rel="stylesheet">
+	<link href="../css/styles.css" rel="stylesheet">
+	
+	<!--Custom Font-->
+	<link href="https://fonts.googleapis.com/css?family=Montserrat:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+	<!--[if lt IE 9]>
+	<script src="js/html5shiv.js"></script>
+	<script src="js/respond.min.js"></script>
+	<![endif]-->
 </head>
+<body>
+	<nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
+		<div class="container-fluid">
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#sidebar-collapse"><span class="sr-only">Toggle navigation</span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span></button>
+				<a class="navbar-brand" href="#"><span>Sys</span>Vet</a>
+			</div>
+		</div><!-- /.container-fluid -->
+	</nav>

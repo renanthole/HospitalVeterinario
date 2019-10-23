@@ -1,4 +1,5 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
 <?php
     $HorariosAgendasSQL = $conexao->query("SELECT * FROM horariosagendas");
 
@@ -14,7 +15,6 @@
             ('$IDHorarioAgendamento', '$IDMedico', '$Usuario', NOW(), 1)");
     }
 ?>
-<body>
     <div class="container-fluid">
         <form action="#" method="POST">
             <div class="row">
@@ -77,5 +77,4 @@
             <a href="./" class="btn btn-secondary">Cancelar</a>
         </form>
     </div>
-</body>
-</html>
+    <?php require('./rodape.php'); ?>

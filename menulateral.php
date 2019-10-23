@@ -1,30 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-<link rel="stylesheet" type="text/css" media="screen" href="./vendor/css/bootstrap.css" />
-<link href="css/simple-sidebar.css" rel="stylesheet">
-</head>
-<body>
-<?php
-
-require('./classes/conexao.php');
-
-if(empty($_COOKIE['login'])){
-    echo '<script>window.location.href="./login.php"</script>';
-}
-
-?>
-
-<div class="bg-light border-right" id="sidebar-wrapper">
-      <div class="sidebar-heading"><img src="./img/logo.png" alt=""></div>
-      <div class="list-group list-group-flush">
-        <a href="./cadastros/cadastros.php" class="list-group-item list-group-item-action bg-light">Cadastros</a>
-        <a href="./atendimentos/atendimentos.php" class="list-group-item list-group-item-action bg-light">Atendimentos</a>
-        <a href="./estoque/estoque.php" class="list-group-item list-group-item-action bg-light">Estoque</a>
-        <a href="./financeiro/financeiro.php" class="list-group-item list-group-item-action bg-light">Financeiro</a>
-      </div>
-</div>
-
-
-</body>
-</html>
+<div id="sidebar-collapse" class="col-sm-3 col-lg-2 sidebar">
+		<div class="divider"></div>
+		<ul class="nav menu">
+			<li><a href="atendimentos/"><em class="fa fa-ambulance">&nbsp;</em> Atendimentos</a></li>
+			<li><a href="cadastros/"><em class="fa fa-address-book">&nbsp;</em> Cadastros</a></li>
+			<li><a href="estoque/"><em class="fa fa-truck">&nbsp;</em> Estoque</a></li>
+			<li><a href="financeiro/"><em class="fa fa-money">&nbsp;</em> Financeiro</a></li>
+			<li><a href="sair.php"><em class="fa fa-power-off">&nbsp;</em> Sair</a></li>
+		</ul>
+  </div>
+  <div class="col-sm-9 col-sm-offset-3 col-lg-10 col-lg-offset-2 main">
+    <div class="row">

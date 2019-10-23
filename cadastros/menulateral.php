@@ -1,30 +1,31 @@
-<!DOCTYPE html>
-<html>
-<head>
-<link rel="stylesheet" type="text/css" media="screen" href="../vendor/css/bootstrap.css" />
-<link href="../css/simple-sidebar.css" rel="stylesheet">
-</head>
-<body>
-<?php
-
-require('../classes/conexao.php');
-
-if(empty($_COOKIE['login'])){
-    echo '<script>window.location.href="./login.php"</script>';
-}
-
-?>
-
-<div class="bg-light border-right" id="sidebar-wrapper">
-      <div class="sidebar-heading"><img src="../img/logo.png" alt=""></div>
-      <div class="list-group list-group-flush">
-        <a href="../cadastros/cadastros.php" class="list-group-item list-group-item-action bg-light">Cadastros</a>
-        <a href="../atendimentos/atendimentos.php" class="list-group-item list-group-item-action bg-light">Atendimentos</a>
-        <a href="../estoque/estoque.php" class="list-group-item list-group-item-action bg-light">Estoque</a>
-        <a href="../financeiro/financeiro.php" class="list-group-item list-group-item-action bg-light">Financeiro</a>
-      </div>
-</div>
-
-
-</body>
-</html>
+<div id="sidebar-collapse" class="col-sm-3 col-lg-2 sidebar">
+		<div class="divider"></div>
+		<ul class="nav menu">
+			<li><a href="cadastrocliente.php"><em class="fa fa-group">&nbsp;</em> Cadastrar Clientes</a></li>
+			<li><a href="cadastroanimal.php"><em class="fa fa-user-md">&nbsp;</em> Cadastrar Animais</a></li>
+			<div class="divider"></div>
+			<li><a href="./cadastrofuncionario.php">Cadastrar Funcionários</a></li>
+			<li><a href="./cadastrousuario.php">Cadastrar Usuários</a></li>
+			<div class="divider"></div>
+			<li class="parent "><a data-toggle="collapse" href="#sub-item-1">
+				<em class="fa fa-navicon">&nbsp;</em> Tabelas <span data-toggle="collapse" href="#sub-item-1" class="icon pull-right"><em class="fa fa-plus"></em></span>
+				</a>
+				<ul class="children collapse" id="sub-item-1">
+					<li><a href="./agendas.php">Agendas</a></li>
+              		<li><a href="./doencas.php">Doenças</a></li>
+              		<li><a href="./especies.php">Espécies</a></li>
+              		<li><a href="./exames.php">Exames</a></li>
+              		<li><a href="./fornecedores.php">Fornecedores</a></li>
+              		<li><a href="./horariosagendas.php">Horários de Agendas</a></li>
+              		<li><a href="./laboratorios.php">Laboratorios</a></li>
+              		<li><a href="./medicamentos.php">Medicamentos</a></li>
+              		<li><a href="./perfilfuncionario.php">Perfil de Usuários</a></li>
+              		<li><a href="./produtos.php">Produtos</a></li>
+              		<li><a href="./racas.php">Raças</a></li>
+              		<li><a href="./vacinas.php">Vacinas</a></li>
+				</ul>
+			</li>
+		</ul>
+  </div>
+  <div class="col-sm-9 col-sm-offset-3 col-lg-10 col-lg-offset-2 main">
+    <div class="row">
