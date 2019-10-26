@@ -1,4 +1,6 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
+
 <?php
     if(isset($_POST['Nome'])){
         $nome = $_POST['Nome'];
@@ -23,7 +25,6 @@
         ';
     }
 ?>
-<body>
 <div class="container-fluid">
     <h1 class="mt-4">Nova Vacina</h1>
     <form action="#" method="POST">
@@ -69,5 +70,5 @@
         <a href="./vacinas.php" class="btn btn-secondary">Voltar</a>
     </form>
 </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>
+

@@ -1,5 +1,7 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
+
 <?php
     if(isset($_POST['CPF'])){
         $Usuario = $_POST['Usuario'];
@@ -37,8 +39,6 @@
         }
     }
 ?>
-
-<body>
 <div class="container-fluid">
     <h1 class="mt-4">Cadastro Usuário</h1>
     <hr>
@@ -115,5 +115,4 @@
         });
 </script>
 </div>   
-</body>
-</html>
+<?php require('./rodape.php'); ?>

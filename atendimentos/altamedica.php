@@ -1,4 +1,7 @@
-<br />
+<?php 
+    $IDAtendimento = $_GET['Atendimento'];
+    require('../classes/conexao.php');
+?>
 <script>
     function Retorno(){
         if(document.getElementById('cb_retorno').checked){

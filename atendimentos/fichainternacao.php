@@ -1,3 +1,7 @@
+<?php 
+      $IDAtendimento = $_GET['Atendimento'];
+      require('../classes/conexao.php');
+?>
 <?php
 $Tabela = 'fichainternacao';
   if(isset($_POST['FichaInternado'])){

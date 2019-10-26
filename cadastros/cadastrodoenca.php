@@ -1,5 +1,5 @@
 <?php require('./cabecalho.php'); ?>
-<body>
+<?php require('./menulateral.php'); ?>
+
     
-</body>
-</html>
+<?php require('./rodape.php'); ?>

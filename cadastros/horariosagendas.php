@@ -1,4 +1,6 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
+
 <?php
 
     if(isset($_POST['HorarioInicio'])){
@@ -23,7 +25,6 @@
     }
 
 ?>
-<body>
     <div class="container-fluid">
         <form action="#" method="POST">
             <div class="checkbox">
@@ -80,5 +81,4 @@
             <a href="./" class="btn btn-secondary">Cancelar</a>
         </form>
     </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>

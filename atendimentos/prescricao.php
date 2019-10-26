@@ -1,3 +1,7 @@
+<?php 
+      $IDAtendimento = $_GET['Atendimento'];
+      require('../classes/conexao.php');
+?>
 <?php
   if(isset($_POST['Prescricao'])){
     $Prescricao = strtoupper($_POST['Prescricao']);

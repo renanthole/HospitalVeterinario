@@ -1,4 +1,6 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
+
 <?php
     if(isset($_POST['Nome'])){
         $tipoanimais = $_POST['TipoAnimais'];
@@ -26,7 +28,6 @@
         ';
     }
 ?>
-<body>
 <div class="container-fluid">
     <h1 class="mt-4">Novo Produto</h1>
     <hr>
@@ -98,5 +99,5 @@
         <a href="./produtos.php" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>
+

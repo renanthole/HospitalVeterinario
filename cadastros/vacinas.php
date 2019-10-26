@@ -1,5 +1,5 @@
 <?php require('./cabecalho.php'); ?>
-<body>
+<?php require('./menulateral.php'); ?>
 <div class="container-fluid">
   <h1 class="mt-4">Vacinas</h1>
   <a href="./cadastrovacinas.php">Nova Vacina</a>
@@ -34,5 +34,5 @@
       ';
   ?>
 </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>
+

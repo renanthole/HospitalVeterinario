@@ -1,5 +1,6 @@
-
 <?php
+$IDAtendimento = $_GET['Atendimento'];
+require('../classes/conexao.php');
 if(!isset($_POST['Receituario'])){
 
 }else{

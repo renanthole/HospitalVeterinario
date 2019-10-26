@@ -1,4 +1,6 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
+
 <?php
     if(isset($_POST['RazaoSocial'])){
         $tipofornecedor = $_POST['TipoFornecedor'];
@@ -44,7 +46,6 @@
         }
     }
 ?>
-<body>
 <div class="container-fluid">
     <h1 class="mt-4">Novo Fornecedor</h1>
     <hr>
@@ -135,5 +136,5 @@
         <a href="./fornecedores.php" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>
+

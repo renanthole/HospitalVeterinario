@@ -1,4 +1,6 @@
 <?php
+$IDAtendimento = $_GET['Atendimento'];
+require('../classes/conexao.php');
 $Tabela = 'fichacirurgica';
 if(!isset($_POST['Operador'])){
 

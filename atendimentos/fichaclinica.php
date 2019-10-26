@@ -1,4 +1,18 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+	<link href="../css/bootstrap.min.css" rel="stylesheet">
+	<link href="../css/font-awesome.min.css" rel="stylesheet">
+	<link href="../css/datepicker3.css" rel="stylesheet">
+	<link href="../css/styles.css" rel="stylesheet">
+	
+	<!--Custom Font-->
+	<link href="https://fonts.googleapis.com/css?family=Montserrat:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+	<!--[if lt IE 9]>
+	<script src="js/html5shiv.js"></script>
+	<script src="js/respond.min.js"></script>
+	<![endif]-->
 <?php
+$IDAtendimento = $_GET['Atendimento'];
+require('../classes/conexao.php');
 $Tabela = 'fichaclinica';
 if(!isset($_POST['QueixaAtual'])){
 
@@ -82,7 +96,7 @@ if(!isset($_POST['QueixaAtual'])){
 
 ?>
 <?php
-
+/*
 $HistoricoSQL = $conexao->query(
     "SELECT f.DataDocumento, u.Nome AS NomeMedico FROM fichaclinica f
      INNER JOIN usuarios u ON u.Usuario = f.UsuarioCadastro");
@@ -103,7 +117,7 @@ echo '
 echo '
       </ul>
     </div>';
-}
+}*/
 ?>
 <div class="container-fluid">
     <form action="#" method="POST">
@@ -117,7 +131,7 @@ echo '
         <br />
         <div class="row">
             <div class="col-lg-2 mb-2">
-                <label for="">TR:</label>
+                <label for="">TR: <button type="button" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Tooltip on top</button> </label>
                 <input type="number" step="any" class="form-control" name="TR">
             </div>
             <div class="col-lg-2">
@@ -341,8 +355,13 @@ echo '
             </div>
         </div>
         <br />
-        <button class="btn btn-primary">Novo  <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <br />
     </form>
 
 </div>
+<?php require('rodapeatd.php'); ?>
+<script>
+$(document).ready(function(){
+    $('[data-toggle="tooltip"]').tooltip();   
+});
+</script>

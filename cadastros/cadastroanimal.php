@@ -43,11 +43,11 @@
               <label for="">ID:</label>
               <input type="text" id="disabledInput" name="IDCliente" class="form-control" value="'.$CPFCliente['ID'].'" readonly required>
             </div>
-            <div class="col-lg-8">
+            <div class="col-lg-6">
               <label for="">Nome:</label>
               <input type="text" name="NomeCliente" id="inputNome" class="form-control" value="'.$CPFCliente['Nome'].'">
             </div>
-            <div class="col-lg-2">
+            <div class="col-lg-4">
               <label for="">CPF:</label>
               <input type="text" name="CPFCliente" class="form-control" id="inputCPF" value="'.$CPFCliente['CPF'].'">
             </div>
@@ -136,15 +136,7 @@
       </div>
     </div>
     <button class="btn btn-primary" type="submit">Cadastrar Animal <i class="glyphicon glyphicon-floppy-disk"></i></button>
-    <a href="./" class="btn btn-secondary">Voltar</a>
+    <a href="./" class="btn btn-default">Cancelar</a>
   </form>
 </div>
-
-      <script type="text/javascript" src="../js.old/jquery-1.4.2.js"></script>
-      <script type='text/javascript' src="../js.old/jquery.autocomplete.js"></script>
-      <script type='text/javascript' src="../js.old/completecliente.js"></script>
-      <script type='text/javascript' src="../js.old/completeraca.js"></script>
-      <script type='text/javascript' src="../js.old/autocompletes.js"></script>
-      <link rel="stylesheet" type="text/css" href="../js.old/jquery.autocomplete.css" />
-      <script language="JavaScript" type="text/javascript" src="../js.old/MascaraValidacao.js"></script>
 <?php require('./rodape.php'); ?>

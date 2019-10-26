@@ -1,4 +1,6 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
+
 <?php
     if(isset($_POST['Nome'])){
         $nome = $_POST['Nome'];
@@ -49,7 +51,6 @@
         }
     }
 ?>
-<body>
 <div class="container-fluid">
     <h1 class="mt-4">Novo Perfil</h1>
     <form action="#" method="POST">
@@ -149,5 +150,4 @@
         </div>
     </form>
 </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>

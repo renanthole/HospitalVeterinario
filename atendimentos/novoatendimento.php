@@ -1,5 +1,5 @@
 <?php require('./cabecalho.php'); ?>
-<body>
+<?php require('./menulateral.php'); ?>
 
 <?php
 
@@ -132,22 +132,8 @@
         </div>
           <br />
         <button class="btn btn-primary">Salvar <i class="glyphicon glyphicon-floppy-disk"></i></button>
-        <a href="./" class="btn btn-secondary">Cancelar</a>
+        <a href="./" class="btn btn-default">Cancelar</a>
         </form>
       </div>
 
-  <!--<script src="vendor/jquery/jquery.min.js"></script>
-  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>-->
-  <!-- BLOCO IMPORTANTE PARA CORRIGIR ERROS DE CONFLITO DE JQUERY -->
-  <!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>-->
-  <script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
-  <script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
-  <script type='text/javascript' src="../js/completecliente.js"></script>
-  <script type='text/javascript' src="../js/completeanimal.js"></script>
-  <script type='text/javascript' src="../js/completemedico.js"></script>
-  <script type='text/javascript' src="../js/completeleito.js"></script>
-  <script type='text/javascript' src="../js/autocompletes.js"></script>
-  <link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
-
-</body>
-</html>
+<?php require('./rodape.php'); ?>

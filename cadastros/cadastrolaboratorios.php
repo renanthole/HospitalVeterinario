@@ -1,4 +1,6 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
+
 <?php
     if(isset($_POST['CNPJ'])){
         $nomefantasia = $_POST['NomeFantasia'];
@@ -43,7 +45,6 @@
         }
     }
 ?>
-<body>
 <div class="container-fluid">
     <h1 class="mt-4">Novo Laboratorio</h1>
     <hr>
@@ -125,5 +126,5 @@
         <a href="./laboratorios.php" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>
+

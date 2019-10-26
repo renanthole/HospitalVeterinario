@@ -1,5 +1,5 @@
 <?php require('./cabecalho.php'); ?>
-<body>
+<?php require('./menulateral.php'); ?>
 <div class="container-fluid">
   <h1 class="mt-4">Exames</h1>
   <a href="./cadastroespecies.php">Novo Exame</a>
@@ -30,5 +30,4 @@
       ';
   ?>
 </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>

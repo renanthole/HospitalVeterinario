@@ -1,16 +1,6 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Atendimentos</title>
-</head>
-
-<body>
-
 <?php
   require('./cabecalho.php');
+  require('./menulateral.php');
 ?>
 
 <div class="container-fluid">
@@ -33,7 +23,6 @@
       </div>
   </div>
 </div>
-
-</body>
-
-</html>
+<?php
+  require('./rodape.php');
+?>

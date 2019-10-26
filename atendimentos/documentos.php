@@ -1,3 +1,7 @@
+<?php
+      $IDAtendimento = $_GET['Atendimento'];
+      require('../classes/conexao.php');
+?>
 <div class="container-fluid">
 <h1>Documentos</h1>
 <hr>

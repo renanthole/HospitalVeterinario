@@ -1,4 +1,5 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
 <?php
     if(isset($_POST['Unidade'])){
         $tipo = $_POST['TipoDeUso'];
@@ -23,7 +24,6 @@
         ';
     }
 ?>
-<body>
 <div class="container-fluid">
     <h1 class="mt-4">Novo Medicamento</h1>
     <hr>
@@ -75,5 +75,5 @@
         <a href="./medicamentos.php" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
-</body>
-</html>
+<?php require('./rodape.php'); ?>
+
