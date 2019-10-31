@@ -3,8 +3,6 @@
 				<button class="btn btn-primary">Novo  <i class="glyphicon glyphicon-floppy-disk"></i></button>
             </div>
         </footer>
-    </div>
-</div>
 	
 	
 	<script src="../js/jquery-1.11.1.min.js"></script>

@@ -1,29 +1,18 @@
 <?php
 $IDAtendimento = $_GET['Atendimento'];
 require('../classes/conexao.php');
-if(!isset($_POST['Receituario'])){
+if(isset($_POST['Receituario'])){
+  $Receituario = $_POST['Receituario'];
+  $Usuario = $_COOKIE['login'];
 
-}else{
-
-    $Receituario = $_POST['Receituario'];
-    $Usuario = $_COOKIE['login'];
-
-    $conexao->query(
-        "INSERT INTO Receituarios 
-        (IDAtendimentos, Texto, Ativo, Finalizado, UsuarioCadastro, DataDocumento)
-        VALUES
-        ('$IDAtendimento', '$Receituario', 1, 1, '$Usuario', NOW())
-        ");
-
-echo '
-<div class="alert alert-success" role="alert">
-    Salvo!
-</div>
-<script>
-setTimeout(function(){
-    window.location.href="./atendimento.php?Atendimento='.$IDAtendimento.'"
-}, 4000);
-</script>';
+  $conexao->query(
+      "INSERT INTO Receituarios 
+      (IDAtendimentos, Texto, Ativo, Finalizado, UsuarioCadastro, DataDocumento)
+      VALUES
+      ('$IDAtendimento', '$Receituario', 1, 1, '$Usuario', NOW())
+      ");
+      
+echo '1';
 }
 
 
@@ -37,7 +26,7 @@ $HistoricoSQL = $conexao->query(
 );
 if(mysqli_num_rows($HistoricoSQL)>0){
 echo '
-<div class="col-sm-3 col-md-2 sidebar">
+<div class="col-sm-3 col-md-2 sidebar-fixed-right">
   <ul class="nav nav-sidebar">
     <li class="active">Histórico <span class="sr-only">(current)</span></li>';
 
@@ -53,7 +42,8 @@ echo '
 </div>';
 }
 ?>
-<form action="#" method="POST">
+
+<form action="#" id="form" method="POST">
 <br />
     <div class="row">
         <div class="col-lg-12 mb-4">
@@ -78,4 +68,17 @@ echo '
         }
       });
   }
+
+  $('#form').ajaxForm({
+    url: '#',
+    method: 'POST',
+    data: $('#form').serialize(),
+    success: function(data){
+      if(data == '1'){
+        alert('Sucesso');
+      }else{
+        alert('Errou');
+      }
+    }
+  })
 </script>
