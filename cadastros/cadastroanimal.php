@@ -8,6 +8,7 @@
         $idcliente = $_POST['IDCliente'];
         $especie = $_POST['Especie'];
         $nome = $_POST['Nome'];
+        $pelagem = $_POST['Pelagem'];
         $datanascimento = $_POST['DataNascimento'];
         $porte = $_POST['Porte'];
         $raca = $_POST['IDRaca'];
@@ -16,9 +17,9 @@
         $castrado = $_POST['Castrado']; 
         $CPFCliente = $_POST['CPFCliente'];
         $conexao->query("INSERT INTO animais 
-        (IDClientes, IDEspecies, IDRacas, IDPortes, Nome, DataNascimento, Peso, Sexo, Castrado, Obito, DataCadastro, UsuarioCadastro, Ativo)
+        (IDClientes, IDEspecies, IDRacas, IDPortes, Nome, Pelagem, DataNascimento, Peso, Sexo, Castrado, Obito, DataCadastro, UsuarioCadastro, Ativo)
         VALUES
-        ('$idcliente', '$especie', '$raca', '$porte', '$nome', '$datanascimento', '$peso', '$sexo', '$castrado', 0, NOW(), '$usuario', 1)");  
+        ('$idcliente', '$especie', '$raca', '$porte', '$nome', '$pelagem', '$datanascimento', '$peso', '$sexo', '$castrado', 0, NOW(), '$usuario', 1)");  
         echo '
         <div class="container">
             <div class="alert alert-success" role="alert">
@@ -75,13 +76,13 @@
             </div>
         </div>
         <?php
-        require('modalconsultacliente.php');
+        require('modals/modalconsultacliente.php');
       }
     ?>
     <hr>
     <h4 class="mt-4">Dados do Animal</h4>
     <div class="row">
-      <div class="col-lg-6">
+      <div class="col-lg-4">
         <label for="">Nome:</label>
         <input type="text" class="form-control" name="Nome" id="" placeholder="" required>
       </div>
@@ -93,8 +94,6 @@
         <label for="">Pelagem:</label>
         <input type="text" class="form-control" name="Pelagem" required>
       </div>
-    </div>
-    <div class="row">
       <div class="col-lg-2">
         <label for="">Porte:</label>
         <select name="Porte" class="form-control" id="">
@@ -106,24 +105,38 @@
           ?>
         </select>
       </div>
+    </div>
+    <div class="row">
       <div class="col-lg-2">
+          <label for="">Código:</label>
+          <input type="text" name="Especie" id="IDEspecie" class="form-control" require>
+      </div>
+      <div class="col-lg-4">
         <label for="">Espécie:</label>
-        <select name="Especie" id="" class="form-control">
-              <?php
-              $TipoSQL = $conexao->query("SELECT * FROM especies ORDER BY Nome ASC");
-              while($Tipo = mysqli_fetch_array($TipoSQL)){
-                echo '<option value="'.$Tipo['ID'].'">'.$Tipo['Nome'].'</option>';
-              }
-              ?>
-          </select>            
+        <div class="input-group">
+          <input type="text" name="NomeEspecie" id="NomeEspecie" class="form-control">
+          <span class="input-group-btn">
+            <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalEspecie-lg"><i class="glyphicon glyphicon-search"></i></button>
+          </span>
+        </div> 
+        <?php require('modals/modalespecie.php'); ?>         
+      </div>
+      <div class="col-lg-2">
+        <label for="">Código:</label>
+        <input type="text" class="form-control" name="IDRaca" id="IDRaca" placeholder="" required>
       </div>
       <div class="col-lg-4">
         <label for="validationDefault02">Raça:</label>
-        <input type="text" class="form-control" name="Raca" id="inputRaca" placeholder="" required>
-        <div class="invisible">
-          <input type="text" class="form-control" name="IDRaca" id="" placeholder="" required>
-        </div>
+        <div class="input-group">
+          <input type="text" name="NomeRaca" id="NomeRaca" class="form-control">
+          <span class="input-group-btn">
+            <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalRaca-lg"><i class="glyphicon glyphicon-search"></i></button>
+          </span>
+        </div> 
+        <?php require('modals/modalraca.php'); ?>  
       </div>
+    </div>
+    <div class="row">
         <div class="col-lg-2">
         <label for="">Sexo:</label>
         <select name="Sexo" id="" class="form-control">
@@ -131,14 +144,14 @@
               <option value="1">Macho</option>
           </select>
       </div>
-      <div class="col-lg-1">
+      <div class="col-lg-2">
           <label for="">Castrado:</label>
           <select name="Castrado" id="" class="form-control">
               <option value="0">Não</option>
               <option value="1">Sim</option>
           </select>
       </div>
-      <div class="col-lg-1">
+      <div class="col-lg-2">
         <label for="">Peso:</label>
         <input type="text" class="form-control" name="Peso" required>
       </div>

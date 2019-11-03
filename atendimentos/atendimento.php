@@ -12,7 +12,8 @@ require('./cabecalhoatd.php'); ?>
              data: 'function=carregar',
              url: pagina,
              success: function(retorno){ 
-               $('#teste').html(retorno); 				
+               $('#teste').html(retorno); 	
+               //location.reload(); 			
              }
         });   
     }

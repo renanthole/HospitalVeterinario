@@ -55,27 +55,40 @@
 					<span class="icon-bar"></span></button>
 				<a class="navbar-brand" href="./"><span>Sys</span>Vet</a>
 				<ul class="nav navbar-top-links navbar-right">
-				<li class="dropdown"><a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
-					<em class="fa fa-bell"></em><span class="label label-info"></span>
-				</a>
-					<ul class="dropdown-menu dropdown-alerts">
-						<li><a href="#">
-							<div><em class="fa fa-envelope"></em> 1 New Message
-								<span class="pull-right text-muted small">3 mins ago</span></div>
-						</a></li>
-						<li class="divider"></li>
-						<li><a href="#">
-							<div><em class="fa fa-heart"></em> 12 New Likes
-								<span class="pull-right text-muted small">4 mins ago</span></div>
-						</a></li>
-						<li class="divider"></li>
-						<li><a href="#">
-							<div><em class="fa fa-user"></em> 5 New Followers
-								<span class="pull-right text-muted small">4 mins ago</span></div>
-						</a></li>
-					</ul>
-				</li>
-			</ul>
+					<li class="dropdown"><a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+						<em class="fa fa-reorder"></em>
+					</a>
+						<ul class="dropdown-menu dropdown-messages">
+							<li>
+								<div class="message-body">
+									<a href="./">Atendimento</a>
+								</div>
+							</li>
+							<li class="divider"></li>
+							<li>
+								<div class="message-body">
+									<a href="../cadastros/">Cadastro</a>
+								</div>
+							</li>
+							<li class="divider"></li>
+							<li>
+								<div class="message-body">
+									<a href="../estoque/">Estoque</a>
+								</div>
+							</li>
+							<li class="divider"></li>
+							<li>
+								<div class="message-body">
+									<a href="../financeiro/">Financeiro</a>
+								</div>
+							</li>
+						</ul>
+					</li>
+					<li class="dropdown"><a class="dropdown-toggle count-info" href="../sair.php">
+						<em class="fa fa-power-off"></em>
+					</a>
+					</li>
+				</ul>
 			</div>
 		</div><!-- /.container-fluid -->
 	</nav>

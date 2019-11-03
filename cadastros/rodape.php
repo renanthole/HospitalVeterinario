@@ -24,15 +24,15 @@
   	<script type="text/javascript">
   	  $("#telefone").mask("(00) 0000-0000");
   	  $("#celular").mask("(00) 00000-0000");
-  	  $('#cpf').mask("000.000.000-00");	
+  	  $('#CPFCliente').mask("000.000.000-00");	
   	</script>
-  	<!--<script type="text/javascript" src="../js/jquery-1.4.2.js"></script>-->
+  	<!--<script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
   	<script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
   	<script type='text/javascript' src="../js/completeraca.js"></script>
   	<script type='text/javascript' src="../js/autocompletes.js"></script>
   	<script type='text/javascript' src="../js/completefornecedor.js"></script>
   	<script type='text/javascript' src="../js/completefuncionario.js"></script>
   	<link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
-  	<script language="JavaScript" type="text/javascript" src="../js/MascaraValidacao.js"></script>
+  	<script language="JavaScript" type="text/javascript" src="../js/MascaraValidacao.js"></script>-->
 </body>
 </html>

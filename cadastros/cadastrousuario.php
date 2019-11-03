@@ -1,7 +1,7 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <?php require('./cabecalho.php'); ?>
 <?php require('./menulateral.php'); ?>
-
+<link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 <?php
     if(isset($_POST['CPF'])){
         $Usuario = $_POST['Usuario'];
@@ -76,18 +76,24 @@
             </div>
             <div class="col-lg-4 mb-4">
                 <label for="">CPF:</label>
-                <input type="text" name="CPF" class="form-control" id="cpf" placeholder="CPF">
+                <input type="text" name="CPF" class="form-control" id="CPFCliente" placeholder="CPF">
             </div>
         </div>
         <div class="row">
             <div class="col-lg-2 mb-4">
                 <label for="">Funcionário:</label>
-                <input type="text" id="disabledInput" name="IDFuncionario" class="form-control" placeholder="ID" readonly>
+                <input type="text" id="IDFuncionario" name="IDFuncionario" class="form-control" placeholder="ID" readonly>
             </div>
             <div class="col-lg-6 mb-4">
                 <label for="">Nome do Funcionário:</label>
-                <input type="text" name="NomeFuncionario" class="form-control" id="inputFuncionario" placeholder="Funcionário">
+                <div class="input-group">
+                    <input type="text" name="NomeFuncionario" class="form-control" id="NomeFuncionario" placeholder="Funcionário">
+                    <span class="input-group-btn">
+                      <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modal-lg"><i class="glyphicon glyphicon-search"></i></button>
+                    </span>
+                </div>
             </div>
+            <?php require('modals/modalfuncionario.php'); ?>
             <div class="col-lg-4 mb-4">
                 <label for="">Email:</label>
                 <input type="text" name="Email" class="form-control" placeholder="Email">
@@ -95,7 +101,7 @@
         </div>
         <br />
         <button class="btn btn-primary">Cadastrar <i class="glyphicon glyphicon-floppy-disk"></i></button>
-        <a href="./" class="btn btn-secondary">Voltar</a>
+        <a href="./" class="btn btn-default">Voltar</a>
     </form>
 
 
@@ -116,3 +122,6 @@
 </script>
 </div>   
 <?php require('./rodape.php'); ?>
+<script src="../vendor/datatables/jquery.dataTables.js"></script>
+<script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
+<script src="../js/demo/datatables-demo.js"></script>

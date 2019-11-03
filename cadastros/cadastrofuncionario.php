@@ -79,17 +79,17 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-10 mb-4">
+            <div class="col-md-12 mb-4">
                 <label for="">Nome:</label>
                 <input type="text" name="Nome" class="form-control" placeholder="">
             </div>
         </div>
         <div class="row">
-            <div class="col-md-3 mb-4">
+            <div class="col-md-4 mb-4">
                 <label for="">CPF:</label>
-                <input type="text" id="cpf" name="CPF" class="form-control" placeholder="">
+                <input type="text" id="CPFCliente" name="CPF" class="form-control" placeholder="">
             </div>
-            <div class="col-md-3 mb-4">
+            <div class="col-md-4 mb-4">
                 <label for="">RG:</label>
                 <input type="text" id="rg" name="RG" class="form-control" placeholder="">
             </div>
@@ -103,7 +103,7 @@
                 <label for="">CEP:</label>
                 <input type="text" name="CEP" id="cep" class="form-control">
             </div>
-            <div class="col-md-6 mb-4">
+            <div class="col-md-8 mb-4">
                 <label for="">Rua:</label>
                 <input type="text" name="Rua" id="rua" class="form-control">
             </div>
@@ -117,7 +117,7 @@
                 <label for="">Bairro:</label>
                 <input type="text" name="Bairro" id="bairro" class="form-control">
             </div>
-            <div class="col-md-5 mb-4">
+            <div class="col-md-7 mb-4">
                 <label for="">Cidade:</label>
                 <input type="text" name="Cidade" id="cidade" class="form-control">
             </div>
@@ -139,14 +139,14 @@
                 <label for="">Telefone:</label>
                 <input type="text" id="telefone" name="Telefone" class="form-control">
             </div>
-            <div class="col-md-4 mb-4">
+            <div class="col-md-6 mb-4">
                 <label for="">Email:</label>
                 <input type="email" id="" name="Email" class="form-control">
             </div>
         </div>
         <br />
         <button class="btn btn-primary">Cadastrar <i class="glyphicon glyphicon-floppy-disk"></i></button>
-        <a href="./" class="btn btn-secondary">Voltar</a>
+        <a href="./" class="btn btn-default">Voltar</a>
     </form>
 </div>
 <?php require('./rodape.php'); ?>

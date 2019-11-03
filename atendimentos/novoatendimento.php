@@ -1,6 +1,6 @@
 <?php require('./cabecalho.php'); ?>
 <?php require('./menulateral.php'); ?>
-
+<link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 <?php
 
   if(!isset($_POST['IDAnimal'])){
@@ -46,30 +46,41 @@
         <hr>
         <form action="#" method="POST">
         <h4>Cliente</h4>
-            <div class="row">
-              <div class="col-md-2 mb-4">
-                  <label for="">ID:</label>
-                  <input type="text" class="form-control" id="inputIDCliente" name="IDCliente" placeholder="" readonly>
-              </div>
-              <div class="col-md-6 mb-4">
-                  <label for="">Nome:</label>
-                  <input type="text" class="form-control" id="inputNome" name="NomeCliente" placeholder="">
-              </div> 
-              <div class="col-md-4 mb-4">
-                  <label for="">CPF:</label>
-                  <input type="text" class="form-control" name="CPFCliente" placeholder="">
-              </div> 
+        <div class="row">
+            <div class="col-lg-2">
+              <label for="">ID:</label>
+              <input type="text" id="IDCliente" name="IDCliente" class="form-control" readonly required>
             </div>
-            <script>
-              $().ready(function() {
-                var cliente = $("#inputIDCliente").keyup();
-                    $('#inputAnimal').autocomplete('autocompleteanimal.php?cliente='+cliente, {
-                        width: 260,
-                        matchContains: true,
-                        selectFirst: true
-                    });
-                });//AutoComplete Atendimento - Animais do cliente
-            </script>
+            <div class="col-lg-6">
+              <label for="">Nome:</label>
+              <div class="input-group">
+                <input type="text" name="NomeCliente" id="NomeCliente" class="form-control">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modal-lg"><i class="glyphicon glyphicon-search"></i></button>
+                </span>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <label for="">CPF:</label>
+              <input type="text" name="CPFCliente" class="form-control" id="CPFCliente">
+            </div>
+        </div>
+        <?php require('modals/modalconsultacliente.php'); ?>
+        <script>
+          /*$(document).ready(function() {
+            var cliente = $("#IDCliente");
+                cliente.blur(function(){
+                    $.ajax({
+                        url: '#',
+                        method: 'POST',
+                        data:{ 'IDCliente' : cliente },
+                        success: function(data){
+                        
+                        }
+                    })
+                })
+            });*/
+        </script>
             <h4>Animal</h4>
             <div class="row">
               <div class="col-md-2 mb-4">
@@ -78,7 +89,13 @@
               </div>
               <div class="col-md-6 mb-4">
                   <label for="">Nome:</label>
-                  <input type="text" class="form-control" id="inputAnimal" name="NomeAnimal" placeholder="">
+                  <div class="input-group">
+                  <input type="text" class="form-control" id="NomeAnimal" name="NomeAnimal" placeholder="">
+                    <span class="input-group-btn">
+                      <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalAnimal-lg"><i class="glyphicon glyphicon-search"></i></button>
+                    </span>
+                  </div>
+                  
               </div> 
               <div class="col-md-2 mb-4">
                   <label for="">Espécie:</label>
@@ -89,7 +106,7 @@
                   <input type="text" class="form-control" name="RacaAnimal" placeholder="" readonly>
               </div> 
             </div>
-
+        <?php require('modals/modalanimais.php'); ?>
         <hr>
 
         <div class="row">
@@ -137,3 +154,6 @@
       </div>
 
 <?php require('./rodape.php'); ?>
+<script src="../vendor/datatables/jquery.dataTables.js"></script>
+  <script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
+  <script src="../js/demo/datatables-demo.js"></script>

@@ -51,6 +51,41 @@
 					<span class="icon-bar"></span>
 					<span class="icon-bar"></span></button>
 				<a class="navbar-brand" href="./"><span>Sys</span>Vet</a>
+				<ul class="nav navbar-top-links navbar-right">
+					<li class="dropdown"><a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+						<em class="fa fa-reorder"></em>
+					</a>
+						<ul class="dropdown-menu dropdown-messages">
+							<li>
+								<div class="message-body">
+									<a href="../atendimentos/">Atendimento</a>
+								</div>
+							</li>
+							<li class="divider"></li>
+							<li>
+								<div class="message-body">
+									<a href="./">Cadastro</a>
+								</div>
+							</li>
+							<li class="divider"></li>
+							<li>
+								<div class="message-body">
+									<a href="../estoque/">Estoque</a>
+								</div>
+							</li>
+							<li class="divider"></li>
+							<li>
+								<div class="message-body">
+									<a href="../financeiro/">Financeiro</a>
+								</div>
+							</li>
+						</ul>
+					</li>
+					<li class="dropdown"><a class="dropdown-toggle count-info" href="../sair.php">
+						<em class="fa fa-power-off"></em>
+					</a>
+					</li>
+				</ul>
 			</div>
 		</div><!-- /.container-fluid -->
 	</nav>
