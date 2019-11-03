@@ -11,47 +11,16 @@
         }
     }
 </script>
-<?php
-
-if(!isset($_POST['NomeMotivoAltas'])){
-
-}else{
-    $MotivoAltas = $_POST['IDMotivoAltas'];
-    $DataRetorno = $_POST['DataRetorno'];
-    $IDAtendimento;
-
-    $conexao->query(
-        "UPDATE atendimentos SET
-         IDMotivoAlta = '$MotivoAltas',
-         DataAlta = NOW(),
-         Ativo = 0
-         WHERE ID = '$IDAtendimento'
-        ");
-
-    $Leito = mysqli_fetch_assoc($conexao->query("SELECT * FROM atendimentos WHERE ID = '$IDAtendimento'"));
-    $IDLeito = $Leito['IDLeitos'];
-
-    $conexao->query(
-        "UPDATE leitos SET
-         Disponivel = 1
-         WHERE ID = '$IDLeito'
-        ");
-
-    echo '
-    <br />
-    <div class="alert alert-success" role="alert">
-        Salvo!
-    </div>
-    <script>
-    setTimeout(function(){
-        window.location.href="./listaatendimentos.php"
-    }, 4000);
-    </script>';
-}
-
-?>
-<form action="" method="POST">
-    <div class="form-row">
+<div class="container-fluid">
+    <h3>Alta Médica</h3>
+<div class="alert alert-success hidden" role="alert" id="alertSucesso">
+  Inserido com sucesso
+</div>
+<div class="alert alert-danger hidden" role="alert" id="alertErro">
+  Não foi possível realizar a alta do paciente.
+</div>
+<form action="funcoes/fnc_insere_alta.php" id="form" method="POST">
+    <div class="row">
         <div class="col-md-8">
             <label for="">Motivo da Alta:</label>
             <input type="text" name="NomeMotivoAltas" class="form-control" id="inputMotivoAlta">
@@ -63,7 +32,7 @@ if(!isset($_POST['NomeMotivoAltas'])){
         </div>
     </div>
     <br />
-    <div class="form-row">
+    <div class="row">
         <div class="col-md-2">
             <label for="">Agendar Retorno?</label>
             <input type="checkbox" name="" id="cb_retorno" class="form-control" onclick="Retorno()" checked>
@@ -75,6 +44,35 @@ if(!isset($_POST['NomeMotivoAltas'])){
             </div>
         </div>
     </div>
-    <br /><br />
+    <div class="invisible">
+        <input type="text" class="form-control" name="IDAtendimento" value="<?php echo $IDAtendimento; ?>">
+    </div>
     <button class="btn btn-primary">Salvar</button>
 </form>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+    $('#form').ajaxForm({
+    success: function(data){
+      if(data == '1'){  
+        $('html, body').animate({scrollTop:0}, 'fast');
+        $("#alertSucesso").fadeTo(1, 1).removeClass('hidden');
+        window.setTimeout(function() {
+          $("#alertSucesso").fadeTo(500, 0).slideUp(500, function(){
+          $("#alertSucesso").addClass('hidden');
+    });
+  }, 1000); 
+      }else{
+        $('html, body').animate({scrollTop:0}, 'fast');
+        $("#alertErro").fadeTo(1, 1).removeClass('hidden');
+        window.setTimeout(function() {
+          $("#alertErro").fadeTo(500, 0).slideUp(500, function(){
+          $("#alertErro").addClass('hidden');
+    });
+  }, 1000); 
+      }
+    }
+  })
+})
+</script>

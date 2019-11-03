@@ -26,7 +26,7 @@
   	  $("#celular").mask("(00) 00000-0000");
   	  $('#cpf').mask("000.000.000-00");	
   	</script>
-  	<script type="text/javascript" src="../js/jquery-1.4.2.js"></script>
+  	<!--<script type="text/javascript" src="../js/jquery-1.4.2.js"></script>-->
   	<script type='text/javascript' src="../js/jquery.autocomplete.js"></script>
   	<script type='text/javascript' src="../js/completeraca.js"></script>
   	<script type='text/javascript' src="../js/autocompletes.js"></script>

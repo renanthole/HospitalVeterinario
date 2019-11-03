@@ -77,7 +77,7 @@ if($AtendimentoSQL['SexoAnimal'] == 1){
 					<span class="icon-bar"></span>
 					<span class="icon-bar"></span>
 					<span class="icon-bar"></span></button>
-				<a class="navbar-brand" href="#"><span>Sys</span>Vet</a>
+				<a class="navbar-brand" href="./"><span>Sys</span>Vet</a>
 				<div class="divDados">
 					<p class="text-muted"><?php echo $AtendimentoSQL['IDAnimal'] .' - '. $AtendimentoSQL['NomeAnimal'] .', '. $SexoAnimal .', '. $AtendimentoSQL['Pelagem']; ?></p>
 					<p class="text-muted"><?php echo 'Proprietário: '. $AtendimentoSQL['NomeCliente'] .' Contato: '. $AtendimentoSQL['TelefoneCliente'].' '.$AtendimentoSQL['CelularCliente'] ; ?></p>

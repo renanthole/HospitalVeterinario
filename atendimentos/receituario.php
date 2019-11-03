@@ -1,24 +1,8 @@
+
 <?php
-$IDAtendimento = $_GET['Atendimento'];
 require('../classes/conexao.php');
-if(isset($_POST['Receituario'])){
-  $Receituario = $_POST['Receituario'];
-  $Usuario = $_COOKIE['login'];
-
-  $conexao->query(
-      "INSERT INTO Receituarios 
-      (IDAtendimentos, Texto, Ativo, Finalizado, UsuarioCadastro, DataDocumento)
-      VALUES
-      ('$IDAtendimento', '$Receituario', 1, 1, '$Usuario', NOW())
-      ");
-      
-echo '1';
-}
-
-
-?>
-<?php
-$HistoricoSQL = $conexao->query(
+$IDAtendimento = $_GET['Atendimento'];
+/*$HistoricoSQL = $conexao->query(
     "SELECT r.ID AS ID, r.DataDocumento, u.Nome AS NomeMedico FROM receituarios r
    INNER JOIN usuarios u ON u.Usuario = r.UsuarioCadastro
    WHERE IDAtendimentos = '$IDAtendimento'
@@ -40,23 +24,33 @@ echo '
     echo '
   </ul>
 </div>';
-}
-?>
+}*/
 
-<form action="#" id="form" method="POST">
-<br />
+?>
+<div class="container-fluid">
+  <h3>Receituário</h3>
+<div class="alert alert-success hidden" role="alert" id="alertSucesso">
+  Inserido com sucesso
+</div>
+<div class="alert alert-danger hidden" role="alert" id="alertErro">
+  Erro ao inserir registro
+</div>
+<form action="funcoes/fnc_insere_receituario.php" id="form" method="POST">
     <div class="row">
         <div class="col-lg-12 mb-4">
             <label for="">Receituário:</label>
             <textarea name="Receituario" class="form-control" id="CampoReceita" cols="30" rows="10"></textarea>
         </div>
     </div>
-    <br />
+    <div class="invisible">
+      <input type="text" class="form-control" name="IDAtendimento" value="<?php echo $IDAtendimento; ?>">
+    </div>
     <button class="btn btn-primary">Salvar  <i class="glyphicon glyphicon-floppy-disk"></i></button>
 </form>
-
+</div>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <script>
+$(document).ready(function(){
   function funcaoHistorico(id){
       $.ajax({
         url: 'selects/selectReceituario.php',
@@ -70,15 +64,23 @@ echo '
   }
 
   $('#form').ajaxForm({
-    url: '#',
-    method: 'POST',
-    data: $('#form').serialize(),
     success: function(data){
-      if(data == '1'){
-        alert('Sucesso');
+      if(data == '1'){  
+        $("#alertSucesso").fadeTo(1, 1).removeClass('hidden');
+        window.setTimeout(function() {
+          $("#alertSucesso").fadeTo(500, 0).slideUp(500, function(){
+          $("#alertSucesso").addClass('hidden');
+    });
+  }, 1000); 
       }else{
-        alert('Errou');
+        $("#alertErro").fadeTo(1, 1).removeClass('hidden');
+        window.setTimeout(function() {
+          $("#alertErro").fadeTo(500, 0).slideUp(500, function(){
+          $("#alertErro").addClass('hidden');
+    });
+  }, 1000); 
       }
     }
   })
+})
 </script>

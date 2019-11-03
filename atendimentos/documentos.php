@@ -33,7 +33,7 @@
                 <div class="panel-body">
                   <?php 
                     while($FichaClinica = mysqli_fetch_array($FichaClinicaSQL)){
-                        echo '<a href="relatorios/fichaclinica_report.php?Documento='.$FichaClinica['ID'].'">'.$FichaClinica['NomeMedico'].' - '.date('d/m/Y', strtotime($FichaClinica['DataDocumento'])).'</a>';
+                        echo '<a href="relatorios/fichaclinica_report.php?Documento='.$FichaClinica['ID'].'">'.$FichaClinica['NomeMedico'].' - '.date('d/m/Y', strtotime($FichaClinica['DataDocumento'])).'</a><br />';
                     }
                   ?>
                 </div>
@@ -95,4 +95,5 @@
             </div>
         </div>
     </div>
+    <iframe src="http://docs.google.com/gview?url=http://192.168.1.3/hospitalveterinario/atendimentos/relatorios/receituario_report.php?Documento=34" style="width:600px; height:500px;" frameborder="0"></iframe>
 </div>

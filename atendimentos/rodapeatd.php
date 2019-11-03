@@ -1,6 +1,6 @@
         <footer class="nav navbar-custom navbar-fixed-bottom">
 	    	<div class="col-sm-12">
-				<button class="btn btn-primary">Novo  <i class="glyphicon glyphicon-floppy-disk"></i></button>
+				<button class="btn btn-primary" onclick="$('#form').submit()">Novo  <i class="glyphicon glyphicon-floppy-disk"></i></button>
             </div>
         </footer>
 	

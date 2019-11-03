@@ -1,101 +1,7 @@
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-	<link href="../css/bootstrap.min.css" rel="stylesheet">
-	<link href="../css/font-awesome.min.css" rel="stylesheet">
-	<link href="../css/datepicker3.css" rel="stylesheet">
-	<link href="../css/styles.css" rel="stylesheet">
-	
-	<!--Custom Font-->
-	<link href="https://fonts.googleapis.com/css?family=Montserrat:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-	<!--[if lt IE 9]>
-	<script src="js/html5shiv.js"></script>
-	<script src="js/respond.min.js"></script>
-	<![endif]-->
+
 <?php
-$IDAtendimento = $_GET['Atendimento'];
 require('../classes/conexao.php');
-$Tabela = 'fichaclinica';
-if(!isset($_POST['QueixaAtual'])){
-
-}else{
-
-    $QueixaAtual = $_POST['QueixaAtual'];
-    $OutrosSistemas = $_POST['OutrosSistemas'];
-    $ManejoGeral = $_POST['ManejoGeral'];
-    $SaudePregressa = $_POST['SaudePregressa'];
-    $QueixasAdicionais = $_POST['QueixasAdicionais'];
-    $PulsoArterial = $_POST['PulsoArterial'];
-    $EstadoNutricional = $_POST['EstadoNutricional'];
-    $Comportamento = $_POST['Comportamento'];
-    $Mucosas = $_POST['Mucosas'];
-    $NivelConsciencia = $_POST['NivelConsciencia'];
-    $CavidadeOral = $_POST['CavidadeOral'];
-    $Ectoparasitas = $_POST['Ectoparasitas'];
-    $PosturaMovimentacao = $_POST['PosturaMovimentacao'];
-    $Abdome = $_POST['Abdome'];
-    $PeleAnexos = $_POST['PeleAnexos'];
-    $Linfatico = $_POST['Linfatico'];
-    $Orelhas = $_POST['Orelhas'];
-    $Olhos = $_POST['Olhos'];
-    $Respiratorio = $_POST['Respiratorio'];
-    $Circulatorio = $_POST['Circulatorio'];
-    $Digestorio = $_POST['Digestorio'];
-    $Urinario = $_POST['Urinario'];
-    $Genital = $_POST['Genital'];
-    $Locomotor = $_POST['Locomotor'];
-    $Nervoso = $_POST['Nervoso'];
-    $IDAtendimento;
-    $Usuario = $_COOKIE['login'];
-    $QueixaPrincipal = $_POST['QueixaPrincipal'];
-    $TR = $_POST['TR'];
-    $FC = $_POST['FC'];
-    $FR = $_POST['FR'];
-    $TPC = $_POST['TPC'];
-    $MR = $_POST['MR'];
-    $Hidratacao = $_POST['Hidratacao'];
-
-    $VerificaSQL = $conexao->query(
-        "SELECT * FROM fichaclinica
-         WHERE IDAtendimentos = '$IDAtendimento'
-        ");
-
-    $Verifica = mysqli_fetch_assoc($VerificaSQL);
-
-    if(($Verifica['Ativo'] && $Verifica['Finalizado']) == 1){
-
-        echo '
-        <br />
-        <div class="alert alert-danger" role="alert">
-            Não é possivel criar uma nova ficha!
-        </div>';
-
-    }else{
-        $conexao->query(
-            "INSERT INTO fichaclinica 
-            (`IDAtendimentos`, `QueixaPrincipal`, `TR`, `FC`, `FR`, `TPC`, `MR`, `Hidratacao`, `QueixaAtual`, `OutrosSintomas`, `ManejoGeral`, `SaudePregressa`,
-             `QueixasAdicionais`, `PulsoArterial`, `EstadoNutricional`, `Comportamento`, `Mucosas`, `NivelConsciencia`,
-             `CavidadeOral`, `Ectoparasitas`, `PosturaMovimentacao`, `Abdome`, `PeleAnexos`, `Linfatico`, `Orelhas`, `Olhos`, `Respiratorio`, `Circulatorio`,
-             `Digestorio`, `Urinario`, `Genital`, `Locomotor`, `Nervoso`, `Ativo`, `DataDocumento`, `UsuarioCadastro`, `Finalizado`) 
-            VALUES 
-            ('$IDAtendimento', '$QueixaPrincipal', '$TR', '$FC', '$FR', '$TPC', '$MR', '$Hidratacao', '$QueixaAtual', '$OutrosSistemas', '$ManejoGeral', '$SaudePregressa', '$QueixasAdicionais', '$PulsoArterial', '$EstadoNutricional',
-             '$Comportamento', '$Mucosas', '$NivelConsciencia', '$CavidadeOral', '$Ectoparasitas', '$PosturaMovimentacao', '$Abdome', '$PeleAnexos', '$Linfatico', '$Orelhas', '$Olhos',
-             '$Respiratorio', '$Circulatorio', '$Digestorio', '$Urinario', '$Genital', '$Locomotor', '$Nervoso', 1, NOW(), '$Usuario', 1)");
-    
-            echo '
-            <br />
-            <div class="alert alert-success" role="alert">
-                Salvo!
-            </div>
-            <script>
-            setTimeout(function(){
-                window.location.href="./atendimento.php?Atendimento='.$IDAtendimento.'"
-            }, 4000);
-            </script>';
-    }
-}
-
-
-?>
-<?php
+$IDAtendimento = $_GET['Atendimento'];
 /*
 $HistoricoSQL = $conexao->query(
     "SELECT f.DataDocumento, u.Nome AS NomeMedico FROM fichaclinica f
@@ -120,8 +26,14 @@ echo '
 }*/
 ?>
 <div class="container-fluid">
-    <form action="#" method="POST">
-        <br />
+    <h3>Ficha Clínica</h3>
+    <div class="alert alert-primary hidden" role="alert" id="alertSucesso">
+      Inserido com sucesso
+    </div>
+    <div class="alert alert-primary hidden" role="alert" id="alertErro">
+      Já existe uma <a href="">Ficha Clínica</a> para este atendimento
+    </div>
+    <form action="funcoes/fnc_insere_fclinica.php" id="form" method="POST">
         <div class="row">
             <div class="col-lg-12">
                 <label for="">Queixa Principal:</label>
@@ -131,7 +43,7 @@ echo '
         <br />
         <div class="row">
             <div class="col-lg-2 mb-2">
-                <label for="">TR: <button type="button" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Tooltip on top</button> </label>
+                <label for="">TR:</label>
                 <input type="number" step="any" class="form-control" name="TR">
             </div>
             <div class="col-lg-2">
@@ -354,14 +266,36 @@ echo '
                 </select>
             </div>
         </div>
-        <br />
-        <br />
+        <div class="invisible">
+          <input type="text" class="form-control" name="IDAtendimento" value="<?php echo $IDAtendimento; ?>">
+        </div>
+        <button class="btn btn-primary">Salvar</button>
     </form>
 
 </div>
-<?php require('rodapeatd.php'); ?>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <script>
 $(document).ready(function(){
-    $('[data-toggle="tooltip"]').tooltip();   
-});
+    $('#form').ajaxForm({
+    success: function(data){
+      if(data == '1'){  
+        $('html, body').animate({scrollTop:0}, 'fast');
+        $("#alertSucesso").fadeTo(1, 1).removeClass('hidden');
+        window.setTimeout(function() {
+          $("#alertSucesso").fadeTo(500, 0).slideUp(500, function(){
+          $("#alertSucesso").addClass('hidden');
+    });
+  }, 1000); 
+      }else{
+        $('html, body').animate({scrollTop:0}, 'fast');
+        $("#alertErro").fadeTo(1, 1).removeClass('hidden');
+        window.setTimeout(function() {
+          $("#alertErro").fadeTo(500, 0).slideUp(500, function(){
+          $("#alertErro").addClass('hidden');
+    });
+  }, 1000); 
+      }
+    }
+  })
+})
 </script>

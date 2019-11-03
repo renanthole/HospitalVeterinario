@@ -1,5 +1,6 @@
 <?php require('./cabecalho.php'); ?>
 <?php require('./menulateral.php'); ?>
+  <link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
   <?php
 
       if(isset($_POST['IDCliente'])){ 
@@ -53,21 +54,28 @@
             </div>
         </div>';
       }else{
-        echo '
+        ?>
         <div class="row">
             <div class="col-lg-2">
               <label for="">ID:</label>
               <input type="text" id="disabledInput" name="IDCliente" class="form-control" readonly required>
             </div>
-            <div class="col-lg-8">
+            <div class="col-lg-6">
               <label for="">Nome:</label>
-              <input type="text" name="NomeCliente" id="inputNome" class="form-control">
+              <div class="input-group">
+                <input type="text" name="NomeCliente" id="inputNome" class="form-control">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modal-lg">Procurar</button>
+                </span>
+              </div>
             </div>
-            <div class="col-lg-2">
+            <div class="col-lg-4">
               <label for="">CPF:</label>
               <input type="text" name="CPFCliente" class="form-control" id="inputCPF">
             </div>
-        </div>';
+        </div>
+        <?php
+        require('modalconsultacliente.php');
       }
     ?>
     <hr>
@@ -140,3 +148,22 @@
   </form>
 </div>
 <?php require('./rodape.php'); ?>
+  <script src="../vendor/datatables/jquery.dataTables.js"></script>
+  <script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
+  <script src="../js/demo/datatables-demo.js"></script>
+
+  <script>
+    $(document).ready(function(){
+      function retornarCliente(id){
+        $.ajax({
+          url: 'selects/retorna_cliente.php',
+          method: 'POST',
+          data: { 'ID' : id },
+          success: function(data){
+            console.log(data);
+            $('#IDCliente').text(data);
+          }
+        })
+      }
+    })
+  </script>
