@@ -58,20 +58,20 @@
         <div class="row">
             <div class="col-lg-2">
               <label for="">ID:</label>
-              <input type="text" id="disabledInput" name="IDCliente" class="form-control" readonly required>
+              <input type="text" id="IDCliente" name="IDCliente" class="form-control" readonly required>
             </div>
             <div class="col-lg-6">
               <label for="">Nome:</label>
               <div class="input-group">
-                <input type="text" name="NomeCliente" id="inputNome" class="form-control">
+                <input type="text" name="NomeCliente" id="NomeCliente" class="form-control">
                 <span class="input-group-btn">
-                  <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modal-lg">Procurar</button>
+                  <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modal-lg"><i class="glyphicon glyphicon-search"></i></button>
                 </span>
               </div>
             </div>
             <div class="col-lg-4">
               <label for="">CPF:</label>
-              <input type="text" name="CPFCliente" class="form-control" id="inputCPF">
+              <input type="text" name="CPFCliente" class="form-control" id="CPFCliente">
             </div>
         </div>
         <?php
@@ -96,17 +96,6 @@
     </div>
     <div class="row">
       <div class="col-lg-2">
-        <label for="">Espécie:</label>
-        <select name="Especie" id="" class="form-control">
-              <?php
-              $TipoSQL = $conexao->query("SELECT * FROM especies ORDER BY Nome ASC");
-              while($Tipo = mysqli_fetch_array($TipoSQL)){
-                echo '<option value="'.$Tipo['ID'].'">'.$Tipo['Nome'].'</option>';
-              }
-              ?>
-          </select>            
-      </div>
-      <div class="col-lg-2">
         <label for="">Porte:</label>
         <select name="Porte" class="form-control" id="">
           <?php
@@ -116,6 +105,17 @@
           }
           ?>
         </select>
+      </div>
+      <div class="col-lg-2">
+        <label for="">Espécie:</label>
+        <select name="Especie" id="" class="form-control">
+              <?php
+              $TipoSQL = $conexao->query("SELECT * FROM especies ORDER BY Nome ASC");
+              while($Tipo = mysqli_fetch_array($TipoSQL)){
+                echo '<option value="'.$Tipo['ID'].'">'.$Tipo['Nome'].'</option>';
+              }
+              ?>
+          </select>            
       </div>
       <div class="col-lg-4">
         <label for="validationDefault02">Raça:</label>
@@ -151,19 +151,3 @@
   <script src="../vendor/datatables/jquery.dataTables.js"></script>
   <script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
   <script src="../js/demo/datatables-demo.js"></script>
-
-  <script>
-    $(document).ready(function(){
-      function retornarCliente(id){
-        $.ajax({
-          url: 'selects/retorna_cliente.php',
-          method: 'POST',
-          data: { 'ID' : id },
-          success: function(data){
-            console.log(data);
-            $('#IDCliente').text(data);
-          }
-        })
-      }
-    })
-  </script>
