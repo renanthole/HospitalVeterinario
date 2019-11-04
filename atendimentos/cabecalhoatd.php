@@ -58,7 +58,7 @@
         FROM atendimentos a
         INNER JOIN animais n ON n.ID = a.IDAnimal
         INNER JOIN clientes c ON c.ID = n.IDClientes
-        INNER JOIN usuarios u ON u.ID = a.IDMedico
+        INNER JOIN funcionarios u ON u.ID = a.IDMedico
         INNER JOIN tipoatendimento t ON t.ID = a.IDTipoAtendimento
         WHERE a.ID = '$IDAtendimento'
         "));

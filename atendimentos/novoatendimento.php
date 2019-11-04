@@ -1,6 +1,23 @@
 <?php require('./cabecalho.php'); ?>
 <?php require('./menulateral.php'); ?>
 <link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+  <script>
+      function retornarCliente(id){
+        $.ajax({
+          url: 'selects/retorna_cliente.php',
+          method: 'POST',
+          data: { 'ID' : id},
+          success: function(data){
+            console.log(data);
+            data = $.parseJSON(data);
+            $('#IDCliente').val(data.ID);
+            $('#NomeCliente').val(data.Nome);
+            $('#CPFCliente').val(data.CPF);
+          }
+        })
+      }
+  </script>
 <?php
 
   if(!isset($_POST['IDAnimal'])){
@@ -71,7 +88,7 @@
             <div class="row">
               <div class="col-md-2 mb-4">
                 <label for="">ID:</label>
-                <input type="text" class="form-control" name="IDAnimal" placeholder="" >
+                <input type="text" class="form-control" id="IDAnimal" name="IDAnimal" placeholder="" >
               </div>
               <div class="col-md-6 mb-4">
                   <label for="">Nome:</label>
@@ -85,11 +102,11 @@
               </div> 
               <div class="col-md-2 mb-4">
                   <label for="">Espécie:</label>
-                  <input type="text" class="form-control" name="EspecieAnimal" placeholder="" readonly>
+                  <input type="text" class="form-control" id="EspecieAnimal" name="EspecieAnimal" placeholder="" readonly>
               </div> 
               <div class="col-md-2 mb-4">
                   <label for="">Raça:</label>
-                  <input type="text" class="form-control" name="RacaAnimal" placeholder="" readonly>
+                  <input type="text" class="form-control" id="RacaAnimal" name="RacaAnimal" placeholder="" readonly>
               </div> 
             </div>
         <hr>
@@ -114,25 +131,37 @@
         </div>
         <div class="row">
           <div class="col-lg-2">
-              <label for="">IDMedico:</label>
-              <input type="text" name="IDMedico" class="form-control" >
+              <label for="">Código:</label>
+              <input type="text" name="IDMedico" id="IDMedico" class="form-control" readonly>
           </div>
           <div class="col-md-2 mb-4">
             <label for="">CRMV:</label>
-            <input type="text" name="CRMVMedico" class="form-control" readonly>
+            <input type="text" name="CRMVMedico" id="CRMVMedico" class="form-control" readonly>
           </div>
           <div class="col-md-8 mb-4">
             <label for="">Médico Veterinário:</label>
-            <input type="text" id="inputMedico" name="NomeMedico" class="form-control">
+              <div class="input-group">
+                <input type="text" id="NomeMedico" name="NomeMedico" class="form-control">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalMedico-lg"><i class="glyphicon glyphicon-search"></i></button>
+                </span>
+              </div>
           </div>
+          <?php require('modals/modalmedico.php'); ?>
           <div class="col-lg-2">
-              <label for="">IDLeito:</label>
-              <input type="text" name="IDLeito" class="form-control">
+              <label for="">Código:</label>
+              <input type="text" name="IDLeito" id="IDLeito" class="form-control" readonly>
           </div>
           <div class="col-md-4 mb-4">
             <label for="">Leito:</label>
-            <input type="text" id="inputLeito" name="NomeLeito" class="form-control">
+              <div class="input-group">
+                <input type="text" id="NomeLeito" name="NomeLeito" class="form-control">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalLeito-lg"><i class="glyphicon glyphicon-search"></i></button>
+                </span>
+              </div>
           </div>
+          <?php require('modals/modalleito.php'); ?>
         </div>
           <br />
         <button class="btn btn-primary">Salvar <i class="glyphicon glyphicon-floppy-disk"></i></button>
@@ -141,32 +170,7 @@
       </div>
       
 <?php require('./rodape.php'); ?>
-      <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-  <script>
-      function retornarCliente(id){
-        $.ajax({
-          url: 'selects/retorna_cliente.php',
-          method: 'POST',
-          data: { 'ID' : id},
-          success: function(data){
-            console.log(data);
-            data = $.parseJSON(data);
-            $('#IDCliente').val(data.ID);
-            $('#NomeCliente').val(data.Nome);
-            $('#CPFCliente').val(data.CPF);
-            $.ajax({
-          url: 'modals/modalanimais.php',
-          method: 'GET',
-          data: { 'IDClientes' : id },
-          success: function(data){
-            $('#Teste').val(id);
-          }
-        });
-          }
-        })
-        
-      }
-  </script>
+
 
 <script src="../vendor/datatables/jquery.dataTables.js"></script>
   <script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
