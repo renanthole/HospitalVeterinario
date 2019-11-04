@@ -1,8 +1,7 @@
-
 <?php
-if(isset($_POST['IDCliente'])){
-    $IDCliente = $_POST['IDCliente'];
-    $ClientesSQL = $conexao->query("SELECT ID, Nome FROM animais WHERE IDCliente = '$IDCliente'");
+if(isset($_GET['IDClientes'])){
+  $IDCliente = $_GET['IDClientes'];
+  $ClientesSQL = $conexao->query("SELECT ID, Nome FROM animais WHERE IDClientes = '$IDCliente'");
 }
 ?>
 <div class="modal fade bs-example-modalAnimal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
@@ -10,7 +9,7 @@ if(isset($_POST['IDCliente'])){
     <div class="modal-content">
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-          <h4 class="modal-title" id="myModalLabel">Consultar Animais</h4>
+          <h4 class="modal-title" id="myModalLabel">Consultar Animais</h4><?php echo $IDCliente; ?>
         </div>
         <div class="modal-body">
               <div class="card shadow mb-4">
@@ -21,8 +20,6 @@ if(isset($_POST['IDCliente'])){
                           <tr>
                               <th>#</th>
                               <th>Nome</th>
-                              <th>CPF</th>
-                              <th>Data de Nascimento</th>
                               <th></th>
                           </tr>
                       </thead>
@@ -30,8 +27,6 @@ if(isset($_POST['IDCliente'])){
                           <tr>
                               <th>#</th>
                               <th>Nome</th>
-                              <th>CPF</th>
-                              <th>Data de Nascimento</th>
                               <th></th>
                           </tr>
                       </tfoot>
@@ -40,8 +35,6 @@ if(isset($_POST['IDCliente'])){
                           <tr>
                               <th><?php echo $Clientes['ID']; ?></th>
                               <td><?php echo $Clientes['Nome']; ?></td>
-                              <td><?php echo $Clientes['CPF']; ?></td>
-                              <td><?php echo date('d/m/Y', strtotime($Clientes['DataNascimento'])); ?></td>
                               <td><button class="btn btn-default" data-dismiss="modal" type="button" onclick="retornarCliente(<?php echo $Clientes['ID']; ?>)">Selecionar</button></td>
                           </tr>
                           <?php } ?>

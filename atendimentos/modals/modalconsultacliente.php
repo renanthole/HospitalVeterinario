@@ -50,22 +50,6 @@
     </div>
   </div>
 </div>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-  <script>
-      function retornarCliente(id){
-        $.ajax({
-          url: 'selects/retorna_cliente.php',
-          method: 'POST',
-          data: { 'ID' : id},
-          success: function(data){
-            console.log(data);
-            data = $.parseJSON(data);
-            $('#IDCliente').val(data.ID);
-            $('#NomeCliente').val(data.Nome);
-            $('#CPFCliente').val(data.CPF);
-          }
-        })
-      }
-  </script>
+
     
     

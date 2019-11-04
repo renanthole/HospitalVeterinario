@@ -66,26 +66,12 @@
             </div>
         </div>
         <?php require('modals/modalconsultacliente.php'); ?>
-        <script>
-          /*$(document).ready(function() {
-            var cliente = $("#IDCliente");
-                cliente.blur(function(){
-                    $.ajax({
-                        url: '#',
-                        method: 'POST',
-                        data:{ 'IDCliente' : cliente },
-                        success: function(data){
-                        
-                        }
-                    })
-                })
-            });*/
-        </script>
+        <?php require('modals/modalanimais.php'); ?>
             <h4>Animal</h4>
             <div class="row">
               <div class="col-md-2 mb-4">
                 <label for="">ID:</label>
-                <input type="text" class="form-control" name="IDAnimal" placeholder="" readonly>
+                <input type="text" class="form-control" name="IDAnimal" placeholder="" >
               </div>
               <div class="col-md-6 mb-4">
                   <label for="">Nome:</label>
@@ -106,7 +92,6 @@
                   <input type="text" class="form-control" name="RacaAnimal" placeholder="" readonly>
               </div> 
             </div>
-        <?php require('modals/modalanimais.php'); ?>
         <hr>
 
         <div class="row">
@@ -124,23 +109,25 @@
             ?>
             </select>
           </div>
-          <div class="invisible" style="position: absolute;">
-              <label for="">IDMedico:</label>
-              <input type="text" name="IDMedico" class="form-control" readonly>
-          </div>
-          <div class="invisible" style="position: absolute;">
-              <label for="">IDLeito:</label>
-              <input type="text" name="IDLeito" class="form-control" readonly>
-          </div>
+
+
         </div>
         <div class="row">
-          <div class="col-md-1 mb-4">
+          <div class="col-lg-2">
+              <label for="">IDMedico:</label>
+              <input type="text" name="IDMedico" class="form-control" >
+          </div>
+          <div class="col-md-2 mb-4">
             <label for="">CRMV:</label>
             <input type="text" name="CRMVMedico" class="form-control" readonly>
           </div>
-          <div class="col-md-6 mb-4">
+          <div class="col-md-8 mb-4">
             <label for="">Médico Veterinário:</label>
             <input type="text" id="inputMedico" name="NomeMedico" class="form-control">
+          </div>
+          <div class="col-lg-2">
+              <label for="">IDLeito:</label>
+              <input type="text" name="IDLeito" class="form-control">
           </div>
           <div class="col-md-4 mb-4">
             <label for="">Leito:</label>
@@ -152,8 +139,36 @@
         <a href="./" class="btn btn-default">Cancelar</a>
         </form>
       </div>
-
+      
 <?php require('./rodape.php'); ?>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+  <script>
+      function retornarCliente(id){
+        $.ajax({
+          url: 'selects/retorna_cliente.php',
+          method: 'POST',
+          data: { 'ID' : id},
+          success: function(data){
+            console.log(data);
+            data = $.parseJSON(data);
+            $('#IDCliente').val(data.ID);
+            $('#NomeCliente').val(data.Nome);
+            $('#CPFCliente').val(data.CPF);
+            $.ajax({
+          url: 'modals/modalanimais.php',
+          method: 'GET',
+          data: { 'IDClientes' : id },
+          success: function(data){
+            $('#Teste').val(id);
+          }
+        });
+          }
+        })
+        
+      }
+  </script>
+
 <script src="../vendor/datatables/jquery.dataTables.js"></script>
   <script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
   <script src="../js/demo/datatables-demo.js"></script>
+  

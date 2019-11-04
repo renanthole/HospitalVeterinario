@@ -6,6 +6,9 @@
 <h1>Documentos</h1>
 <hr>
 <?php
+    $EutanasiaSQL = $conexao->query("SELECT f.*, u.Nome AS NomeMedico FROM eutanasia f
+                                        INNER JOIN usuarios u ON u.Usuario = f.UsuarioCadastro
+                                        WHERE IDAtendimentos = $IDAtendimento");
     $FichaClinicaSQL = $conexao->query("SELECT f.*, u.Nome AS NomeMedico FROM fichaclinica f
                                         INNER JOIN usuarios u ON u.Usuario = f.UsuarioCadastro
                                         WHERE IDAtendimentos = $IDAtendimento");
@@ -21,74 +24,112 @@
 ?>
     <div class="col-lg-4">
         <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
-            <div class="panel panel-default">
-              <div class="panel-heading" role="tab" id="headingOne">
+          <div class="panel panel-default">
+              <div class="panel-heading" role="tab" id="heading1">
                 <h4 class="panel-title">
-                  <a role="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse1" aria-expanded="false" aria-controls="collapse1">
+                    Ficha Cirúrgica
+                  </a>
+                </h4>
+              </div>
+              <div id="collapse1" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading1">
+                <div class="panel-body">
+                  <?php
+                  if(mysqli_num_rows($FichaCirurgicaSQL)){
+                    while($FichaCirurgica = mysqli_fetch_array($FichaCirurgicaSQL)){
+                        echo '<a href="relatorios/receituario_report.php?Documento='.$FichaCirurgica['ID'].'" target="_blank">'.$FichaCirurgica['NomeMedico'].' - '.date('d/m/Y', strtotime($Receituarios['DataDocumento'])).'</a> <br />';
+                    }
+                  }else{
+                    echo 'Nenhum registro';
+                  }
+                  ?>
+                </div>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="panel-heading" role="tab" id="heading2">
+                <h4 class="panel-title">
+                  <a role="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse2" aria-expanded="false" aria-controls="collapse2">
                     Fichas Clínicas
                   </a>
                 </h4>
               </div>
-              <div id="collapseOne" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingOne">
+              <div id="collapse2" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading2">
                 <div class="panel-body">
                   <?php 
+                  if(mysqli_num_rows($FichaClinicaSQL)){
                     while($FichaClinica = mysqli_fetch_array($FichaClinicaSQL)){
-                        echo '<a href="relatorios/fichaclinica_report.php?Documento='.$FichaClinica['ID'].'">'.$FichaClinica['NomeMedico'].' - '.date('d/m/Y', strtotime($FichaClinica['DataDocumento'])).'</a><br />';
+                        echo '<a href="relatorios/fichaclinica_report.php?Documento='.$FichaClinica['ID'].'" target="_blank">'.$FichaClinica['NomeMedico'].' - '.date('d/m/Y', strtotime($FichaClinica['DataDocumento'])).'</a><br />';
                     }
+                  }else{
+                    echo 'Nenhum registro';
+                  }
                   ?>
                 </div>
               </div>
             </div>
             <div class="panel panel-default">
-              <div class="panel-heading" role="tab" id="headingTwo">
+              <div class="panel-heading" role="tab" id="heading3">
                 <h4 class="panel-title">
-                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                    Receituarios
-                  </a>
-                </h4>
-              </div>
-              <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
-                <div class="panel-body">
-                  <?php
-                    while($Receituarios = mysqli_fetch_array($ReceituariosSQL)){
-                        echo '<a href="relatorios/receituario_report.php?Documento='.$Receituarios['ID'].'">'.$Receituarios['NomeMedico'].' - '.date('d/m/Y', strtotime($Receituarios['DataDocumento'])).'</a>';
-                    }
-                  ?>
-                </div>
-              </div>
-            </div>
-            <div class="panel panel-default">
-              <div class="panel-heading" role="tab" id="headingThree">
-                <h4 class="panel-title">
-                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse3" aria-expanded="false" aria-controls="collapse3">
                     Fichas de Internação
                   </a>
                 </h4>
               </div>
-              <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+              <div id="collapse3" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading3">
                 <div class="panel-body">
                     <?php
+                  if(mysqli_num_rows($FichaInternacaoSQL)){
                     while($FichaInternacao = mysqli_fetch_array($FichaInternacaoSQL)){
-                        echo '<a href="relatorios/fichainternacao_report.php?Documento='.$FichaInternacao['ID'].'">'.$FichaInternacao['NomeMedico'].' - '.date('d/m/Y', strtotime($FichaInternacao['DataDocumento'])).'</a> <br />';
+                        echo '<a href="relatorios/fichainternacao_report.php?Documento='.$FichaInternacao['ID'].'" target="_blank">'.$FichaInternacao['NomeMedico'].' - '.date('d/m/Y', strtotime($FichaInternacao['DataDocumento'])).'</a> <br />';
                     }
+                  }else{
+                    echo 'Nenhum registro';
+                  }
                   ?>
                 </div>
               </div>
             </div>
             <div class="panel panel-default">
-              <div class="panel-heading" role="tab" id="headingFour">
+              <div class="panel-heading" role="tab" id="heading4">
                 <h4 class="panel-title">
-                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                    Eutanásia
+                  </a>
+                </h4>
+              </div>
+              <div id="collapse4" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading4">
+                <div class="panel-body">
+                  <?php
+                  if(mysqli_num_rows($EutanasiaSQL)){
+                    while($Eutanasia = mysqli_fetch_array($EutanasiaSQL)){
+                        echo '<a href="relatorios/termoeutanasia_report.php?Documento='.$Eutanasia['IDAtendimentos'].'" target="_blank">'.$Eutanasia['NomeMedico'].' - '.date('d/m/Y', strtotime($Eutanasia['DataDocumento'])).'</a> <br />';
+                    }
+                  }else{
+                    echo 'Nenhum registro';
+                  }
+                  ?>
+                </div>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="panel-heading" role="tab" id="heading5">
+                <h4 class="panel-title">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse5" aria-expanded="false" aria-controls="collapse5">
                     Receituarios
                   </a>
                 </h4>
               </div>
-              <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
+              <div id="collapse5" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading5">
                 <div class="panel-body">
                   <?php
-                    while($FichaCirurgica = mysqli_fetch_array($FichaCirurgicaSQL)){
-                        echo '<a href="relatorios/fichacirurgica_report.php?Documento='.$FichaCirurgica['ID'].'">'.$FichaCirurgica['NomeMedico'].' - '.date('d/m/Y', strtotime($FichaCirurgica['DataDocumento'])).'</a>';
+                  if(mysqli_num_rows($ReceituariosSQL)){
+                    while($Receituarios = mysqli_fetch_array($ReceituariosSQL)){
+                        echo '<a href="relatorios/receituario_report.php?Documento='.$Receituarios['ID'].'" target="_blank">'.$Receituarios['NomeMedico'].' - '.date('d/m/Y', strtotime($Receituarios['DataDocumento'])).'</a> <br />';
                     }
+                  }else{
+                    echo 'Nenhum registro';
+                  }
                   ?>
                 </div>
               </div>
