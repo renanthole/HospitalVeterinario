@@ -2,7 +2,7 @@
 if(isset($_GET['IDCliente'])){
   $IDCliente = $_GET['IDCliente'];
 }
-$AnimalSQL = $conexao->query("SELECT ID, Nome FROM animais WHERE IDClientes = 1");
+$AnimalSQL = $conexao->query("SELECT ID, Nome FROM animais WHERE IDClientes = 7");
 ?>
 <div class="modal fade bs-example-modalAnimal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
   <div class="modal-dialog modal-lg" role="document">

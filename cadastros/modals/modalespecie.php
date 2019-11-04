@@ -1,6 +1,12 @@
 <?php
     $EspeciesSQL = $conexao->query("SELECT ID, Nome FROM especies");
 ?>
+<script>
+// Call the dataTables jQuery plugin
+$(document).ready(function() {
+  $('#dataTable1').DataTable();
+});
+</script>
 <div class="modal fade bs-example-modalEspecie-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
@@ -12,7 +18,7 @@
               <div class="card shadow mb-4">
             <div class="card-body">
                 <div class="table-responsive">
-                  <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                  <table class="table table-bordered" id="dataTable1" width="100%" cellspacing="0">
                       <thead>
                           <tr>
                               <th>#</th>

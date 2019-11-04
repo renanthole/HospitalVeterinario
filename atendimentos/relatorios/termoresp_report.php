@@ -8,14 +8,13 @@ $IDDocumento = $_GET['Documento'];
 $Termo = $conexao->query(
     "SELECT a.ID AS IDAnimal, a.Nome AS NomeAnimal, a.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
      a.DataNascimento AS DataNascimento, a.IDRacas AS RacaAnimal, c.Nome AS NomeCliente, c.Telefone AS TelefoneCliente, m.DataInicio AS DataInicio, m.DataAlta AS DataAlta,
-     e.Nome AS NomeEspecie, rc.Nome AS NomeRaca, u.Nome AS NomeMedico, YEAR(FROM_DAYS(TO_DAYS(NOW())-TO_DAYS(a.DataNascimento))) AS IdadeAnimal
+     e.Nome AS NomeEspecie, rc.Nome AS NomeRaca, YEAR(FROM_DAYS(TO_DAYS(NOW())-TO_DAYS(a.DataNascimento))) AS IdadeAnimal
     FROM
     atendimentos m
     INNER JOIN animais a ON a.ID = m.IDAnimal
     INNER JOIN especies e ON e.ID = a.IDEspecies
     INNER JOIN racas rc ON rc.ID = a.IDRacas
     INNER JOIN clientes c ON c.ID = a.IDClientes
-    INNER JOIN funcionarios u ON u.ID = m.IDMedico
     WHERE m.ID = '$IDDocumento'
     ");
 
