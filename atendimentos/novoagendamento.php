@@ -1,4 +1,5 @@
 <?php require('./cabecalho.php'); ?>
+<?php require('./menulateral.php'); ?>
 <?php
 
     if(isset($_POST['IDAnimal'])){
@@ -64,53 +65,31 @@
     }
 
 ?>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-<script language="text/javascript">
-    $(document).ready(function(){
-        $("input[name='NomeMedico']").blur(function(){
-            var $IDMedico = $("input[name='IDMedico']");
-            //var $CRMVMedico = $("input[name='CRMVMedico']");
-            $.getJSON('funcao_cadastromedico.php',{ 
-                NomeMedico: $( this ).val() 
-            },function( json ){
-                $IDMedico.val( json.IDMedico );
-                //$CRMVMedico.val( json.CRMVMedico );
-            });
-        });
-    });
-    var AgendaMedico = $('#DataAgendamento');
-    AgendaMedico.blur(function(){
-        $.ajax({
-            url: 'verificaagenda.php',
-            type: 'POST',
-            data:{'AgendaMedico' : AgendaMedico.val()},
-            success: function(data){
-                console.log(data);
-                data = $.parseJSON(data);
-                $('#msgAJAX').text(data.AgendaMedico;)
-            }
-        })
-    });
-</script>
+
 <body>
     <div class="container-fluid">
-    <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-lg">Consultar</button>
         <form action="#" method="POST">
             <div class="row">
                 <h4>Cliente:</h4>
                 <div class="col-lg-2">
                     <label for="">Código:</label>
-                    <input type="text" class="form-control" name="IDCliente" value="<?php if(isset($_POST['IDCliente'])){ echo $_POST['IDCliente'];}?>">
+                    <input type="text" class="form-control" name="IDCliente">
                 </div>
                 <div class="col-lg-8">
                     <label for="">Nome:</label>
-                    <input type="text" class="form-control" name="NomeCliente" value="<?php if(isset($_POST['NomeCliente'])){ echo $_POST['NomeCliente'];}?>">
+                    <div class="input-group">
+                    <input type="text" class="form-control" name="NomeCliente">
+                      <span class="input-group-btn">
+                        <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modal-lg"><i class="glyphicon glyphicon-search"></i></button>
+                      </span>
+                    </div>
                 </div>
                 <div class="col-lg-2">
                     <label for="">CPF:</label>
-                    <input type="text" class="form-control" name="CPFCliente" value="<?php if(isset($_POST['CPFCliente'])){ echo $_POST['CPFCliente'];}?>">
+                    <input type="text" class="form-control" name="CPFCliente">
                 </div>
             </div>
+            <?php require('modals/modalconsultacliente.php'); ?>
             <hr>
             <div class="row">
                 <h4>Animal:</h4>
@@ -160,6 +139,24 @@
             <button class="btn btn-primary">Salvar <i class="glyphicon glyphicon-floppy-disk"></i></button>
         </form>
     </div>
-    <?php require('./modalconsultarcliente.php'); ?>
 </body>
 </html>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script language="text/javascript">
+    $(document).ready(function(){
+        
+    });
+    var AgendaMedico = $('#DataAgendamento');
+    AgendaMedico.blur(function(){
+        $.ajax({
+            url: 'verificaagenda.php',
+            type: 'POST',
+            data:{'AgendaMedico' : AgendaMedico.val()},
+            success: function(data){
+                console.log(data);
+                data = $.parseJSON(data);
+                $('#msgAJAX').text(data.AgendaMedico;)
+            }
+        })
+    });
+</script>
