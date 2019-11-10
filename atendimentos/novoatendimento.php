@@ -18,6 +18,7 @@
         })
       }
   </script>
+  
 <?php
 
   if(!isset($_POST['IDAnimal'])){

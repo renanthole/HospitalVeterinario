@@ -27,10 +27,10 @@ echo '
 ?>
 <div class="container-fluid">
     <h3>Ficha Clínica</h3>
-    <div class="alert alert-primary hidden" role="alert" id="alertSucesso">
+    <div class="alert alert-success hidden" role="alert" id="alertSucesso">
       Inserido com sucesso
     </div>
-    <div class="alert alert-primary hidden" role="alert" id="alertErro">
+    <div class="alert alert-danger hidden" role="alert" id="alertErro">
       Já existe uma <a href="">Ficha Clínica</a> para este atendimento
     </div>
     <form action="funcoes/fnc_insere_fclinica.php" id="form" method="POST">
