@@ -40,12 +40,12 @@
     }
 ?>
 <div class="container-fluid">
-    <h1 class="mt-4">Cadastro Usuário</h1>
+    <h3>Cadastro Usuário</h3>
     <hr>
     <div id="msgAjax" class="text-danger"></div>
     <form action="#" method="POST">
         <div class="row">
-            <div class="col-lg-2 mb-4">
+            <div class="col-lg-4 mb-4">
                 <label for="">Usuário:</label>
                 <input type="text" name="Usuario" class="form-control" id="Usuario" placeholder="Usuário" required>
             </div>
@@ -53,17 +53,17 @@
                 <label for="">Nome:</label>
                 <input type="text" name="Nome" class="form-control" placeholder="Nome" required>
             </div>
-            <div class="col-lg-2 mb-4">
+            <!--<div class="col-lg-2 mb-4">
                 <label for="">Permissão:</label>
                 <select name="Permissao" id="" class="form-control">
                     <?php
-                        $PermissaoSLQ = $conexao->query("SELECT * FROM permissoes");
+                        /*$PermissaoSLQ = $conexao->query("SELECT * FROM permissoes");
                         while($Permissao = mysqli_fetch_array($PermissaoSLQ)){
-                            echo '<option value="'.$Permissao['ID'].'">'.$Permissao['Nome'].'</option>';
-                        }      
+                            //echo '<option value="'.$Permissao['ID'].'">'.$Permissao['Nome'].'</option>';
+                        }*/
                     ?>
                 </select>
-            </div>
+            </div>-->
         </div>
         <div class="row">
             <div class="col-lg-2 mb-4">

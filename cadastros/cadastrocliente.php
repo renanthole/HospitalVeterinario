@@ -44,7 +44,7 @@
 ?>
 <body>
 <div class="container-fluid">
-  <h1 class="mt-4">Novo Cliente</h1>
+  <h3>Novo Cliente</h3>
   <div id="msgAjax1" class="text-danger"></div>
   <div id="msgAjax2" class="text-danger"></div>
   <form action="<?php $_SERVER['PHP_SELF']; ?>" method="POST">
@@ -77,7 +77,7 @@
       </div>
       <div class="col-lg-4 mb-3">
         <label for="">Email</label>
-        <input type="email" class="form-control" name="Email" placeholder="Email" required>
+        <input type="email" class="form-control" name="Email" placeholder="Email">
       </div>
     </div>
     <div class="row">

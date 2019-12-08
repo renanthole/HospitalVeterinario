@@ -1,5 +1,6 @@
 <?php require('./cabecalho.php'); ?>
 <?php require('./menulateral.php'); ?>
+<link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 <?php
 
     if(isset($_POST['IDAnimal'])){
@@ -8,14 +9,14 @@
         $IDMedico = $_POST['IDMedico'];
         $DataAgendamento = $_POST['DataAgendamento'];
         $HoraAgendamento = $_POST['HorarioAgendamento'];
-        $IDMotivo = $_POST['MotivoAgendamento'];
+        $IDMotivo = $_POST['IDMotivoAgendamento'];
         $Usuario = $_COOKIE['login'];
 
         $VerificaAgendamento = $conexao->query(
             "SELECT * FROM agendamentos 
-             WHERE IDAnimal = '$IDAnimal'
+             WHERE IDAnimais = '$IDAnimal'
              AND DataAgendamento BETWEEN NOW() AND '$DataAgendamento'
-             AND HorarioAgendamento = '$HoraAgendamento'
+             AND HoraAgendamento = '$HoraAgendamento'
              AND Ativo = 1");
 
         if(mysqli_num_rows($VerificaAgendamento)>0){
@@ -23,7 +24,7 @@
             echo '
             <div class="container-fluid">
                 <div class="alert alert-danger" role="alert">
-                    Animal já tem um agendamento! Data Agendamento: '.$Agendamento['DataAgendamento'].' Hora: '.$Agendamento['HorarioAgendamento'].'
+                    Animal já tem um agendamento! Data Agendamento: '.$Agendamento['DataAgendamento'].' Hora: '.$Agendamento['HoraAgendamento'].'
                 </div>
             </div>
             ';
@@ -31,9 +32,9 @@
         else{
             $VerificaAgenda = $conexao->query(
                 "SELECT * FROM agendamentos
-                 WHERE IDMedico = '$IDMedico'
+                 WHERE IDMedicos = '$IDMedico'
                  AND DataAgendamento BETWEEN NOW() AND '$DataAgendamento'
-                 AND HorarioAgendamento = '$HoraAgendamento'
+                 AND HoraAgendamento = '$HoraAgendamento'
                  AND Ativo = 1
                 ");
 
@@ -48,7 +49,7 @@
             }else{
                 $conexao->query(
                     "INSERT INTO agendamentos 
-                    (IDAnimal, IDMedico, IDMotivoAgendamento, DataAgendamento, HorarioAgendamento, UsuarioCadastro, DataCadastro, Ativo) 
+                    (IDAnimais, IDMedicos, IDMotivoAgendamento, DataAgendamento, HoraAgendamento, UsuarioCadastro, DataCadastro, Ativo) 
                     VALUES 
                     ('$IDAnimal', '$IDMedico', '$IDMotivo', '$DataAgendamento', '$HoraAgendamento', '$Usuario', NOW(), 1)
                     ");
@@ -67,47 +68,47 @@
 ?>
 
 <body>
-    <div class="container-fluid">
+<div class="container-fluid">
+    <h3>Novo Agendamento</h3>
         <form action="#" method="POST">
+            <?php require('modals/modalanimais.php'); ?>
+            <h4>Animal</h4>
             <div class="row">
-                <h4>Cliente:</h4>
-                <div class="col-lg-2">
-                    <label for="">Código:</label>
-                    <input type="text" class="form-control" name="IDCliente">
-                </div>
-                <div class="col-lg-8">
-                    <label for="">Nome:</label>
-                    <div class="input-group">
-                    <input type="text" class="form-control" name="NomeCliente">
-                      <span class="input-group-btn">
-                        <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modal-lg"><i class="glyphicon glyphicon-search"></i></button>
-                      </span>
-                    </div>
-                </div>
-                <div class="col-lg-2">
-                    <label for="">CPF:</label>
-                    <input type="text" class="form-control" name="CPFCliente">
-                </div>
+              <div class="col-md-2 mb-4">
+                <label for="">ID:</label>
+                <input type="text" class="form-control" id="IDAnimal" name="IDAnimal" placeholder="" required readonly>
+              </div>
+              <div class="col-md-6 mb-4">
+                  <label for="">Nome:</label>
+                  <div class="input-group">
+                  <input type="text" class="form-control" id="NomeAnimal" name="NomeAnimal" placeholder="">
+                    <span class="input-group-btn">
+                      <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalAnimal-lg"><i class="glyphicon glyphicon-search"></i></button>
+                    </span>
+                  </div>
+              </div>
+              <div class="col-md-2 mb-4">
+                  <label for="">Espécie:</label>
+                  <input type="text" class="form-control" id="EspecieAnimal" name="EspecieAnimal" placeholder="" readonly>
+              </div> 
+              <div class="col-md-2 mb-4">
+                  <label for="">Raça:</label>
+                  <input type="text" class="form-control" id="RacaAnimal" name="RacaAnimal" placeholder="" readonly>
+              </div> 
             </div>
-            <?php require('modals/modalconsultacliente.php'); ?>
-            <hr>
+            <h4>Cliente</h4>
             <div class="row">
-                <h4>Animal:</h4>
                 <div class="col-lg-2">
-                    <label for="">Código:</label>
-                    <input type="text" class="form-control" name="IDAnimal">
+                  <label for="">ID:</label>
+                  <input type="text" id="IDCliente" name="IDCliente" class="form-control" required readonly>
                 </div>
                 <div class="col-lg-6">
-                    <label for="">Nome:</label>
-                    <input type="text" class="form-control" name="NomeAnimal">
+                  <label for="">Nome:</label>
+                  <input type="text" name="NomeCliente" id="NomeCliente" class="form-control" readonly>
                 </div>
-                <div class="col-lg-2">
-                    <label for="">Espécie:</label>
-                    <input type="text" class="form-control" name="EspecieAnimal" readonly>
-                </div>
-                <div class="col-lg-2">
-                    <label for="">Raça:</label>
-                    <input type="text" class="form-control" name="RacaAnimal" readonly>
+                <div class="col-lg-4">
+                  <label for="">CPF:</label>
+                  <input type="text" name="CPFCliente" class="form-control" id="CPFCliente" readonly>
                 </div>
             </div>
             <hr>
@@ -115,48 +116,85 @@
                 <h4>Agendamento:</h4>
                 <div class="col-lg-2">
                     <label for="">Código:</label>
-                    <input type="text" class="form-control" name="IDMedico">
-                </div>
-                <div class="col-lg-6">
-                    <label for="">Médico:</label>
-                    <input type="text" class="form-control" name="NomeMedico">
+                    <input type="text" class="form-control" name="IDMedico" id="IDMedico" required readonly>
                 </div>
                 <div class="col-lg-2">
+                    <label for="">CRMV:</label>
+                    <input type="text" class="form-control" name="CRMVMedico" id="CRMVMedico" readonly>
+                </div>
+                <div class="col-lg-8">
+                    <label for="">Médico:</label>
+                    <div class="input-group">
+                    <input type="text" class="form-control" name="NomeMedico" id="NomeMedico">
+                      <span class="input-group-btn">
+                        <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalMedico-lg"><i class="glyphicon glyphicon-search"></i></button>
+                      </span>
+                    </div>
+                </div>
+            </div>
+            <?php require('modals/modalmedico.php'); ?>
+            <?php require('modals/modalmotivos.php'); ?>
+            <div class="row">
+                <div class="col-lg-2">
                     <label for="">Data Agendamento:</label>
-                    <input type="date" class="form-control" name="DataAgendamento" id="DataAgendamento">
+                    <input type="date" class="form-control" name="DataAgendamento" id="DataAgendamento" required>
                 </div>
                 <div class="col-lg-2">
                     <label for="">Horário:</label>
-                    <input type="time" class="form-control" name="HorarioAgendamento">
+                    <input type="time" class="form-control" name="HorarioAgendamento" id="HoraAgendamento" required>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4">
+                <div class="col-lg-2">
+                    <label for="">Código:</label>
+                    <input type="text" class="form-control" name="IDMotivoAgendamento" id="IDMotivo">
+                </div>
+                <div class="col-lg-6">
                     <label for="">Motivo:</label>
-                    <input type="text" class="form-control" name="MotivoAgendamento">
-                </div><a href=""></a>
+                    <div class="input-group">
+                    <input type="text" class="form-control" name="MotivoAgendamento" id="NomeMotivo">
+                      <span class="input-group-btn">
+                        <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalMotivos-lg"><i class="glyphicon glyphicon-search"></i></button>
+                      </span>
+                    </div>
+                </div>
             </div><br />
             <button class="btn btn-primary">Salvar <i class="glyphicon glyphicon-floppy-disk"></i></button>
+            <a href="./" class="btn btn-default">Cancelar</a>
         </form>
     </div>
+    <?php require('rodape.php'); ?>
 </body>
 </html>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <script language="text/javascript">
-    $(document).ready(function(){
-        
-    });
-    var AgendaMedico = $('#DataAgendamento');
-    AgendaMedico.blur(function(){
+    var DataAgendaMedico = $('#DataAgendamento');
+    DataAgendaMedico.blur(function(){
         $.ajax({
-            url: 'verificaagenda.php',
+            url: 'selects/verificaagenda.php',
             type: 'POST',
-            data:{'AgendaMedico' : AgendaMedico.val()},
+            data:{'DataAgendaMedico' : DataAgendaMedico.val()},
             success: function(data){
                 console.log(data);
                 data = $.parseJSON(data);
-                $('#msgAJAX').text(data.AgendaMedico;)
+                $('#msgAJAX').text(data.DataAgendaMedico;)
             }
         })
     });
 </script>
+<script language="text/javascript">
+    var HoraAgendaMedico = $('#HoraAgendamento');
+    HoraAgendaMedico.blur(function(){
+        $.ajax({
+            url: 'selects/verificaagenda.php',
+            type: 'POST',
+            data:{'HoraAgendaMedico' : HoraAgendaMedico.val()},
+            success: function(data){
+                console.log(data);
+                data = $.parseJSON(data);
+                $('#msgAJAX').text(data.HoraAgendaMedico;)
+            }
+        })
+    });
+</script>
+<script src="../vendor/datatables/jquery.dataTables.js"></script>
+<script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
+<script src="../js/demo/datatables-demo.js"></script>

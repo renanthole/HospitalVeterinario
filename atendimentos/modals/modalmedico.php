@@ -7,7 +7,7 @@
 <script>
 // Call the dataTables jQuery plugin
 $(document).ready(function() {
-  $('#dataTable2').DataTable();
+  $('#dataTable4').DataTable();
 });
 </script>
 <div class="modal fade bs-example-modalMedico-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
@@ -21,7 +21,7 @@ $(document).ready(function() {
               <div class="card shadow mb-4">
             <div class="card-body">
                 <div class="table-responsive">
-                  <table class="table table-bordered" id="dataTable2" width="100%" cellspacing="0">
+                  <table class="table table-bordered" id="dataTable4" width="100%" cellspacing="0">
                       <thead>
                           <tr>
                               <th>#</th>

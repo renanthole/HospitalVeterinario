@@ -63,7 +63,7 @@
     }
 ?>
 <div class="container-fluid">
-    <h1 class="mt-4">Cadastro Funcionários</h1>
+    <h3>Cadastro Funcionários</h3>
     <form action="#" method="POST">
         <div class="row">
             <div class="col-md-3 mb-4">
@@ -81,13 +81,13 @@
         <div class="row">
             <div class="col-md-12 mb-4">
                 <label for="">Nome:</label>
-                <input type="text" name="Nome" class="form-control" placeholder="">
+                <input type="text" name="Nome" class="form-control" placeholder="" required>
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 mb-4">
                 <label for="">CPF:</label>
-                <input type="text" id="CPFCliente" name="CPF" class="form-control" placeholder="">
+                <input type="text" id="CPFCliente" name="CPF" class="form-control" placeholder="" required>
             </div>
             <div class="col-md-4 mb-4">
                 <label for="">RG:</label>
@@ -95,7 +95,7 @@
             </div>
             <div class="col-md-4 mb-4">
                 <label for="">Data de Nascimento:</label>
-                <input type="date" name="DataNascimento" class="form-control">
+                <input type="date" name="DataNascimento" class="form-control" required>
             </div>
         </div>
         <div class="row">

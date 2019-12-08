@@ -1,9 +1,12 @@
 <?php
-if(isset($_GET['IDCliente'])){
-  $IDCliente = $_GET['IDCliente'];
-}
-$AnimalSQL = $conexao->query("SELECT ID, Nome FROM animais WHERE IDClientes = 9");
+require('selects/lista_animal.php');
 ?>
+<script>
+// Call the dataTables jQuery plugin
+$(document).ready(function() {
+  $('#dataTableAnimais').DataTable();
+});
+</script>
 <div class="modal fade bs-example-modalAnimal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
@@ -15,11 +18,14 @@ $AnimalSQL = $conexao->query("SELECT ID, Nome FROM animais WHERE IDClientes = 9"
               <div class="card shadow mb-4">
             <div class="card-body">
                 <div class="table-responsive">
-                  <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                  <table class="table table-bordered" id="dataTableAnimais" width="100%" cellspacing="0">
                       <thead>
                           <tr>
                               <th>#</th>
                               <th>Nome</th>
+                              <th>Espécie</th>
+                              <th>Cliente</th>
+                              <th>CPF</th>
                               <th></th>
                           </tr>
                       </thead>
@@ -27,17 +33,23 @@ $AnimalSQL = $conexao->query("SELECT ID, Nome FROM animais WHERE IDClientes = 9"
                           <tr>
                               <th>#</th>
                               <th>Nome</th>
+                              <th>Espécie</th>
+                              <th>Cliente</th>
+                              <th>CPF</th>
                               <th></th>
                           </tr>
                       </tfoot>
                       <tbody>
-                          <?php while($Animal = mysqli_fetch_array($AnimalSQL)){ ?>
-                          <tr>
-                              <th><?php echo $Animal['ID']; ?></th>
-                              <td><?php echo $Animal['Nome']; ?></td>
-                              <td><button class="btn btn-default" data-dismiss="modal" type="button" onclick="retornarAnimal(<?php echo $Animal['ID']; ?>)">Selecionar</button></td>
-                          </tr>
-                          <?php } ?>
+                      <?php while($Animal = mysqli_fetch_array($AnimalSQL)){ ?>
+                        <tr>
+                            <th><?php echo $Animal['IDAnimal']; ?></th>
+                            <td><?php echo $Animal['Animal']; ?></td>
+                            <td><?php echo $Animal['Especie']; ?></td>
+                            <td><?php echo $Animal['NomeCliente']; ?></td>
+                            <td><?php echo $Animal['CPF']; ?></td>
+                            <td><button class="btn btn-default" data-dismiss="modal" type="button" onclick="retornarAnimal(<?php echo $Animal['IDAnimal']; ?>)">Selecionar</button></td>
+                        </tr>
+                      <?php } ?>
                       </tbody>
                   </table>
                 </div>
@@ -61,6 +73,9 @@ $AnimalSQL = $conexao->query("SELECT ID, Nome FROM animais WHERE IDClientes = 9"
             $('#NomeAnimal').val(data.NomeAnimal);
             $('#EspecieAnimal').val(data.EspecieAnimal);
             $('#RacaAnimal').val(data.RacaAnimal);
+            $('#IDCliente').val(data.IDClientes);
+            $('#NomeCliente').val(data.NomeCliente);
+            $('#CPFCliente').val(data.CPFCliente);
           }
         })
       }
