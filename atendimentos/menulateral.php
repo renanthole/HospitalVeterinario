@@ -16,7 +16,7 @@
 				<ul class="children collapse" id="sub-item-2">
 					<li><a href="./listaatendimentos.php">Atendimentos</a></li>
               		<li><a href="./novoatendimento.php">Novo Atendimento</a></li>
-              		<li><a href="./#">Alterar Atendimento</a></li>
+              		<li><a href="./alteraratendimento.php">Alterar Atendimento</a></li>
 				</ul>
 			</li>
 			<li class="parent "><a data-toggle="collapse" href="#sub-item-3">

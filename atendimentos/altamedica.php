@@ -21,15 +21,20 @@
 </div>
 <form action="funcoes/fnc_insere_alta.php" id="form" method="POST">
     <div class="row">
+        <div class="col-md-2">
+            <label for="">Código Motivo:</label>
+            <input type="text" name="IDMotivoAltas" id="IDMotivoAltas" class="form-control">
+        </div>
         <div class="col-md-8">
             <label for="">Motivo da Alta:</label>
-            <input type="text" name="NomeMotivoAltas" class="form-control" id="inputMotivoAlta">
+            <div class="input-group">
+                <input type="text" name="NomeMotivoAltas" class="form-control" id="NomeMotivoAltas" readonly>
+                <span class="input-group-btn">
+                  <button class="btn btn-primary" type="button" data-toggle="modal" data-target=".bs-example-modalMotivosAltas-lg"><i class="glyphicon glyphicon-search"></i></button>
+                </span>
+              </div>
         </div>
-        <div class="col-md-2">
-            <div class="invisible">
-                <input type="text" name="IDMotivoAltas" class="form-control" readonly>
-            </div>
-        </div>
+        <?php require('modals/modalmotivosaltas.php'); ?>
     </div>
     <br />
     <div class="row">
@@ -74,5 +79,20 @@ $(document).ready(function(){
     }
   })
 })
-
 </script>
+  <script>
+    var IDMotivoAlta = $('#IDMotivoAltas');
+      IDMotivoAlta.blur(function(){
+        $.ajax({
+          url: 'selects/retorna_motivosaltas.php',
+          method: 'POST',
+          data: { 'ID' : IDMotivoAlta.val() },
+          success: function(data){
+            console.log(data);
+            data = $.parseJSON(data);
+            $('#IDMotivoAltas').val(data.ID);
+            $('#NomeMotivoAltas').val(data.Nome);
+          }
+        })
+      })
+  </script>

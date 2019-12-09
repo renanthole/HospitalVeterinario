@@ -38,13 +38,14 @@
             ");
 
         while($AtendimentosInternacao = mysqli_fetch_array($AtendimentosInternacaoSQL)){
-            $DataInicio = date('d/m/Y H:i', strtotime($AtendimentosInternacao['DataInicio']));
+            $Data = date('d/m/Y', strtotime($AtendimentosInternacao['DataInicio']));
+            $Hora = date('H:i', strtotime($AtendimentosInternacao['DataInicio']));
             echo '
             <tr class="table-row" data-href="./atendimento.php?Atendimento='.$AtendimentosInternacao['ID'].'">
               <th scope="row">'.$AtendimentosInternacao['NomeAnimal'].'</th>
               <td>'.$AtendimentosInternacao['NomeCliente'].'</td>
               <td>'.$AtendimentosInternacao['NomeMedico'].'</td>
-              <td>'.$DataInicio.'</td>
+              <td>'.$Data.' '.$Hora.'</td>
             </tr>';
         }
 

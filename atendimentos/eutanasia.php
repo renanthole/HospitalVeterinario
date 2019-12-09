@@ -16,20 +16,10 @@ $AnimalSQL = mysqli_fetch_assoc($conexao->query("SELECT id, nome FROM animais WH
         <div class="row">
             <label>Deseja gerar o termo de Autorização para Eutanásia?</label>
         </div>
-        <div class="row">
-            <div class="col-lg-2 col-mb-2 col-md-2 col-xs-10">
-                <label for="">Animal:</label>
-                <input type="text" name="IDAnimal" class="form-control" value="<?php echo $AnimalSQL['id']; ?>" readonly>
-            </div>
-            <div class="col-lg-10 col-mb-10 col-md-10 col-xs-10">
-                <label for=""></label>
-                <input type="text" name="NomeAnimal" class="form-control" value="<?php echo $AnimalSQL['nome']; ?>" readonly>
-            </div>
-        </div>
         <div class="invisible">
           <input type="text" class="form-control" name="IDAtendimento" value="<?php echo $IDAtendimento; ?>">
         </div>
-        <button class="btn btn-primary">Salvar  <i class="glyphicon glyphicon-floppy-disk"></i></button>
+        <button class="btn btn-primary">Gerar  <i class="glyphicon glyphicon-list-alt"></i></button>
     </form>
 </div>
 <script>

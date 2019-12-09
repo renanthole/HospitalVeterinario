@@ -1,6 +1,6 @@
 <?php
 require('../../classes/conexao.php');
-if(!empty($_POST['IDAnimal'])){
+if(!empty($_POST['IDAtendimento'])){
   $Usuario = $_COOKIE['login'];
   $Atendimento = $_POST['IDAtendimento'];
 

@@ -76,14 +76,14 @@
             <div class="row">
               <div class="col-md-2 mb-4">
                 <label for="">ID:</label>
-                <input type="text" class="form-control" id="IDAnimal" name="IDAnimal" placeholder="" required readonly>
+                <input type="text" class="form-control" id="IDAnimal" name="IDAnimal" placeholder="" required>
               </div>
               <div class="col-md-6 mb-4">
                   <label for="">Nome:</label>
                   <div class="input-group">
-                  <input type="text" class="form-control" id="NomeAnimal" name="NomeAnimal" placeholder="">
+                  <input type="text" class="form-control" id="NomeAnimal" name="NomeAnimal" placeholder="" readonly>
                     <span class="input-group-btn">
-                      <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalAnimal-lg"><i class="glyphicon glyphicon-search"></i></button>
+                      <button class="btn btn-primary" type="button" data-toggle="modal" data-target=".bs-example-modalAnimal-lg"><i class="glyphicon glyphicon-search"></i></button>
                     </span>
                   </div>
               </div>
@@ -116,7 +116,7 @@
                 <h4>Agendamento:</h4>
                 <div class="col-lg-2">
                     <label for="">Código:</label>
-                    <input type="text" class="form-control" name="IDMedico" id="IDMedico" required readonly>
+                    <input type="text" class="form-control" name="IDMedico" id="IDMedico" required>
                 </div>
                 <div class="col-lg-2">
                     <label for="">CRMV:</label>
@@ -125,9 +125,9 @@
                 <div class="col-lg-8">
                     <label for="">Médico:</label>
                     <div class="input-group">
-                    <input type="text" class="form-control" name="NomeMedico" id="NomeMedico">
+                    <input type="text" class="form-control" name="NomeMedico" id="NomeMedico" readonly>
                       <span class="input-group-btn">
-                        <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalMedico-lg"><i class="glyphicon glyphicon-search"></i></button>
+                        <button class="btn btn-primary" type="button" data-toggle="modal" data-target=".bs-example-modalMedico-lg"><i class="glyphicon glyphicon-search"></i></button>
                       </span>
                     </div>
                 </div>
@@ -150,9 +150,9 @@
                 <div class="col-lg-6">
                     <label for="">Motivo:</label>
                     <div class="input-group">
-                    <input type="text" class="form-control" name="MotivoAgendamento" id="NomeMotivo">
+                    <input type="text" class="form-control" name="MotivoAgendamento" id="NomeMotivo" readonly>
                       <span class="input-group-btn">
-                        <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalMotivos-lg"><i class="glyphicon glyphicon-search"></i></button>
+                        <button class="btn btn-primary" type="button" data-toggle="modal" data-target=".bs-example-modalMotivos-lg"><i class="glyphicon glyphicon-search"></i></button>
                       </span>
                     </div>
                 </div>
@@ -198,3 +198,57 @@
 <script src="../vendor/datatables/jquery.dataTables.js"></script>
 <script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
 <script src="../js/demo/datatables-demo.js"></script>
+<script>
+var IDMedico = $('#IDMedico');
+  IDMedico.blur(function(){
+    $.ajax({
+      url: 'selects/retorna_medico.php',
+      method: 'POST',
+      data: { 'ID' : IDMedico.val() },
+      success: function(data){
+        console.log(data);
+        data = $.parseJSON(data);
+        $('#IDMedico').val(data.ID);
+        $('#NomeMedico').val(data.Nome);
+        $('#CRMVMedico').val(data.CRMV);
+      }
+    })
+  })
+</script>
+<script>
+var IDAnimal = $('#IDAnimal');
+  IDAnimal.blur(function(){
+    $.ajax({
+      url: 'selects/retorna_animal.php',
+      method: 'POST',
+      data: { 'ID' : IDAnimal.val() },
+      success: function(data){
+        console.log(data);
+        data = $.parseJSON(data);
+        $('#IDAnimal').val(data.IDAnimal);
+        $('#NomeAnimal').val(data.NomeAnimal);
+        $('#EspecieAnimal').val(data.EspecieAnimal);
+        $('#RacaAnimal').val(data.RacaAnimal);
+        $('#IDCliente').val(data.IDClientes);
+        $('#NomeCliente').val(data.NomeCliente);
+        $('#CPFCliente').val(data.CPFCliente);
+      }
+    })
+  })
+</script>
+<script>
+var IDMotivo = $('#IDMotivo');
+    IDMotivo.blur(function(){
+      $.ajax({
+        url: 'selects/retorna_motivos.php',
+        method: 'POST',
+        data: { 'ID' : IDMotivo.val() },
+        success: function(data){
+          console.log(data);
+          data = $.parseJSON(data);
+          $('#IDMotivo').val(data.ID);
+          $('#NomeMotivo').val(data.Nome);
+        }
+      })
+    })
+</script>
