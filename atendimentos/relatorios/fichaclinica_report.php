@@ -14,8 +14,8 @@ $FichaClinica = $conexao->query(
     fichaclinica f
     INNER JOIN atendimentos m ON m.ID = f.IDAtendimentos
     INNER JOIN animais a ON a.ID = m.IDAnimal
-    INNER JOIN especies e ON e.ID = a.IDEspecies
     INNER JOIN racas r ON r.ID = a.IDRacas
+    INNER JOIN especies e ON e.ID = r.IDEspecies
     INNER JOIN clientes c ON c.ID = a.IDClientes
     INNER JOIN funcionarios u ON u.ID = m.IDMedico
     WHERE f.ID = '$IDDocumento'

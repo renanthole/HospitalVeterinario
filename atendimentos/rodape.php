@@ -19,9 +19,15 @@
   	  src="https://code.jquery.com/jquery-3.2.1.min.js"
   	  integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
   	  crossorigin="anonymous">
-  	</script>
+  	</script>	
+	<!--<script
+  	  src="../js/jquery-321.js"
+  	  integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+  	  crossorigin="anonymous">
+  	</script>-->
   	<script src="../js/consultacep.js"></script>
-  	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.11/jquery.mask.min.js"></script>
+  	<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.11/jquery.mask.min.js"></script>-->
+  	<script src="../js/cdnjsCloudflareMask.js"></script>
   	<script type="text/javascript">
   	  $("#telefone").mask("(00) 0000-0000");
   	  $("#celular").mask("(00) 00000-0000");
@@ -35,7 +41,8 @@
   	<script type='text/javascript' src="../js/completefuncionario.js"></script>
   	<link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
 	<script language="JavaScript" type="text/javascript" src="../js/MascaraValidacao.js"></script>
-	<script src="http://malsup.github.com/jquery.form.js"></script> 
+	<!--<script src="http://malsup.github.com/jquery.form.js"></script> -->
+	<script src="../js/ajaxForm.js"></script> 
 	  
 </body>
 </html>

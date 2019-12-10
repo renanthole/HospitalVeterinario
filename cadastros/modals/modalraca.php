@@ -66,7 +66,8 @@ $(document).ready(function() {
             console.log(data);
             data = $.parseJSON(data);
             $('#IDRaca').val(data.ID);
-            $('#NomeRaca').val(data.Nome);
+            $('#NomeRaca').val(data.NomeRaca);
+            $('#NomeEspecie').val(data.NomeEspecie);
           }
         })
       }

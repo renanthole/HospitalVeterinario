@@ -13,8 +13,8 @@ $Receituario = $conexao->query(
     receituarios r
     INNER JOIN atendimentos m ON m.ID = r.IDAtendimentos
     INNER JOIN animais a ON a.ID = m.IDAnimal
-    INNER JOIN especies e ON e.ID = a.IDEspecies
     INNER JOIN racas rc ON rc.ID = a.IDRacas
+    INNER JOIN especies e ON e.ID = rc.IDEspecies
     INNER JOIN clientes c ON c.ID = a.IDClientes
     INNER JOIN funcionarios u ON u.ID = m.IDMedico
     WHERE r.ID = '$IDDocumento'

@@ -38,6 +38,7 @@
 				</a>
 				<ul class="children collapse" id="sub-item-3">
 					<li><a onclick="carregar('./documentos.php?Atendimento=<?php echo $IDAtendimento;?>')" href="#">Prontuário</a></li>
+					<li><a onclick="carregar('./exames.php?Atendimento=<?php echo $IDAtendimento;?>')" href="#">Exames</a></li>
 				</ul>
 			</li>
 		</ul>

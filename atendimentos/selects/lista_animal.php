@@ -5,6 +5,6 @@
          c.ID AS IDClientes, c.Nome AS NomeCliente, c.CPF
          FROM animais a
          INNER JOIN clientes c ON c.ID = a.IDClientes
-         INNER JOIN especies e ON e.ID = a.IDEspecies
-         INNER JOIN racas r ON r.ID = a.IDRacas");
+         INNER JOIN racas r ON r.ID = a.IDRacas
+         INNER JOIN especies e ON e.ID = r.IDEspecies");
 ?>

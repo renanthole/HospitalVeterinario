@@ -35,7 +35,8 @@
   	<script type='text/javascript' src="../js/completefuncionario.js"></script>
   	<link rel="stylesheet" type="text/css" href="../js/jquery.autocomplete.css" />
 	<script language="JavaScript" type="text/javascript" src="../js/MascaraValidacao.js"></script>
-	<script src="http://malsup.github.com/jquery.form.js"></script> 
+	<!--<script src="http://malsup.github.com/jquery.form.js"></script> -->
+	<script src="../js/ajaxForm.js"></script> 
 	  
 </body>
 </html>

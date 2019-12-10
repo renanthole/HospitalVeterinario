@@ -12,8 +12,8 @@ $Termo = $conexao->query(
     FROM
     atendimentos m
     INNER JOIN animais a ON a.ID = m.IDAnimal
-    INNER JOIN especies e ON e.ID = a.IDEspecies
     INNER JOIN racas rc ON rc.ID = a.IDRacas
+    INNER JOIN especies e ON e.ID = rc.IDEspecies
     INNER JOIN clientes c ON c.ID = a.IDClientes
     WHERE m.ID = '$IDDocumento'
     ");

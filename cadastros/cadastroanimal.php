@@ -6,7 +6,6 @@
       if(isset($_POST['IDCliente'])){ 
         $usuario = $_COOKIE['login'];
         $idcliente = $_POST['IDCliente'];
-        $especie = $_POST['Especie'];
         $nome = $_POST['Nome'];
         $pelagem = $_POST['Pelagem'];
         $datanascimento = $_POST['DataNascimento'];
@@ -17,9 +16,9 @@
         $castrado = $_POST['Castrado']; 
         $CPFCliente = $_POST['CPFCliente'];
         $conexao->query("INSERT INTO animais 
-        (IDClientes, IDEspecies, IDRacas, IDPortes, Nome, Pelagem, DataNascimento, Peso, Sexo, Castrado, Obito, DataCadastro, UsuarioCadastro, Ativo)
+        (IDClientes, IDRacas, IDPortes, Nome, Pelagem, DataNascimento, Peso, Sexo, Castrado, Obito, DataCadastro, UsuarioCadastro, Ativo)
         VALUES
-        ('$idcliente', '$especie', '$raca', '$porte', '$nome', '$pelagem', '$datanascimento', '$peso', '$sexo', '$castrado', 0, NOW(), '$usuario', 1)");  
+        ('$idcliente', '$raca', '$porte', '$nome', '$pelagem', '$datanascimento', '$peso', '$sexo', '$castrado', 0, NOW(), '$usuario', 1)");  
         echo '
         <div class="container">
             <div class="alert alert-success" role="alert">
@@ -66,7 +65,7 @@
               <div class="input-group">
                 <input type="text" name="NomeCliente" id="NomeCliente" class="form-control">
                 <span class="input-group-btn">
-                  <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modal-lg"><i class="glyphicon glyphicon-search"></i></button>
+                  <button class="btn btn-primary" type="button" data-toggle="modal" data-target=".bs-example-modal-lg"><i class="glyphicon glyphicon-search"></i></button>
                 </span>
               </div>
             </div>
@@ -108,42 +107,32 @@
     </div>
     <div class="row">
       <div class="col-lg-2">
-          <label for="">Código:</label>
-          <input type="text" name="Especie" id="IDEspecie" class="form-control" require>
-      </div>
-      <div class="col-lg-4">
-        <label for="">Espécie:</label>
-        <div class="input-group">
-          <input type="text" name="NomeEspecie" id="NomeEspecie" class="form-control">
-          <span class="input-group-btn">
-            <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalEspecie-lg"><i class="glyphicon glyphicon-search"></i></button>
-          </span>
-        </div> 
-        <?php require('modals/modalespecie.php'); ?>         
-      </div>
-      <div class="col-lg-2">
         <label for="">Código:</label>
         <input type="text" class="form-control" name="IDRaca" id="IDRaca" placeholder="" required>
       </div>
       <div class="col-lg-4">
         <label for="validationDefault02">Raça:</label>
         <div class="input-group">
-          <input type="text" name="NomeRaca" id="NomeRaca" class="form-control">
+          <input type="text" name="NomeRaca" id="NomeRaca" class="form-control" readonly>
           <span class="input-group-btn">
-            <button class="btn btn-default" type="button" data-toggle="modal" data-target=".bs-example-modalRaca-lg"><i class="glyphicon glyphicon-search"></i></button>
+            <button class="btn btn-primary" type="button" data-toggle="modal" data-target=".bs-example-modalRaca-lg"><i class="glyphicon glyphicon-search"></i></button>
           </span>
         </div> 
         <?php require('modals/modalraca.php'); ?>  
       </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-2">
+      <div class="col-lg-4">
+        <label for="">Espécie:</label>
+        <input type="text" name="NomeEspecie" id="NomeEspecie" class="form-control" readonly>       
+      </div>
+      <div class="col-lg-2">
         <label for="">Sexo:</label>
         <select name="Sexo" id="" class="form-control">
               <option value="0">Fêmea</option>
               <option value="1">Macho</option>
           </select>
       </div>
+    </div>
+    <div class="row">
       <div class="col-lg-2">
           <label for="">Castrado:</label>
           <select name="Castrado" id="" class="form-control">
@@ -156,6 +145,7 @@
         <input type="text" class="form-control" name="Peso" required>
       </div>
     </div>
+    <br />
     <button class="btn btn-primary" type="submit">Cadastrar Animal <i class="glyphicon glyphicon-floppy-disk"></i></button>
     <a href="./" class="btn btn-default">Cancelar</a>
   </form>
@@ -164,3 +154,20 @@
   <script src="../vendor/datatables/jquery.dataTables.js"></script>
   <script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
   <script src="../js/demo/datatables-demo.js"></script>
+  <script>
+      var IDRaca = $('#IDRaca');
+      IDRaca.blur(function(){
+        $.ajax({
+          url: 'selects/retorna_raca.php',
+          method: 'POST',
+          data: { 'ID' : IDRaca.val() },
+          success: function(data){
+            console.log(data);
+            data = $.parseJSON(data);
+            $('#IDRaca').val(data.ID);
+            $('#NomeRaca').val(data.NomeRaca);
+            $('#NomeEspecie').val(data.NomeEspecie);
+          }
+        })
+      })
+  </script>

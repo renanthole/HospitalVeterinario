@@ -1,5 +1,6 @@
 <?php 
       require('../classes/conexao.php');
+      $IDAtendimento = $_GET['Atendimento'];
 ?>
 <link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
 <div class="container-fluid">

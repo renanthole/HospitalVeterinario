@@ -5,8 +5,7 @@
 				<em class="fa fa-group">&nbsp;</em> Exames <span data-toggle="collapse" href="#sub-item-1" class="icon pull-right"><em class="fa fa-plus"></em></span>
 				</a>
 				<ul class="children collapse" id="sub-item-1">
-					<li><a href="./agendamentos.php">Solicitações</a></li>
-              		<li><a href="./novoagendamento.php">Adicionar Laudo</a></li>
+					<li><a href="./solicitacoes.php">Solicitações</a></li>
 				</ul>
 			</li>
 			<li class=""><a href="../"> Voltar</a></li>

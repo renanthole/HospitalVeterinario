@@ -61,7 +61,7 @@
 						<ul class="dropdown-menu dropdown-messages">
 							<li>
 								<div class="message-body">
-									<a href="./">Atendimento</a>
+									<a href="../atendimentos/">Atendimento</a>
 								</div>
 							</li>
 							<li class="divider"></li>
@@ -73,13 +73,7 @@
 							<li class="divider"></li>
 							<li>
 								<div class="message-body">
-									<a href="../estoque/">Estoque</a>
-								</div>
-							</li>
-							<li class="divider"></li>
-							<li>
-								<div class="message-body">
-									<a href="../financeiro/">Financeiro</a>
+									<a href="./">Laboratorial</a>
 								</div>
 							</li>
 						</ul>

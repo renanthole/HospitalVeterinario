@@ -73,13 +73,7 @@
 							<li class="divider"></li>
 							<li>
 								<div class="message-body">
-									<a href="../estoque/">Estoque</a>
-								</div>
-							</li>
-							<li class="divider"></li>
-							<li>
-								<div class="message-body">
-									<a href="../financeiro/">Financeiro</a>
+									<a href="../laboratorial/">Laboratorial</a>
 								</div>
 							</li>
 						</ul>
