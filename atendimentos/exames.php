@@ -14,18 +14,18 @@
                                 WHERE ip.IDExames IS NOT NULL
                                 AND p.IDAtendimentos = $IDAtendimento");
 ?>
+<?php while($Laudos = mysqli_fetch_array($LaudosSQL)) {?>
     <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12">
-    <?php while($Laudos = mysqli_fetch_array($LaudosSQL)) {?>
         <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
           <div class="panel panel-default">
               <div class="panel-heading" role="tab" id="heading">
                 <h4 class="panel-title">
-                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse" aria-expanded="false" aria-controls="collapse">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapse<?php echo $Laudos['Prescricao']; ?>" href="#collapse<?php echo $Laudos['Prescricao']; ?>" aria-expanded="false" aria-controls="collapse">
                     Prescrição nº <?php echo $Laudos['Prescricao']; ?> - Exame: <?php echo $Laudos['Exame']; ?>
                   </a>
                 </h4>
               </div>
-              <div id="collapse" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading">
+              <div id="collapse<?php echo $Laudos['Prescricao']; ?>" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading">
                 <div class="panel-body">
                     <a href="../laudos/<?php echo $Laudos['arquivo']; ?>" target="_blank">
                         <embed src="../laudos/<?php echo $Laudos['arquivo']; ?>" width="1000" height="1000" type='application/pdf'><br />
