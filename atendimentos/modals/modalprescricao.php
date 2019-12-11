@@ -40,7 +40,7 @@ $(document).ready(function() {
                       <tbody>
                           <?php while($ITPrescricao = mysqli_fetch_array($ITPrescricaoSQL)){ ?>
                           <?php
-                            if($ITPrescricao['IDMedicamentos'] != NULL){
+                            if($ITPrescricao['IDMedicamentos'] != NULL || $ITPrescricao['IDMedicamentos'] > 0){
                                 $Tipo = 'Medicamento';
                             }else{
                                 $Tipo = 'Exame';

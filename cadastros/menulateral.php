@@ -17,6 +17,7 @@
               		<li><a href="./exames.php">Exames</a></li>
               		<li><a href="./fornecedores.php">Fornecedores</a></li>
               		<li><a href="./horariosagendas.php">Horários de Agendas</a></li>
+              		<li><a href="./itensprescricao.php">Itens para Prescrever</a></li>
               		<li><a href="./laboratorios.php">Laboratorios</a></li>
               		<li><a href="./medicamentos.php">Medicamentos</a></li>
               		<li><a href="./perfilfuncionario.php">Perfil de Usuários</a></li>

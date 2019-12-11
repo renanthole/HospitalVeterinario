@@ -2,7 +2,7 @@
 <?php require('./menulateral.php'); ?>
 <div class="container-fluid">
   <h1 class="mt-4">Exames</h1>
-  <a href="./cadastroespecies.php">Novo Exame</a>
+  <a href="./cadastroexame.php">Novo Exame</a>
   <?php
       $ExamesSQL = $conexao->query("SELECT * FROM exames") or die("
       <div class='alert alert-danger' role='alert'>
@@ -13,7 +13,7 @@
           <thead>
             <tr>
               <th scope="col">#</th>
-              <th scope="col">Espécie</th>
+              <th scope="col">Exame</th>
             </tr>
           </thead>
           <tbody>';
