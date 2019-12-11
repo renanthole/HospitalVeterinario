@@ -12,8 +12,8 @@
              FROM agendamentos ag
              INNER JOIN animais a ON a.ID = ag.IDAnimais
              INNER JOIN clientes c ON c.ID = a.IDClientes
-             INNER JOIN especies e ON e.ID = a.IDEspecies
              INNER JOIN racas r ON r.ID = a.IDRacas
+             INNER JOIN especies e ON e.ID = r.IDEspecies
              INNER JOIN funcionarios f ON f.ID = ag.IDMedicos
              INNER JOIN motivoagendamentos m ON m.ID = ag.IDMotivoAgendamento
              WHERE ag.ID = '$Agendamento'"));

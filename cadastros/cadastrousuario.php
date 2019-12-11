@@ -2,68 +2,31 @@
 <?php require('./cabecalho.php'); ?>
 <?php require('./menulateral.php'); ?>
 <link href="../vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
-<?php
-    if(isset($_POST['CPF'])){
-        $Usuario = $_POST['Usuario'];
-        $Nome = $_POST['Nome'];
-        $Permissao = $_POST['Permissao'];
-        $DataNascimento = $_POST['DataNascimento'];
-        $Descricao = $_POST['Descricao'];
-        $CPF = $_POST['CPF'];
-        $IDFuncionario = $_POST['IDFuncionario'];
-        $Email = $_POST['Email'];
-        $Senha = md5($_POST['Usuario']);
-        $Usuario = $_COOKIE['login'];
-        $VerificaUsuario = $conexao->query("SELECT * FROM usuarios WHERE usuario = '$Usuario' OR cpf = '$CPF'");
-        if(mysqli_num_rows($VerificaUsuario) >= 1){
-            echo '
-            <div class="container">
-                <div class="alert alert-danger" role="alert">
-                    Usuário já cadastrado!
-                </div>
-            </div>
-            ';
-        }else{
-            $conexao->query(
-                "INSERT INTO usuarios 
-                 (IDFuncionario, IDPermissao, Usuario, Nome, DataNascimento, Descricao, CPF, Email, DataCadastro, Senha, AlterarSenha, UsuarioCadastro, Ativo)
-                 VALUES
-                 ('$IDFuncionario', '$Permissao', '$Usuario', '$Nome', '$DataNascimento', '$Descricao', '$CPF', '$Email', NOW(), '$Senha', 1, '$Usuario', 1)");
-            echo '
-            <div class="container">
-                <div class="alert alert-success" role="alert">
-                    Salvo com sucesso!
-                </div>
-            </div>
-            ';
-        }
-    }
-?>
 <div class="container-fluid">
     <h3>Cadastro Usuário</h3>
     <hr>
     <div id="msgAjax" class="text-danger"></div>
-    <form action="#" method="POST">
+    <form action="funcoes/fnc_cadastrar_usuario.php" method="POST" id="formUsuario">
         <div class="row">
             <div class="col-lg-4 mb-4">
                 <label for="">Usuário:</label>
                 <input type="text" name="Usuario" class="form-control" id="Usuario" placeholder="Usuário" required>
             </div>
-            <div class="col-lg-8 mb-4">
+            <div class="col-lg-6 mb-4">
                 <label for="">Nome:</label>
                 <input type="text" name="Nome" class="form-control" placeholder="Nome" required>
             </div>
-            <!--<div class="col-lg-2 mb-4">
+            <div class="col-lg-2 mb-4">
                 <label for="">Permissão:</label>
                 <select name="Permissao" id="" class="form-control">
                     <?php
-                        /*$PermissaoSLQ = $conexao->query("SELECT * FROM permissoes");
+                        $PermissaoSLQ = $conexao->query("SELECT * FROM permissoes");
                         while($Permissao = mysqli_fetch_array($PermissaoSLQ)){
-                            //echo '<option value="'.$Permissao['ID'].'">'.$Permissao['Nome'].'</option>';
-                        }*/
+                            echo '<option value="'.$Permissao['ID'].'">'.$Permissao['Nome'].'</option>';
+                        }
                     ?>
                 </select>
-            </div>-->
+            </div>
         </div>
         <div class="row">
             <div class="col-lg-2 mb-4">
@@ -103,8 +66,13 @@
         <button class="btn btn-primary">Cadastrar <i class="glyphicon glyphicon-floppy-disk"></i></button>
         <a href="./" class="btn btn-default">Voltar</a>
     </form>
-
-
+</div>   
+<?php require('./rodape.php'); ?>
+<script src="../vendor/datatables/jquery.dataTables.js"></script>
+<script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
+<script src="../js/demo/datatables-demo.js"></script>
+	<!--<script src="http://malsup.github.com/jquery.form.js"></script> -->
+	<script src="../js/ajaxForm.js"></script> 
 <script language="javascript">
     var Usuario = $('#Usuario');
         Usuario.blur(function(){
@@ -119,9 +87,13 @@
                 }
             })
         });
+        $('#formUsuario').ajaxForm({
+            success: function(data){
+                if( data == 1){
+                    alert("Usuário Cadastrado");
+                }else{
+                    alert("Usuário já cadastrado");
+                }
+            }
+        })
 </script>
-</div>   
-<?php require('./rodape.php'); ?>
-<script src="../vendor/datatables/jquery.dataTables.js"></script>
-<script src="../vendor/datatables/dataTables.bootstrap4.js"></script>
-<script src="../js/demo/datatables-demo.js"></script>

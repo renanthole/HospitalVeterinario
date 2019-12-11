@@ -6,7 +6,7 @@ require('../../classes/conexao.php');
 $IDDocumento = $_GET['Documento'];
 
 $FichaClinica = $conexao->query(
-    "SELECT f.*, a.ID AS IDAnimal, a.Nome AS NomeAnimal, a.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
+    "SELECT f.*, a.ID AS IDAnimal, a.Nome AS NomeAnimal, r.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
      a.DataNascimento AS DataNascimento, a.IDRacas AS RacaAnimal, c.Nome AS NomeCliente, c.Telefone AS TelefoneCliente, f.QueixaPrincipal AS QueixaPrincipal,
      f.TR AS TR, f.FC AS FC, f.FR AS FR, f.TPC AS TPC, f.MR AS MR, f.Hidratacao AS Hidratacao, m.DataInicio AS DataInicio, m.DataAlta AS DataAlta,
      e.Nome AS NomeEspecie, r.Nome AS NomeRaca, f.OutrosSintomas AS OutrosSistemas, u.Nome AS NomeMedico, YEAR(FROM_DAYS(TO_DAYS(NOW())-TO_DAYS(a.DataNascimento))) AS IdadeAnimal

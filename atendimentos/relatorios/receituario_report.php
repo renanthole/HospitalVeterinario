@@ -6,7 +6,7 @@ require('../../classes/conexao.php');
 $IDDocumento = $_GET['Documento'];
 
 $Receituario = $conexao->query(
-    "SELECT r.*, a.ID AS IDAnimal, a.Nome AS NomeAnimal, a.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
+    "SELECT r.*, a.ID AS IDAnimal, a.Nome AS NomeAnimal, rc.IDEspecies AS EspecieAnimal, a.Sexo AS SexoAnimal, a.Peso AS PesoAnimal, a.Pelagem AS PelagemAnimal,
      a.DataNascimento AS DataNascimento, a.IDRacas AS RacaAnimal, c.Nome AS NomeCliente, c.Telefone AS TelefoneCliente, m.DataInicio AS DataInicio, m.DataAlta AS DataAlta,
      e.Nome AS NomeEspecie, rc.Nome AS NomeRaca, u.Nome AS NomeMedico, YEAR(FROM_DAYS(TO_DAYS(NOW())-TO_DAYS(a.DataNascimento))) AS IdadeAnimal
     FROM
